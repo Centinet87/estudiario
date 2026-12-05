@@ -148,4 +148,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch(err => { process.stderr.write(`No pude sincronizar con Canvas: ${err.message}\n`); process.exit(1); });
-module.exports = { toMaterials, keepPrevious };
+module.exports = { toMaterials, keepPrevious, readConfig, getAll, getOnce, fileType, TERM_PREFIX };
