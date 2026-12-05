@@ -23,8 +23,8 @@
   const withKeys = text => text.split(ALT_RE).map(part => (ALT_RE.test(part) ? ['alternativa ', keyChip(part.slice(-2, -1))] : part));
 
   /** Builds an exam from the subjects' exams and cards, saves it and opens it. `label` names a mix of subjects. */
-  function generate(subjectIds, label) {
-    const questions = Pool.generateQuestions(App.state, subjectIds, App.today(), EXAM_SIZE);
+  function generate(subjectIds, label, size = EXAM_SIZE) {
+    const questions = Pool.generateQuestions(App.state, subjectIds, App.today(), size);
     if (questions.length < MIN_QUESTIONS) {
       toast('Faltan preguntas: agrega un examen con alternativas o al menos 4 tarjetas a la materia.', 'error');
       return;
@@ -49,12 +49,27 @@
     return h('button', { class: 'link small', type: 'button', onclick: remove }, exams.length === 1 ? 'Borrar el examen generado' : `Borrar los ${exams.length} exámenes generados`);
   }
 
+  const SIZES = [10, 20, 40, 60];
+
+  /** Like a question bank: pick any mix of subjects and how many questions; none ticked means all of them. */
   function generator(subjects, generated) {
-    let chosen = null;
-    const make = () => (chosen ? generate([chosen], null) : generate(subjects.map(s => s.id), 'Todas'));
+    const chosen = new Set();
+    let size = EXAM_SIZE;
+    const make = () => {
+      const ids = chosen.size ? [...chosen] : subjects.map(s => s.id);
+      const label = chosen.size === 1 ? null : chosen.size ? `${chosen.size} materias` : 'Todas';
+      generate(ids, label, size);
+    };
     return h('div', { class: 'panel stack' }, generated.length ? h('div', { class: 'row end' }, clearGenerated(generated)) : null,
-      h('p', { class: 'small' }, h('strong', null, 'Generar examen. '), `${EXAM_SIZE} preguntas de alternativas con tus exámenes y tarjetas: primero lo que fallaste, después lo que toca repasar.`),
-      h('div', { class: 'row wrap' }, Ui.subjectSelect(subjects, null, v => { chosen = v; }), h('button', { class: 'btn primary', type: 'button', onclick: make }, 'Generar examen')));
+      h('p', { class: 'small' }, h('strong', null, 'Examen a medida. '), 'Preguntas de alternativas con tus exámenes y tarjetas: primero lo que fallaste, después lo que toca repasar. Al final ves tu resultado por materia.'),
+      h('details', null, h('summary', null, 'Elegir materias (sin marcar ninguna, entran todas)'),
+        h('div', { class: 'pick-subjects' }, subjects.map(s => h('label', { class: 'row' },
+          h('input', { type: 'checkbox', onchange: e => { if (e.target.checked) chosen.add(s.id); else chosen.delete(s.id); } }), s.name)))),
+      h('div', { class: 'row wrap' },
+        h('label', { class: 'row' }, 'Preguntas',
+          h('select', { class: 'input narrow', 'aria-label': 'Cantidad de preguntas', onchange: e => { size = Number(e.target.value); } },
+            SIZES.map(n => h('option', { value: n, selected: n === EXAM_SIZE }, n)))),
+        h('button', { class: 'btn primary', type: 'button', onclick: make }, 'Generar examen')));
   }
 
   function list(main) {
@@ -148,6 +163,16 @@
     return h('div', { class: 'breakdown' }, row('Correctas', right, 'is-right'), row('Incorrectas', wrong, 'is-wrong'), blank.length ? row('Sin responder', blank, 'is-blank') : null);
   }
 
+  /** A generated exam that mixes subjects shows how you did in each, weakest first, like a question bank's report. */
+  function bySubject(exam, answers) {
+    const rows = Pool.scoreBySubject(exam.questions.filter(q => q.options), answers)
+      .map(r => ({ ...r, subject: App.subject(r.subjectId) })).filter(r => r.subject);
+    if (rows.length < 2) return null;
+    rows.sort((a, b) => a.right / a.total - b.right / b.total);
+    return h('ul', { class: 'hbars subject-scores' }, rows.map(r => h('li', { style: { '--c': r.subject.color, '--p': String(r.right / r.total) } },
+      h('span', null, r.subject.name), h('span', { class: 'hbar' }), h('span', { class: 'mono' }, `${r.right}/${r.total}`))));
+  }
+
   function grade(exam, form, answers, onScore) {
     const results = new Map();
     for (const q of exam.questions) {
@@ -209,6 +234,7 @@
         h('p', { class: 'score-n' }, score, h('small', null, ` / ${exam.questions.length}`)),
         h('p', null, pending ? 'Falta calificar las respuestas abiertas.' : passed ? 'Aprobado.' : `No alcanza${exam.passMark ? ` (se aprueba con ${exam.passMark.need} de ${exam.passMark.total})` : ''}.`),
         breakdown(exam, results, answers),
+        bySubject(exam, answers),
         h('div', { class: 'row wrap' }, saveBtn,
           h('button', { class: 'btn ghost', type: 'button', onclick: () => { App.leaveGuard = null; App.render(); window.scrollTo(0, 0); } }, 'Intentar de nuevo'),
           wrong.length ? h('a', { class: 'btn ghost', href: '#repasar' }, wrong.length === 1 ? 'La que fallaste vuelve hoy en Repasar' : `Las ${wrong.length} que fallaste vuelven hoy en Repasar`) : null));

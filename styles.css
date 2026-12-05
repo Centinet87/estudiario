@@ -730,3 +730,23 @@ body[data-theme="artes"] {
 
 /* Read-aloud button on review cards: sits under the text it reads, never stretched. */
 .speak { align-self: flex-start; }
+
+/* Card statistics in Semana. */
+.stats-row { gap: 22px; }
+.stat { display: flex; flex-direction: column; gap: 2px; min-width: 7.5em; }
+.stat-n { font: 600 1.8rem/1.1 var(--num); }
+.stats-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: .92rem; }
+.stats-table th, .stats-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: right; }
+.stats-table th[scope="row"], .stats-table th:first-child { text-align: left; font-weight: 500; }
+/* Examen a medida: subject checklist. */
+.pick-subjects { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 4px 16px; margin-top: 8px; max-height: 260px; overflow-y: auto; }
+/* Image occlusion: the zone sits over the picture in fractions of its size. */
+.occ { position: relative; margin: 0; width: fit-content; max-width: 100%; line-height: 0; }
+.occ img { display: block; max-width: 100%; height: auto; border-radius: 6px; user-select: none; -webkit-user-drag: none; }
+.occ > p { line-height: 1.4; }
+.occ-box { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: calc(var(--w) * 100%); height: calc(var(--h) * 100%); background: var(--accent, #c2410c); border-radius: 3px; }
+.occ-box.revealed { background: transparent; outline: 3px solid var(--accent, #c2410c); outline-offset: 1px; }
+.occ-box.editing { background: color-mix(in srgb, var(--accent, #c2410c) 70%, transparent); outline: 2px solid var(--accent, #c2410c); }
+.occ-stage { touch-action: none; cursor: crosshair; }
+.occ-n { position: absolute; top: 2px; left: 4px; font: 700 .8rem/1 var(--num); color: #fff; }
+.occ-list { display: flex; flex-direction: column; gap: 6px; padding-left: 1.4em; }

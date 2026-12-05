@@ -314,6 +314,8 @@
     App.loadContent = loadContent;
     // PDFs of deleted subjects would only take space.
     Pdfs.removeOrphans(App.state.subjects.map(s => s.id)).catch(err => toast(`No pude ordenar tus PDF guardados: ${err.message}`, 'error'));
+    // Same for pictures of image cards that were deleted.
+    Images.removeUnused(App.state.cards.filter(c => c.occlusion).map(c => c.occlusion.imageId)).catch(err => toast(`No pude ordenar tus imágenes guardadas: ${err.message}`, 'error'));
     buildNav();
     hideBarsOnScroll();
     MathText.watch(document.body);

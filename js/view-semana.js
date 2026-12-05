@@ -1,4 +1,4 @@
-// "Semana": last 7 days chart, minutes per subject, planner for the next 7 days and the Sunday mixed quiz.
+// "Semana": last 7 days chart, minutes per subject, card statistics and forecast, planner for the next 7 days and the Sunday mixed quiz.
 (function () {
   const { h, toast, plural } = Ui;
   const QUIZ_SIZE = 15;
@@ -44,6 +44,53 @@
       rows.length ? h('ul', { class: 'hbars' }, rows.map(([s, m]) => h('li', { style: { '--c': s.color, '--p': String(m / max) } },
         h('span', null, s.name), h('span', { class: 'hbar' }), h('span', { class: 'mono' }, `${m}`))))
         : h('p', { class: 'muted' }, 'Los minutos del cronómetro con materia elegida aparecen aquí.'));
+  }
+
+  const RETENTION_DAYS = 30;
+  const FORECAST_DAYS = 7;
+  const LOW_RETENTION = 0.8;
+  const percent = x => `${Math.round(x * 100)} %`;
+
+  /** Retention, the coming week's reviews and card maturity, as in Anki's statistics. */
+  function cardStats(state, today) {
+    const r = Stats.retention(state.activity, today, RETENTION_DAYS);
+    const due = Stats.forecast(state.cards, today, FORECAST_DAYS);
+    const m = Stats.maturity(state.cards);
+    const max = Math.max(1, ...due);
+    const days = Array.from({ length: FORECAST_DAYS }, (_, i) => Srs.addDays(today, i));
+    const hint = r.rate === null ? 'Se calcula con tus repasos desde hoy.'
+      : r.rate < LOW_RETENTION ? 'Bajo el 80 %: estás olvidando más de la cuenta. Agrega menos tarjetas nuevas o divide las que fallas.'
+        : 'Entre 80 y 90 % es lo sano: recuerdas casi todo sin repasar de más.';
+    return h('section', { class: 'panel stack' },
+      h('h2', null, 'Tus tarjetas'),
+      h('div', { class: 'row wrap stats-row' },
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, r.rate === null ? '—' : percent(r.rate)), h('span', { class: 'muted small' }, `aciertos en repasos (${RETENTION_DAYS} días)`)),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.mature), h('span', { class: 'muted small' }, 'maduras (vuelven en 21+ días)')),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.learning), h('span', { class: 'muted small' }, 'en aprendizaje')),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.fresh), h('span', { class: 'muted small' }, 'sin ver'))),
+      h('p', { class: 'muted small' }, hint),
+      h('h3', null, 'Repasos de los próximos 7 días'),
+      h('div', { class: 'chart', role: 'img', 'aria-label': days.map((d, i) => `${Ui.dayName(d)}: ${due[i]} tarjetas`).join(', ') },
+        days.map((d, i) => h('div', { class: `col ${i === 0 ? 'today' : ''}` },
+          h('span', { class: 'col-value mono' }, due[i] || ''),
+          h('span', { class: 'col-bar', style: { '--p': String(due[i] / max) } }),
+          h('span', { class: 'col-label' }, Ui.dayName(d).slice(0, 2))))),
+      subjectTable(state));
+  }
+
+  /** Per subject: cards, how many are mature, total fails and leeches, worst first. */
+  function subjectTable(state) {
+    const rows = state.subjects.map(s => {
+      const cards = state.cards.filter(c => c.subjectId === s.id);
+      return { s, total: cards.length, mature: Stats.maturity(cards).mature, fails: cards.reduce((n, c) => n + (c.lapses || 0), 0), leeches: cards.filter(Srs.isLeech).length };
+    }).filter(r => r.total > 0 && r.fails + r.mature > 0).sort((a, b) => b.fails - a.fails);
+    if (!rows.length) return null;
+    return h('details', null, h('summary', null, 'Por materia'),
+      h('table', { class: 'stats-table' },
+        h('thead', null, h('tr', null, ['Materia', 'Tarjetas', 'Maduras', 'Fallos', 'Pausadas por fallar'].map(t => h('th', { scope: 'col' }, t)))),
+        h('tbody', null, rows.map(r => h('tr', null,
+          h('th', { scope: 'row' }, h('a', { href: `#materia/${r.s.id}`, class: 'link' }, r.s.name)),
+          h('td', null, r.total), h('td', null, percent(r.mature / r.total)), h('td', null, r.fails), h('td', null, r.leeches || ''))))));
   }
 
   // What you typed for a day and did not add yet; ticking another day's task re-renders the planner.
@@ -120,6 +167,7 @@
         h('div', null, h('h1', null, 'Semana'), h('p', { class: 'lede' }, `${minutes} de ${state.settings.weeklyGoal} minutos de tu meta.`)),
         h('a', { href: '#semana/quiz', class: 'btn primary' }, 'Hacer el quiz mixto')),
       h('div', { class: 'grid-2' }, chart(state, today), bySubject(state, today)),
+      cardStats(state, today),
       heatmap(state, today),
       App.lifeWeek(App.state, today),
       planner(state, today));

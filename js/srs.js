@@ -64,6 +64,10 @@
     return [...reviews, ...fresh];
   }
 
+  // Anki's default: after 8 lapses a card is a "leech" that eats time; better to rewrite or split it.
+  const LEECH_LAPSES = 8;
+  const isLeech = card => card.lapses >= LEECH_LAPSES;
+
   const HARD_EASE = 2.3;
 
   /**
@@ -112,7 +116,7 @@
     return [...kept, ...dueIds.filter(id => !kept.includes(id))];
   }
 
-  const api = { REQUEUE_TAIL, requeue, rotate, syncDeck, GRADE, MIN_EASE, LEARNED_DAYS, today, addDays, daysBetween, newCardState, isNew, review, isLearned, dueQueue, hardQueue, retakeDates, face, hasCloze };
+  const api = { REQUEUE_TAIL, requeue, rotate, syncDeck, GRADE, MIN_EASE, LEARNED_DAYS, today, addDays, daysBetween, newCardState, isNew, review, isLearned, dueQueue, hardQueue, isLeech, LEECH_LAPSES, retakeDates, face, hasCloze };
   root.Srs = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

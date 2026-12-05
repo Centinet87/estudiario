@@ -109,7 +109,16 @@
       due: date(c.due), lapses: num(c.lapses, 0, 0, 1e5),
       goodDays: Array.isArray(c.goodDays) ? c.goodDays.filter(d => date(d)).slice(-20) : [], lastReview: date(c.lastReview),
       ...(c.paused === true ? { paused: true } : {}),
+      ...(cleanOcclusion(c.occlusion) ? { occlusion: cleanOcclusion(c.occlusion) } : {}),
     };
+  }
+
+  const isFraction = v => typeof v === 'number' && v >= 0 && v <= 1;
+
+  /** An image card's hidden box, as fractions of the image so it fits any screen size; null if malformed. */
+  function cleanOcclusion(o) {
+    if (!o || !isText(o.imageId, 64) || ![o.x, o.y, o.w, o.h].every(isFraction) || o.x + o.w > 1 || o.y + o.h > 1 || !o.w || !o.h) return null;
+    return { imageId: o.imageId, x: o.x, y: o.y, w: o.w, h: o.h };
   }
 
   function cleanQuestion(q, ids) {
@@ -156,7 +165,7 @@
       if (!date(day) || !v || typeof v !== 'object') continue;
       const bySubject = {};
       for (const [id, m] of Object.entries(v.bySubject || {})) if (isText(id, 64)) bySubject[id] = num(m, 0, 0, 1440);
-      out[day] = { reviews: num(v.reviews, 0, 0, 1e5), newCards: num(v.newCards, 0, 0, 1e5), minutes: num(v.minutes, 0, 0, 1440), bySubject };
+      out[day] = { reviews: num(v.reviews, 0, 0, 1e5), fails: num(v.fails, 0, 0, 1e5), newCards: num(v.newCards, 0, 0, 1e5), minutes: num(v.minutes, 0, 0, 1440), bySubject };
     }
     return out;
   }
@@ -322,7 +331,7 @@
   }
 
   function addCards(state, subjectId, pairs) {
-    const cards = pairs.map(p => ({ id: uid(), subjectId, front: p.front, back: p.back, ...Srs.newCardState() }));
+    const cards = pairs.map(p => ({ id: uid(), subjectId, front: p.front, back: p.back, ...Srs.newCardState(), ...(cleanOcclusion(p.occlusion) ? { occlusion: cleanOcclusion(p.occlusion) } : {}) }));
     return { ...state, cards: [...state.cards, ...cards] };
   }
 
@@ -431,7 +440,6 @@
     return replaceIn(state, 'exams', { ...exam, attempts: [...exam.attempts, { ...attempt, date: day }], retakes });
   }
 
-  /** @param {{minutes?:number, reviews?:number, newCards?:number, subjectId?:string}} delta */
   /** Saves (or, if empty, removes) one day's quality-of-life check-in. */
   function setLife(state, day, entry) {
     const { [day]: _old, ...rest } = state.life || {};
@@ -441,12 +449,13 @@
 
   const clearLife = state => ({ ...state, life: {} });
 
+  /** @param {{minutes?:number, reviews?:number, fails?:number, newCards?:number, subjectId?:string}} delta */
   function logActivity(state, day, delta) {
-    const old = state.activity[day] || { reviews: 0, newCards: 0, minutes: 0, bySubject: {} };
+    const old = state.activity[day] || { reviews: 0, fails: 0, newCards: 0, minutes: 0, bySubject: {} };
     const minutes = delta.minutes || 0;
     const bySubject = { ...old.bySubject };
     if (delta.subjectId && minutes) bySubject[delta.subjectId] = (bySubject[delta.subjectId] || 0) + minutes;
-    const entry = { reviews: old.reviews + (delta.reviews || 0), newCards: old.newCards + (delta.newCards || 0), minutes: old.minutes + minutes, bySubject };
+    const entry = { reviews: old.reviews + (delta.reviews || 0), fails: (old.fails || 0) + (delta.fails || 0), newCards: old.newCards + (delta.newCards || 0), minutes: old.minutes + minutes, bySubject };
     return { ...state, activity: { ...state.activity, [day]: entry } };
   }
 
@@ -459,9 +468,9 @@
   }
 
   /** Reverts one review: the card as it was and one review less that day; anything else logged since stays. */
-  function undoReview(state, card, day, wasNew) {
+  function undoReview(state, card, day, wasNew, wasFail = false) {
     const next = state.cards.some(c => c.id === card.id) ? replaceIn(state, 'cards', card) : state;
-    return logActivity(next, day, { reviews: -1, newCards: wasNew ? -1 : 0 });
+    return logActivity(next, day, { reviews: -1, newCards: wasNew ? -1 : 0, fails: wasFail ? -1 : 0 });
   }
 
   const isActive = a => !!a && ((a.minutes || 0) > 0 || (a.reviews || 0) > 0);

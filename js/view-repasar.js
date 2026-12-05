@@ -29,8 +29,8 @@
 
   /** Puts back the state from before the last grade and shows that card again: a mis-tap is not final. */
   function undoLast(box, subjectId, session) {
-    const { card, day, wasNew } = session.last;
-    App.commit(Store.undoReview(App.state, card, day, wasNew), { render: false });
+    const { card, day, wasNew, wasFail } = session.last;
+    App.commit(Store.undoReview(App.state, card, day, wasNew, wasFail), { render: false });
     show(box, subjectId, { reviewed: session.reviewed - 1, last: null, deck: [card.id, ...session.deck.filter(id => id !== card.id)] }, 'from-left');
   }
 
@@ -116,7 +116,7 @@
   function cardFace(card, subject, attempt, enter, reveal) {
     return h('article', { class: `flash reel ${enter}`, style: { '--c': subject ? subject.color : 'var(--ink)' }, onclick: e => { if (!e.target.closest('textarea, button, a')) reveal(); } },
       h('div', { class: 'row between' }, Ui.subjectChip(subject), Srs.isNew(card) ? h('span', { class: 'tag tag-new' }, 'Nueva') : h('span', { class: 'muted small' }, `fallada ${plural(card.lapses, 'vez', 'veces')}`)),
-      h('p', { class: 'front' }, Srs.face(card).front), Speech.button(() => Srs.face(card).front, 'Escuchar pregunta'), attempt,
+      h('p', { class: 'front' }, Srs.face(card).front), card.occlusion ? Occlusion.figure(card.occlusion, false) : null, Speech.button(() => Srs.face(card).front, 'Escuchar pregunta'), attempt,
       h('p', { class: 'reel-hint muted small center', 'aria-hidden': 'true' }, 'Toca para ver la respuesta · desliza a la derecha para pasar, a la izquierda para volver'));
   }
 
@@ -133,11 +133,16 @@
 
     const grade = g => {
       const wasNew = Srs.isNew(card);
-      let state = Store.replaceIn(App.state, 'cards', { ...card, ...Srs.review(card, g, today) });
-      state = Store.logActivity(state, today, { reviews: 1, newCards: wasNew ? 1 : 0 });
+      const wasFail = g === Srs.GRADE.AGAIN;
+      const next = { ...card, ...Srs.review(card, g, today) };
+      // Every LEECH_LAPSES-th fail (8, 16…) the card pauses itself, like Anki's leech: it needs rewriting, not more reps.
+      const isLeechNow = wasFail && Srs.isLeech(next) && next.lapses % Srs.LEECH_LAPSES === 0;
+      let state = Store.replaceIn(App.state, 'cards', isLeechNow ? { ...next, paused: true } : next);
+      state = Store.logActivity(state, today, { reviews: 1, newCards: wasNew ? 1 : 0, fails: wasFail ? 1 : 0 });
       App.commit(state, { render: false });
+      if (isLeechNow) Ui.toast(`Fallaste esta tarjeta ${next.lapses} veces, así que la pausé. Conviene reescribirla o dividirla en dos; la reanudas desde su materia.`);
       window.scrollTo(0, 0);
-      show(box, subjectId, { reviewed: session.reviewed + 1, last: { card, day: today, wasNew }, deck: Srs.requeue(session.deck, card.id) });
+      show(box, subjectId, { reviewed: session.reviewed + 1, last: { card, day: today, wasNew, wasFail }, deck: Srs.requeue(session.deck, card.id) });
     };
 
     function reveal() {
@@ -145,7 +150,7 @@
       revealed = true;
       const mine = attempt.value.trim();
       answerBox.hidden = false;
-      Ui.put(answerBox, Ui.answerCard(Srs.face(card).back), Speech.button(() => Srs.face(card).back, 'Escuchar respuesta'), mine ? h('section', { class: 'mine-card' }, h('p', { class: 'answer-label' }, 'Tú escribiste'), h('p', null, mine)) : null);
+      Ui.put(answerBox, Ui.answerCard(Srs.face(card).back), card.occlusion ? Occlusion.figure(card.occlusion, true) : null, Speech.button(() => Srs.face(card).back, 'Escuchar respuesta'), mine ? h('section', { class: 'mine-card' }, h('p', { class: 'answer-label' }, 'Tú escribiste'), h('p', null, mine)) : null);
       actions.replaceChildren(...GRADES.map(([g, label, cls], i) => h('button', { class: `btn grade grade-${cls}`, onclick: () => grade(g) },
         h('span', { class: 'kbd' }, i + 1), label, h('small', null, intervalLabel(Srs.review(card, g, today).interval)))));
       actions.querySelector('.grade-good').focus({ preventScroll: true });
