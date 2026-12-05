@@ -6,10 +6,14 @@
     [Srs.GRADE.GOOD, 'Bien', 'good'], [Srs.GRADE.EASY, 'Fácil', 'easy'],
   ];
 
+  // Set by the view: «Difíciles» reviews the cards you fail most instead of today's due ones.
+  let isHardMode = false;
+
   function queueFor(subjectId) {
     const state = App.scope(subjectId);
     const today = App.today();
     const cards = state.cards.filter(c => !subjectId || c.subjectId === subjectId);
+    if (isHardMode) return Srs.hardQueue(cards, today);
     const act = state.activity[today] || { newCards: 0 };
     return Srs.dueQueue(cards, today, state.settings.newPerDay, act.newCards);
   }
@@ -95,8 +99,8 @@
     const upcoming = App.scope(subjectId).cards.filter(c => (!subjectId || c.subjectId === subjectId) && !c.paused && c.due && c.due > today).map(c => c.due).sort()[0];
     box.replaceChildren(h('div', { class: 'empty' },
       h('p', { class: 'empty-mark', 'aria-hidden': 'true' }, '✓'),
-      h('h2', null, reviewed ? `Listo: ${plural(reviewed, 'repaso', 'repasos')}.` : 'Nada pendiente por ahora.'),
-      h('p', { class: 'muted' }, upcoming ? `Las próximas tarjetas vuelven el ${Ui.dayName(upcoming)} ${Ui.shortDate(upcoming)}.` : 'Agrega tarjetas en tu materia o conviértelas desde un examen.'),
+      h('h2', null, reviewed ? `Listo: ${plural(reviewed, 'repaso', 'repasos')}.` : isHardMode ? 'No tienes tarjetas difíciles pendientes.' : 'Nada pendiente por ahora.'),
+      isHardMode ? h('p', { class: 'muted' }, 'Aquí llegan las tarjetas que fallas o marcas «Difícil». Las que respondes bien hoy vuelven mañana.') : h('p', { class: 'muted' }, upcoming ? `Las próximas tarjetas vuelven el ${Ui.dayName(upcoming)} ${Ui.shortDate(upcoming)}.` : 'Agrega tarjetas en tu materia o conviértelas desde un examen.'),
       h('div', { class: 'row center wrap' }, h('a', { href: `#juegos${subjectId ? `/${subjectId}` : ''}`, class: 'btn ghost' }, 'Practicar con un juego'), h('a', { href: '#hoy', class: 'btn primary' }, 'Volver a Hoy')),
       undoButton(box, subjectId, session)));
   }
@@ -112,7 +116,7 @@
   function cardFace(card, subject, attempt, enter, reveal) {
     return h('article', { class: `flash reel ${enter}`, style: { '--c': subject ? subject.color : 'var(--ink)' }, onclick: e => { if (!e.target.closest('textarea, button, a')) reveal(); } },
       h('div', { class: 'row between' }, Ui.subjectChip(subject), Srs.isNew(card) ? h('span', { class: 'tag tag-new' }, 'Nueva') : h('span', { class: 'muted small' }, `fallada ${plural(card.lapses, 'vez', 'veces')}`)),
-      h('p', { class: 'front' }, Srs.face(card).front), attempt,
+      h('p', { class: 'front' }, Srs.face(card).front), Speech.button(() => Srs.face(card).front, 'Escuchar pregunta'), attempt,
       h('p', { class: 'reel-hint muted small center', 'aria-hidden': 'true' }, 'Toca para ver la respuesta · desliza a la derecha para pasar, a la izquierda para volver'));
   }
 
@@ -141,7 +145,7 @@
       revealed = true;
       const mine = attempt.value.trim();
       answerBox.hidden = false;
-      Ui.put(answerBox, Ui.answerCard(Srs.face(card).back), mine ? h('section', { class: 'mine-card' }, h('p', { class: 'answer-label' }, 'Tú escribiste'), h('p', null, mine)) : null);
+      Ui.put(answerBox, Ui.answerCard(Srs.face(card).back), Speech.button(() => Srs.face(card).back, 'Escuchar respuesta'), mine ? h('section', { class: 'mine-card' }, h('p', { class: 'answer-label' }, 'Tú escribiste'), h('p', null, mine)) : null);
       actions.replaceChildren(...GRADES.map(([g, label, cls], i) => h('button', { class: `btn grade grade-${cls}`, onclick: () => grade(g) },
         h('span', { class: 'kbd' }, i + 1), label, h('small', null, intervalLabel(Srs.review(card, g, today).interval)))));
       actions.querySelector('.grade-good').focus({ preventScroll: true });
@@ -169,13 +173,20 @@
     if (!isTouch()) attempt.focus();
   }
 
-  App.views.repasar = (main, [subjectId]) => {
+  /** route: 'repasar' (due today) or 'dificiles' (the cards you fail most, any day). */
+  const view = route => (main, [subjectId]) => {
+    isHardMode = route === 'dificiles';
     const id = App.subject(subjectId) ? subjectId : null;
+    const other = isHardMode ? 'repasar' : 'dificiles';
     const box = h('div', { class: 'review' });
-    Ui.put(main, 
-      h('header', { class: 'page-head row between wrap' }, h('h1', null, 'Repasar'),
-        Ui.subjectSelect(App.scope().subjects, id, v => App.go(v ? `repasar/${v}` : 'repasar'))),
+    Ui.put(main,
+      h('header', { class: 'page-head row between wrap' }, h('h1', null, isHardMode ? 'Repasar las difíciles' : 'Repasar'),
+        h('div', { class: 'row wrap' },
+          h('a', { class: 'btn small ghost', href: `#${other}${id ? `/${id}` : ''}` }, isHardMode ? 'Volver a las de hoy' : 'Solo las difíciles'),
+          Ui.subjectSelect(App.scope().subjects, id, v => App.go(v ? `${route}/${v}` : route)))),
       box);
     show(box, id, { reviewed: 0, last: null, deck: [] });
   };
+  App.views.repasar = view('repasar');
+  App.views.dificiles = view('dificiles');
 })();

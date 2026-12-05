@@ -162,7 +162,21 @@
     return { lead, details: [...more, ...rest.flatMap(l => l.split(SENTENCE))] };
   }
 
-  const api = { answerParts, endlessSeconds, solutionSteps, normalize, shuffle, buildPool, choices, theoryItems, maskAnswer, isSolved, hangmanItems, weeklyQuiz, generateQuestions };
+  /** Cards holding every word of the query (any order, no accents or case), question hits first. */
+  function searchCards(cards, query, limit = Infinity) {
+    const words = normalize(query).split(' ').filter(Boolean);
+    if (!words.length) return [];
+    const hits = [];
+    for (const card of cards) {
+      const front = normalize(card.front);
+      const text = `${front} ${normalize(card.back)}`;
+      if (words.every(w => text.includes(w))) hits.push({ card, inFront: words.filter(w => front.includes(w)).length });
+    }
+    // Stable sort: equal scores keep the cards' own order.
+    return hits.sort((a, b) => b.inFront - a.inFront).slice(0, limit).map(hit => hit.card);
+  }
+
+  const api = { searchCards, answerParts, endlessSeconds, solutionSteps, normalize, shuffle, buildPool, choices, theoryItems, maskAnswer, isSolved, hangmanItems, weeklyQuiz, generateQuestions };
   root.Pool = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

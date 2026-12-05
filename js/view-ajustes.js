@@ -42,6 +42,29 @@
       h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: s.sound, onchange: e => set({ sound: e.target.checked }) }), 'Sonido al terminar cada fase'));
   }
 
+  /** Daily reminder: saved everywhere, scheduled only where the device can (the APK). */
+  function reminderPanel(state) {
+    const r = state.settings.reminder;
+    const canSchedule = Reminder.isAvailable();
+    const save = async patch => {
+      const next = { ...App.state.settings.reminder, ...patch };
+      try {
+        await Reminder.apply(next);
+      } catch (err) {
+        toast(`No pude programar el recordatorio: ${err.message}.`, 'error');
+        App.render(); // back to the saved values
+        return;
+      }
+      App.commit({ ...App.state, settings: { ...App.state.settings, reminder: next } }, { render: false });
+      toast(next.on ? `Te avisaré todos los días a las ${next.time}.` : 'Recordatorio apagado.');
+    };
+    return h('section', { class: 'panel stack' }, h('h2', null, 'Recordatorio diario'),
+      h('label', { class: 'row' }, h('input', { type: 'checkbox', checked: r.on, disabled: !canSchedule, onchange: e => save({ on: e.target.checked }) }), 'Avisarme para repasar'),
+      h('div', { class: 'field' }, h('label', { for: 'reminder-time' }, 'Hora'),
+        h('input', { id: 'reminder-time', class: 'input narrow', type: 'time', value: r.time, disabled: !canSchedule, onchange: e => { if (e.target.value) save({ time: e.target.value }); } })),
+      canSchedule ? null : h('p', { class: 'muted small' }, 'Funciona en la app de Android. En el navegador y en el computador la página no puede avisarte estando cerrada.'));
+  }
+
   function backup(state) {
     const exportData = () => {
       const next = { ...App.state, lastBackup: App.today() };
@@ -135,7 +158,7 @@
   }
 
   App.views.ajustes = main => {
-    Ui.put(main, h('header', { class: 'page-head' }, h('h1', null, 'Ajustes')), App.cloudPanel(), backup(App.state), canvasPanel(), settingsForm(App.state), lifePanel(App.state), danger(),
+    Ui.put(main, h('header', { class: 'page-head' }, h('h1', null, 'Ajustes')), App.cloudPanel(), backup(App.state), canvasPanel(), reminderPanel(App.state), settingsForm(App.state), lifePanel(App.state), danger(),
       h('p', { class: 'muted small' }, 'La rutina se basa en práctica de recuperación y repaso espaciado (Dunlosky et al., 2013; Karpicke y Roediger, 2008; Cepeda et al., 2006).'));
   };
 })();

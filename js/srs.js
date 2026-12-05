@@ -64,6 +64,18 @@
     return [...reviews, ...fresh];
   }
 
+  const HARD_EASE = 2.3;
+
+  /**
+   * Cards you struggle with (failed at least once, or graded "hard" until the ease dropped), worst first.
+   * A card graded well today leaves until tomorrow; one failed today stays, so it comes back in the session.
+   */
+  function hardQueue(cards, day) {
+    const isHard = c => !c.paused && !isNew(c) && (c.lapses > 0 || c.ease < HARD_EASE);
+    const doneToday = c => c.lastReview === day && c.due > day;
+    return cards.filter(c => isHard(c) && !doneToday(c)).sort((a, b) => b.lapses - a.lapses || a.ease - b.ease);
+  }
+
   const CLOZE = /\{\{(.+?)\}\}/g;
   const hasCloze = text => /\{\{.+?\}\}/.test(text);
 
@@ -100,7 +112,7 @@
     return [...kept, ...dueIds.filter(id => !kept.includes(id))];
   }
 
-  const api = { REQUEUE_TAIL, requeue, rotate, syncDeck, GRADE, MIN_EASE, LEARNED_DAYS, today, addDays, daysBetween, newCardState, isNew, review, isLearned, dueQueue, retakeDates, face, hasCloze };
+  const api = { REQUEUE_TAIL, requeue, rotate, syncDeck, GRADE, MIN_EASE, LEARNED_DAYS, today, addDays, daysBetween, newCardState, isNew, review, isLearned, dueQueue, hardQueue, retakeDates, face, hasCloze };
   root.Srs = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

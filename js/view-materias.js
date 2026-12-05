@@ -164,10 +164,8 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
   function cardSearch() {
     const results = h('div', { 'aria-live': 'polite' });
     const run = e => {
-      const term = Pool.normalize(e.target.value);
-      if (term.length < SEARCH_MIN_CHARS) { results.replaceChildren(); return; }
-      const scoped = App.scope();
-      const hits = scoped.cards.filter(c => Pool.normalize(`${c.front} ${c.back}`).includes(term));
+      if (Pool.normalize(e.target.value).length < SEARCH_MIN_CHARS) { results.replaceChildren(); return; }
+      const hits = Pool.searchCards(App.scope().cards, e.target.value);
       if (!hits.length) { results.replaceChildren(h('p', { class: 'muted small' }, 'Ninguna tarjeta coincide.')); return; }
       results.replaceChildren(h('ul', { class: 'card-list search-hits' }, hits.slice(0, SEARCH_LIMIT).map(c => h('li', null,
         h('a', { href: `#materia/${c.subjectId}`, class: 'card-row search-hit' }, Ui.subjectChip(App.subject(c.subjectId)),

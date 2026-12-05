@@ -56,6 +56,7 @@
       weeklyGoal: 300,
       sound: true,
       life: true,
+      reminder: { on: false, time: '20:00' },
     };
   }
 
@@ -137,12 +138,15 @@
     };
   }
 
+  const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
   function cleanSettings(s = {}) {
     const d = defaultSettings();
     const group = (key, max) => Object.fromEntries(Object.entries(d[key]).map(([k, v]) => [k, num((s[key] || {})[k], v, 1, max)]));
     return {
       newPerDay: num(s.newPerDay, d.newPerDay, 0, 200), session: group('session', 180), sunday: group('sunday', 180),
       pomodoro: group('pomodoro', 180), endless: group('endless', 180), weeklyGoal: num(s.weeklyGoal, d.weeklyGoal, 0, 10000), sound: s.sound !== false, life: s.life !== false,
+      reminder: { on: (s.reminder || {}).on === true, time: TIME.test((s.reminder || {}).time) ? s.reminder.time : d.reminder.time },
     };
   }
 
