@@ -113,10 +113,10 @@
   }
 
   /** The question side; tapping it (outside the answer box) shows the answer. enter: the side the card slides in from. */
-  function cardFace(card, subject, attempt, enter, reveal) {
+  function cardFace(card, subject, attempt, enter, reveal, picture) {
     return h('article', { class: `flash reel ${enter}`, style: { '--c': subject ? subject.color : 'var(--ink)' }, onclick: e => { if (!e.target.closest('textarea, button, a')) reveal(); } },
       h('div', { class: 'row between' }, Ui.subjectChip(subject), Srs.isNew(card) ? h('span', { class: 'tag tag-new' }, 'Nueva') : h('span', { class: 'muted small' }, `fallada ${plural(card.lapses, 'vez', 'veces')}`)),
-      h('p', { class: 'front' }, Srs.face(card).front), card.occlusion ? Occlusion.figure(card.occlusion, false) : null, Speech.button(() => Srs.face(card).front, 'Escuchar pregunta'), attempt,
+      h('p', { class: 'front' }, Srs.face(card).front), picture, Speech.button(() => Srs.face(card).front, 'Escuchar pregunta'), attempt,
       h('p', { class: 'reel-hint muted small center', 'aria-hidden': 'true' }, 'Toca para ver la respuesta · desliza a la derecha para pasar, a la izquierda para volver'));
   }
 
@@ -129,6 +129,7 @@
     let revealed = false;
     const attempt = h('textarea', { class: 'input', rows: 2, placeholder: 'Escribe tu respuesta antes de mirar (Enter para mostrar)', 'aria-label': 'Tu respuesta' });
     const answerBox = h('div', { class: 'answer-stack', hidden: true });
+    const picture = card.occlusion ? Occlusion.figure(card.occlusion, card.back) : null;
     const actions = h('div', { class: 'grades' }, h('button', { class: 'btn primary wide', onclick: () => reveal() }, 'Mostrar respuesta'));
 
     const grade = g => {
@@ -150,7 +151,8 @@
       revealed = true;
       const mine = attempt.value.trim();
       answerBox.hidden = false;
-      Ui.put(answerBox, Ui.answerCard(Srs.face(card).back), card.occlusion ? Occlusion.figure(card.occlusion, true) : null, Speech.button(() => Srs.face(card).back, 'Escuchar respuesta'), mine ? h('section', { class: 'mine-card' }, h('p', { class: 'answer-label' }, 'Tú escribiste'), h('p', null, mine)) : null);
+      if (picture) picture.reveal();
+      Ui.put(answerBox, Ui.answerCard(Srs.face(card).back), Speech.button(() => Srs.face(card).back, 'Escuchar respuesta'), mine ? h('section', { class: 'mine-card' }, h('p', { class: 'answer-label' }, 'Tú escribiste'), h('p', null, mine)) : null);
       actions.replaceChildren(...GRADES.map(([g, label, cls], i) => h('button', { class: `btn grade grade-${cls}`, onclick: () => grade(g) },
         h('span', { class: 'kbd' }, i + 1), label, h('small', null, intervalLabel(Srs.review(card, g, today).interval)))));
       actions.querySelector('.grade-good').focus({ preventScroll: true });
@@ -163,7 +165,7 @@
       if (!typing && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) move(box, subjectId, session, e.key === 'ArrowRight' ? 1 : -1, flash);
     };
 
-    const flash = cardFace(card, subject, attempt, enter, reveal);
+    const flash = cardFace(card, subject, attempt, enter, reveal, picture);
     onSwipe(flash, step => move(box, subjectId, session, step, flash));
 
     box.replaceChildren(

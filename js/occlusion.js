@@ -4,6 +4,7 @@
   const MIN_SIDE = 0.02; // boxes smaller than 2 % of the picture are stray taps, not zones
   const MAX_LABEL = 200;
   const FRONT = '¿Qué hay en la zona tapada?';
+  const LABEL_EDGE = 0.8; // past 80 % of the width or height, the name pill would spill out of the picture
 
   const clamp01 = v => Math.min(1, Math.max(0, v));
   const boxStyle = b => ({ '--x': String(b.x), '--y': String(b.y), '--w': String(b.w), '--h': String(b.h) });
@@ -14,14 +15,22 @@
     return { x: clamp01((e.clientX - r.left) / r.width), y: clamp01((e.clientY - r.top) / r.height) };
   }
 
-  /** The picture with the card's zone covered (question) or outlined (answer). */
-  function figure(occlusion, isRevealed) {
-    const box = h('div', { class: `occ-box ${isRevealed ? 'revealed' : ''}`, style: boxStyle(occlusion), 'aria-hidden': 'true' });
-    const wrap = h('figure', { class: 'occ' }, h('p', { class: 'muted small' }, 'Cargando imagen…'));
+  /**
+   * The picture with the card's zone covered. Its reveal() uncovers the zone in place and names it,
+   * so the answer is read on the same picture instead of a second copy.
+   */
+  function figure(occlusion, label) {
+    // The name pill goes under the zone, or above / to one side where it would leave the picture.
+    const place = [occlusion.y + occlusion.h > LABEL_EDGE ? 'label-above' : '', occlusion.x < 1 - LABEL_EDGE ? 'label-start' : occlusion.x + occlusion.w > LABEL_EDGE ? 'label-end' : ''].join(' ');
+    const box = h('div', { class: `occ-box covered ${place}`, style: boxStyle(occlusion) },
+      h('span', { class: 'occ-q', 'aria-hidden': 'true' }, '?'),
+      h('span', { class: 'occ-label' }, label));
+    const wrap = h('figure', { class: 'occ' }, h('p', { class: 'occ-note muted small' }, 'Cargando imagen…'));
     Images.url(occlusion.imageId).then(link => {
-      if (!link) { wrap.replaceChildren(h('p', { class: 'muted small' }, 'La imagen de esta tarjeta está en otro dispositivo: las imágenes se guardan solo donde las subiste.')); return; }
-      wrap.replaceChildren(h('img', { src: link, alt: isRevealed ? 'Imagen con la zona marcada' : 'Imagen con una zona tapada' }), box);
-    }).catch(err => wrap.replaceChildren(h('p', { class: 'muted small' }, `No pude abrir la imagen: ${err.message}`)));
+      if (!link) { wrap.replaceChildren(h('p', { class: 'occ-note muted small' }, 'La imagen de esta tarjeta está en otro dispositivo: las imágenes se guardan solo donde las subiste.')); return; }
+      wrap.replaceChildren(h('img', { src: link, alt: 'Imagen con una zona tapada' }), box);
+    }).catch(err => wrap.replaceChildren(h('p', { class: 'occ-note muted small' }, `No pude abrir la imagen: ${err.message}`)));
+    wrap.reveal = () => { box.classList.replace('covered', 'revealed'); };
     return wrap;
   }
 
