@@ -33,6 +33,12 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+
+        <provider
+            android:name=".PdfAssetProvider"
+            android:authorities="${applicationId}.biblioteca"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 
     <!-- Permissions -->

@@ -325,6 +325,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
           h('a', { href: `#juegos/${subject.id}`, class: 'btn ghost' }, 'Jugar'),
           h('a', { href: `#crono/guiada/${subject.id}`, class: 'btn ghost' }, 'Sesión guiada'))),
       App.canvasMaterial(subject),
+      App.libraryPdfs(subject),
       App.localPdfs(subject),
       h('div', { class: 'grid-2' },
         h('section', { class: 'stack' }, h('div', { class: 'row between wrap' }, h('h2', null, 'Exámenes'),
