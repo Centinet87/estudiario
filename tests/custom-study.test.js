@@ -55,3 +55,11 @@ test('an occlusion card keeps its lapse day and the «hide all zones» mode', ()
   assert.deepEqual(saved.occlusion, box);
   assert.equal(saved.lastLapse, DAY);
 });
+
+test('a card reviewed ahead today leaves the ahead queue even if its new due day is still inside the window', () => {
+  const ahead = card('a', { reps: 1, interval: 1, lastReview: '2026-12-04', due: '2026-12-06' });
+  const graded = Srs.review(ahead, Srs.GRADE.GOOD, DAY);
+
+  assert.ok(graded.due <= Srs.addDays(DAY, 7));
+  assert.deepEqual(Srs.aheadQueue([graded], DAY, 7), []);
+});

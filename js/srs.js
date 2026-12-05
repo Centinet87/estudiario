@@ -91,7 +91,8 @@
   /** Anki's custom study «review ahead»: reviews due in the next `days` days, soonest first. */
   function aheadQueue(cards, day, days) {
     const until = addDays(day, days);
-    return cards.filter(c => !c.paused && !isNew(c) && c.due && c.due > day && c.due <= until)
+    // Reviewed today means done: a card graded ahead can land inside the window again and would loop.
+    return cards.filter(c => !c.paused && !isNew(c) && c.lastReview !== day && c.due && c.due > day && c.due <= until)
       .sort((a, b) => a.due.localeCompare(b.due));
   }
 

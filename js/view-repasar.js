@@ -201,9 +201,9 @@
     const id = App.subject(subjectId) ? subjectId : null;
     const box = h('div', { class: 'review' });
     const restart = () => show(box, id, { reviewed: 0, last: null, deck: [] });
-    const modeSelect = h('select', { class: 'input narrow', 'aria-label': 'Qué repasar', onchange: e => App.go(`${e.target.value}${id ? `/${id}` : ''}`) },
+    const modeSelect = h('select', { class: 'input', 'aria-label': 'Qué repasar', onchange: e => App.go(`${e.target.value}${id ? `/${id}` : ''}`) },
       Object.entries(MODES).map(([key, m]) => h('option', { value: key, selected: key === route }, m.option)));
-    const daysSelect = MODES[route].hasDays ? h('select', { class: 'input narrow', 'aria-label': route === 'olvidadas' ? 'Falladas en los últimos' : 'Que vencen en los próximos', onchange: e => { customDays = Number(e.target.value); restart(); } },
+    const daysSelect = MODES[route].hasDays ? h('select', { class: 'input', 'aria-label': route === 'olvidadas' ? 'Falladas en los últimos' : 'Que vencen en los próximos', onchange: e => { customDays = Number(e.target.value); restart(); } },
       DAY_CHOICES.map(n => h('option', { value: n, selected: n === customDays }, `${route === 'olvidadas' ? 'últimos' : 'próximos'} ${plural(n, 'día', 'días')}`))) : null;
     Ui.put(main,
       h('header', { class: 'page-head row between wrap' }, h('h1', null, MODES[route].title),
