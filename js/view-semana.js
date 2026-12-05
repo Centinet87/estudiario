@@ -56,6 +56,8 @@
     const r = Stats.retention(state.activity, today, RETENTION_DAYS);
     const due = Stats.forecast(state.cards, today, FORECAST_DAYS);
     const m = Stats.maturity(state.cards);
+    const paused = state.cards.filter(c => c.paused).length;
+    const dailyLoad = Math.round(due.reduce((a, b) => a + b, 0) / FORECAST_DAYS);
     const max = Math.max(1, ...due);
     const days = Array.from({ length: FORECAST_DAYS }, (_, i) => Srs.addDays(today, i));
     const hint = r.rate === null ? 'Se calcula con tus repasos desde hoy.'
@@ -67,9 +69,11 @@
         h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, r.rate === null ? '—' : percent(r.rate)), h('span', { class: 'muted small' }, `aciertos en repasos (${RETENTION_DAYS} días)`)),
         h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.mature), h('span', { class: 'muted small' }, 'maduras (vuelven en 21+ días)')),
         h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.learning), h('span', { class: 'muted small' }, 'en aprendizaje')),
-        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.fresh), h('span', { class: 'muted small' }, 'sin ver'))),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.fresh), h('span', { class: 'muted small' }, 'sin ver')),
+        paused ? h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, paused), h('span', { class: 'muted small' }, 'pausadas')) : null),
       h('p', { class: 'muted small' }, hint),
       h('h3', null, 'Repasos de los próximos 7 días'),
+      h('p', { class: 'muted small' }, `Mañana: ${plural(due[1], 'tarjeta', 'tarjetas')} · carga promedio: ${plural(dailyLoad, 'tarjeta', 'tarjetas')} al día.`),
       h('div', { class: 'chart', role: 'img', 'aria-label': days.map((d, i) => `${Ui.dayName(d)}: ${due[i]} tarjetas`).join(', ') },
         days.map((d, i) => h('div', { class: `col ${i === 0 ? 'today' : ''}` },
           h('span', { class: 'col-value mono' }, due[i] || ''),

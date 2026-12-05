@@ -57,6 +57,7 @@
       sound: true,
       life: true,
       reminder: { on: false, time: '20:00' },
+      leechAction: 'pause',
     };
   }
 
@@ -108,6 +109,7 @@
       reps: num(c.reps, 0, 0, 1e5), interval: num(c.interval, 0, 0, 1e5), ease: num(c.ease, base.ease, Srs.MIN_EASE, 5),
       due: date(c.due), lapses: num(c.lapses, 0, 0, 1e5),
       goodDays: Array.isArray(c.goodDays) ? c.goodDays.filter(d => date(d)).slice(-20) : [], lastReview: date(c.lastReview),
+      ...(date(c.lastLapse) ? { lastLapse: date(c.lastLapse) } : {}),
       ...(c.paused === true ? { paused: true } : {}),
       ...(cleanOcclusion(c.occlusion) ? { occlusion: cleanOcclusion(c.occlusion) } : {}),
     };
@@ -118,7 +120,7 @@
   /** An image card's hidden box, as fractions of the image so it fits any screen size; null if malformed. */
   function cleanOcclusion(o) {
     if (!o || !isText(o.imageId, 64) || ![o.x, o.y, o.w, o.h].every(isFraction) || o.x + o.w > 1 || o.y + o.h > 1 || !o.w || !o.h) return null;
-    return { imageId: o.imageId, x: o.x, y: o.y, w: o.w, h: o.h };
+    return { imageId: o.imageId, x: o.x, y: o.y, w: o.w, h: o.h, ...(o.hideAll === true ? { hideAll: true } : {}) };
   }
 
   function cleanQuestion(q, ids) {
@@ -148,6 +150,8 @@
   }
 
   const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+  // Anki's leech actions: suspend the card, or only tag it and keep it in the queue.
+  const LEECH_ACTIONS = ['pause', 'mark'];
 
   function cleanSettings(s = {}) {
     const d = defaultSettings();
@@ -156,6 +160,7 @@
       newPerDay: num(s.newPerDay, d.newPerDay, 0, 200), session: group('session', 180), sunday: group('sunday', 180),
       pomodoro: group('pomodoro', 180), endless: group('endless', 180), weeklyGoal: num(s.weeklyGoal, d.weeklyGoal, 0, 10000), sound: s.sound !== false, life: s.life !== false,
       reminder: { on: (s.reminder || {}).on === true, time: TIME.test((s.reminder || {}).time) ? s.reminder.time : d.reminder.time },
+      leechAction: LEECH_ACTIONS.includes(s.leechAction) ? s.leechAction : d.leechAction,
     };
   }
 

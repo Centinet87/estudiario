@@ -16,7 +16,7 @@
   const TOP_ROUTES = new Set(['examenes', 'semana', 'ajustes']);
   const TABS = new Set(NAV.map(([route]) => route));
   // Inner pages light up the tab they belong to, so you always see where you are.
-  const TAB_OF = { materia: 'materias', carrera: 'materias', examen: 'examenes', dificiles: 'repasar' };
+  const TAB_OF = { materia: 'materias', carrera: 'materias', examen: 'examenes', dificiles: 'repasar', olvidadas: 'repasar', adelantar: 'repasar' };
 
   const App = {
     state: null,
@@ -208,7 +208,7 @@
     App.commit(Store.addSeed(App.state, window.SEMILLA), { render: false });
   }
 
-  const SUBJECT_ROUTES = new Set(['materia', 'repasar', 'dificiles', 'juegos']);
+  const SUBJECT_ROUTES = new Set(['materia', 'repasar', 'dificiles', 'olvidadas', 'adelantar', 'juegos']);
 
   /** The page takes the look of its career (or the active one), and the color of the subject it is about. */
   function applyLook(main, name, params) {

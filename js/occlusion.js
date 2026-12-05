@@ -18,8 +18,9 @@
   /**
    * The picture with the card's zone covered. Its reveal() uncovers the zone in place and names it,
    * so the answer is read on the same picture instead of a second copy.
+   * others: the image's other zones, covered plainly so they don't give the answer away (Anki's «hide all, guess one»).
    */
-  function figure(occlusion, label) {
+  function figure(occlusion, label, others = []) {
     // The name pill goes under the zone, or above / to one side where it would leave the picture.
     const place = [occlusion.y + occlusion.h > LABEL_EDGE ? 'label-above' : '', occlusion.x < 1 - LABEL_EDGE ? 'label-start' : occlusion.x + occlusion.w > LABEL_EDGE ? 'label-end' : ''].join(' ');
     const box = h('div', { class: `occ-box covered ${place}`, style: boxStyle(occlusion) },
@@ -28,7 +29,7 @@
     const wrap = h('figure', { class: 'occ' }, h('p', { class: 'occ-note muted small' }, 'Cargando imagen…'));
     Images.url(occlusion.imageId).then(link => {
       if (!link) { wrap.replaceChildren(h('p', { class: 'occ-note muted small' }, 'La imagen de esta tarjeta está en otro dispositivo: las imágenes se guardan solo donde las subiste.')); return; }
-      wrap.replaceChildren(h('img', { src: link, alt: 'Imagen con una zona tapada' }), box);
+      wrap.replaceChildren(h('img', { src: link, alt: 'Imagen con una zona tapada' }), ...others.map(o => h('div', { class: 'occ-box masked', style: boxStyle(o), 'aria-hidden': 'true' })), box);
     }).catch(err => wrap.replaceChildren(h('p', { class: 'occ-note muted small' }, `No pude abrir la imagen: ${err.message}`)));
     wrap.reveal = () => { box.classList.replace('covered', 'revealed'); };
     return wrap;
@@ -41,6 +42,7 @@
     const stage = h('div', { class: 'occ occ-stage' });
     const list = h('ol', { class: 'occ-list' });
     const create = h('button', { class: 'btn primary', type: 'button', disabled: true, onclick: () => save() }, 'Crear tarjetas');
+    const hideAll = h('input', { type: 'checkbox', checked: true });
 
     const redraw = () => {
       stage.querySelectorAll('.occ-box').forEach(el => el.remove());
@@ -97,7 +99,7 @@
       const named = boxes.filter(b => b.label.trim());
       try {
         const imageId = await Images.add(file);
-        const cards = named.map(b => ({ front: FRONT, back: b.label.trim(), occlusion: { imageId, x: b.x, y: b.y, w: b.w, h: b.h } }));
+        const cards = named.map(b => ({ front: FRONT, back: b.label.trim(), occlusion: { imageId, x: b.x, y: b.y, w: b.w, h: b.h, ...(hideAll.checked ? { hideAll: true } : {}) } }));
         App.commit(Store.addCards(App.state, subject.id, cards));
         toast(`Agregué ${plural(cards.length, 'tarjeta', 'tarjetas')} con la imagen.`);
       } catch (err) {
@@ -109,7 +111,9 @@
       h('div', { class: 'stack' },
         h('p', { class: 'muted small' }, 'Sube una imagen (un corte anatómico, una placa, un circuito) y arrastra para tapar cada parte que quieras aprender. Cada zona con nombre es una tarjeta. La imagen queda guardada solo en este dispositivo.'),
         h('label', { class: 'btn ghost file-btn' }, 'Elegir imagen', h('input', { type: 'file', accept: 'image/png,image/jpeg,image/gif,image/webp', class: 'sr-only', onchange: pick })),
-        stage, list, h('div', { class: 'row end' }, create)));
+        stage, list,
+        h('label', { class: 'row small' }, hideAll, 'Tapar también las otras zonas al repasar (así no te soplan la respuesta)'),
+        h('div', { class: 'row end' }, create)));
   }
 
   root.Occlusion = { figure, editor };

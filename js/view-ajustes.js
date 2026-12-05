@@ -65,6 +65,20 @@
       canSchedule ? null : h('p', { class: 'muted small' }, 'Funciona en la app de Android. En el navegador y en el computador la página no puede avisarte estando cerrada.'));
   }
 
+  /** Anki's leech action: after 8 fails, pause the card or only mark it. */
+  function leechPanel(state) {
+    const save = value => {
+      App.commit({ ...App.state, settings: { ...App.state.settings, leechAction: value } }, { render: false });
+      toast(value === 'pause' ? 'Las sanguijuelas se pausarán solas.' : 'Las sanguijuelas solo quedarán marcadas.');
+    };
+    return h('section', { class: 'panel stack' }, h('h2', null, 'Tarjetas sanguijuela'),
+      h('p', { class: 'muted small' }, `Una tarjeta que fallas ${Srs.LEECH_LAPSES} veces te quita tiempo sin que la aprendas. Conviene reescribirla o dividirla.`),
+      h('div', { class: 'field' }, h('label', { for: 'leech-action' }, 'Cuando una tarjeta llega a eso'),
+        h('select', { id: 'leech-action', class: 'input narrow', onchange: e => save(e.target.value) },
+          h('option', { value: 'pause', selected: state.settings.leechAction === 'pause' }, 'Pausarla'),
+          h('option', { value: 'mark', selected: state.settings.leechAction === 'mark' }, 'Solo marcarla'))));
+  }
+
   function backup(state) {
     const exportData = () => {
       const next = { ...App.state, lastBackup: App.today() };
@@ -158,7 +172,7 @@
   }
 
   App.views.ajustes = main => {
-    Ui.put(main, h('header', { class: 'page-head' }, h('h1', null, 'Ajustes')), App.cloudPanel(), backup(App.state), canvasPanel(), reminderPanel(App.state), settingsForm(App.state), lifePanel(App.state), danger(),
+    Ui.put(main, h('header', { class: 'page-head' }, h('h1', null, 'Ajustes')), App.cloudPanel(), backup(App.state), canvasPanel(), reminderPanel(App.state), leechPanel(App.state), settingsForm(App.state), lifePanel(App.state), danger(),
       h('p', { class: 'muted small' }, 'La rutina se basa en práctica de recuperación y repaso espaciado (Dunlosky et al., 2013; Karpicke y Roediger, 2008; Cepeda et al., 2006).'));
   };
 })();

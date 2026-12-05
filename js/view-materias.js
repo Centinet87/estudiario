@@ -243,7 +243,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
     const more = cards.length - limit;
     const showMore = () => wrap.replaceWith(cardList(subject, filter, limit + CARD_PAGE * 5));
     const wrap = h('div', { class: 'stack card-list-wrap' }, h('ul', { class: 'card-list' }, cards.slice(0, limit).map(card => {
-      const status = card.paused ? ['paused', Srs.isLeech(card) ? `Pausada · fallada ${card.lapses} veces` : 'Pausada'] : Srs.isLearned(card) ? ['learned', 'Aprendida'] : Srs.isNew(card) ? ['new', 'Nueva'] : card.due <= today ? ['due', 'Para hoy'] : ['later', `Vuelve el ${Ui.shortDate(card.due)}`];
+      const status = card.paused ? ['paused', Srs.isLeech(card) ? `Pausada · fallada ${card.lapses} veces` : 'Pausada'] : Srs.isLeech(card) ? ['paused', `Sanguijuela · fallada ${card.lapses} veces`] : Srs.isLearned(card) ? ['learned', 'Aprendida'] : Srs.isNew(card) ? ['new', 'Nueva'] : card.due <= today ? ['due', 'Para hoy'] : ['later', `Vuelve el ${Ui.shortDate(card.due)}`];
       const row = h('li', { class: 'card-row' },
         h('div', { class: 'card-text' }, h('strong', null, card.front), h('span', null, card.back)),
         h('span', { class: `tag tag-${status[0]}` }, status[1]),
