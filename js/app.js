@@ -96,7 +96,7 @@
       if (!t) return 0;
       const minutes = Math.round(Timer.workMs(t, Date.now()) / 60000);
       App.setTimer(null);
-      document.title = 'Estudio';
+      document.title = 'Estudiario';
       if (minutes > 0) {
         App.commit(Store.logActivity(App.state, App.today(), { minutes, subjectId: t.subjectId }), { render: false });
         toast(`Registré ${Ui.plural(minutes, 'minuto', 'minutos')} de estudio.`);
@@ -227,7 +227,7 @@
         h('span', { class: 'nav-icon' }, Ui.icon(route)), h('span', { class: 'nav-label' }, label))));
     const top = document.getElementById('topbar');
     top.replaceChildren(
-      h('a', { class: 'topbar-brand', href: '#hoy' }, h('img', { class: 'brand-mark', src: 'icon.svg', alt: '', width: '30', height: '30' }), h('span', null, 'Estudio')),
+      h('a', { class: 'topbar-brand', href: '#hoy' }, h('img', { class: 'brand-mark', src: 'icon.svg', alt: '', width: '30', height: '30' }), h('span', null, 'Estudiario')),
       h('nav', { class: 'topbar-actions', 'aria-label': 'Más secciones' },
         NAV.filter(([route]) => TOP_ROUTES.has(route)).map(([route, label]) =>
           h('a', { class: 'topbar-btn', href: `#${route}`, 'data-route': route, 'aria-label': label }, Ui.icon(route), h('span', { class: 'topbar-label', 'aria-hidden': 'true' }, label)))));

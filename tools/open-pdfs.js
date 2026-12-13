@@ -1,5 +1,5 @@
 // Downloads the free, legal PDFs listed in tools/open-pdfs.json into libros-abiertos/<career>/<subject>/, skipping files already there.
-// Usage, from the app-estudio folder:  node tools/open-pdfs.js [folder]
+// Usage, from the estudiario folder:  node tools/open-pdfs.js [folder]
 const fs = require('node:fs');
 const path = require('node:path');
 const { Readable, Transform } = require('node:stream');

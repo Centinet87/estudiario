@@ -1,4 +1,4 @@
-# Estudio
+# Estudiario
 
 App para estudiar por cuenta propia: tarjetas con repetición espaciada, exámenes con pauta, juegos y cronómetro. Funciona en el navegador, en Android (Capacitor) y en Windows (Tauri).
 

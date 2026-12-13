@@ -1,7 +1,7 @@
 // Downloads your active Canvas courses and pending tasks into js/canvas-datos.js, which the app reads on start.
 // The browser cannot call Canvas itself (no CORS), and this way the token never reaches the app.
 // Token: CANVAS_TOKEN / CANVAS_URL env vars, else ~/.mcp-universidades.env (same file the universities MCP uses).
-// Usage, from the app-estudio folder:  node tools/sync-canvas.js
+// Usage, from the estudiario folder:  node tools/sync-canvas.js
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');

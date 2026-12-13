@@ -141,7 +141,7 @@
       h('p', null, c
         ? `Última sincronización: ${when.replace(/\.$/, '')}. ${Ui.plural(c.courses.length, 'curso', 'cursos')} y ${Ui.plural(c.tasks.filter(t => !t.done).length, 'tarea pendiente', 'tareas pendientes')}.`
         : 'Todavía no sincronizas con Canvas.'),
-      h('p', { class: 'muted small' }, 'Para traer tus cursos y tareas, abre una terminal en la carpeta app-estudio, corre este comando y recarga la app. Usa el token guardado en .mcp-universidades.env; la app nunca lo ve.'),
+      h('p', { class: 'muted small' }, 'Para traer tus cursos y tareas, abre una terminal en la carpeta estudiario, corre este comando y recarga la app. Usa el token guardado en .mcp-universidades.env; la app nunca lo ve.'),
       h('code', { class: 'input mono' }, 'node tools/sync-canvas.js'));
   }
 

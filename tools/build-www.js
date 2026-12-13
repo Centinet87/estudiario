@@ -1,5 +1,5 @@
 // Copies the app into www/, the folder Firebase Hosting and Capacitor (Android) publish, with the Firebase SDK bundled locally.
-// Usage, from app-estudio:  node tools/build-www.js            (web, without the personal Canvas data)
+// Usage, from estudiario:  node tools/build-www.js            (web, without the personal Canvas data)
 //                           node tools/build-www.js --android  (APK)
 //                           node tools/build-www.js --desktop  (Tauri installer)
 const fs = require('node:fs');

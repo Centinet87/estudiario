@@ -1,6 +1,6 @@
 // Downloads the PDFs of your active Canvas courses to a local folder, one subfolder per course, skipping files already there.
 // Then load them in the app from each subject's «Material» (Cargar PDF accepts many files at once).
-// Usage, from the app-estudio folder:  node tools/canvas-pdfs.js --list   (only sizes)   |   node tools/canvas-pdfs.js [folder] [--only=ELECTRICIDAD,SIST]
+// Usage, from the estudiario folder:  node tools/canvas-pdfs.js --list   (only sizes)   |   node tools/canvas-pdfs.js [folder] [--only=ELECTRICIDAD,SIST]
 const fs = require('node:fs');
 const path = require('node:path');
 const { readConfig, getAll, getOnce, fileType, TERM_PREFIX } = require('./sync-canvas.js');
