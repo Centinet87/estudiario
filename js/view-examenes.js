@@ -3,12 +3,14 @@
   const { h, toast, confirmBox, plural } = Ui;
 
   function status(exam, today) {
-    const best = exam.attempts.length ? Math.max(...exam.attempts.map(a => a.score)) : null;
-    const pending = exam.retakes.find(r => !r.done);
     if (!exam.attempts.length) return ['Sin rendir', 'new'];
+    // Each attempt carries the number of questions it had: refreshed material can change how many the exam has now.
+    const best = exam.attempts.reduce((top, a) => (a.score > top.score ? a : top));
+    const score = `${best.score}/${best.total || exam.questions.length}`;
+    const pending = exam.retakes.find(r => !r.done);
     if (pending && pending.due <= today) return ['Toca repetirlo', 'due'];
     if (pending) return [`Repetir el ${Ui.shortDate(pending.due)}`, 'later'];
-    return exam.attempts.some(a => a.passed) ? [`Aprobado · mejor ${best}/${exam.questions.length}`, 'learned'] : [`Mejor ${best}/${exam.questions.length}`, 'later'];
+    return exam.attempts.some(a => a.passed) ? [`Aprobado · mejor ${score}`, 'learned'] : [`Mejor ${score}`, 'later'];
   }
 
   const EXAM_SIZE = 20;
