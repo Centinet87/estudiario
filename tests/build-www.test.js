@@ -11,7 +11,9 @@ test('the web build drops the personal Canvas data script and keeps the rest', (
 
   assert.ok(!html.includes('canvas-datos.js'));
   assert.ok(html.includes('<script src="js/canvas.js"></script>'));
-  assert.ok(html.includes('<script src="js/contenido.js"></script>'));
+  assert.ok(html.includes('<script src="js/semilla.js"></script>'));
+  // The course material is not a tag: app.js loads it after the first paint.
+  assert.ok(!html.includes('contenido.js'));
 });
 
 test('the web build fails loudly if index.html no longer loads the Canvas data', () => {

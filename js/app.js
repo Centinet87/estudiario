@@ -32,12 +32,15 @@
     kindFor: subjectId => Store.careerKind(Store.careerOf(App.state, subjectId) || App.activeCareer(), App.state),
     setCareer(id) { if (id !== App.state.activeCareerId) App.commit({ ...App.state, activeCareerId: id }, { render: false }); },
 
-    /** Replaces the state, saves it, and re-renders unless told not to. */
-    commit(next, { render = true } = {}) {
+    /**
+     * Replaces the state, saves it, and re-renders unless told not to.
+     * `derived` marks a change the app itself works out from bundled data (seed, Canvas, packs),
+     * not the user's work: it is saved but never pushed, so it cannot beat the account copy.
+     */
+    commit(next, { render = true, derived = false } = {}) {
       App.state = next;
       try { Store.save(next, localStorage); } catch (err) { toast(err.message, 'error'); }
-      // Changes made while starting (seed, Canvas, packs) are derived, not the user's: they must not beat the account copy.
-      if (App.isReady) Cloud.changed();
+      if (App.isReady && !derived) Cloud.changed();
       if (render) App.render();
     },
 
@@ -190,9 +193,35 @@
       if (subject && next.exams.some(e => e.subjectId === subject.id && e.title === item.exam.title)) [next] = Store.addPack(next, subject.id, { cards: [], exams: [item.exam] });
     }
     if (next === App.state) return;
-    App.commit(next, { render: false });
+    App.commit(next, { render: false, derived: true });
+    App.refreshFromOutside();
     if (added) toast(`Agregué ${Ui.plural(added, 'tarjeta', 'tarjetas')} del material de tus cursos.`);
   }
+
+  const CONTENT_SRC = 'js/contenido.js';
+  let contentLoaded = null;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.onload = resolve;
+      el.onerror = () => reject(new Error(`No pude cargar ${src}.`));
+      document.head.append(el);
+    });
+  }
+
+  /**
+   * The bundled course material weighs over a megabyte, so index.html does not load it: it comes in
+   * after the first screen is drawn, and only once. Then the subjects that have a pack get their cards.
+   */
+  function refreshContent() {
+    contentLoaded = contentLoaded || loadScript(CONTENT_SRC);
+    return contentLoaded.then(loadContent).catch(err => toast(err.message, 'error'));
+  }
+
+  const IDLE_TIMEOUT_MS = 4000;
+  const whenIdle = fn => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: IDLE_TIMEOUT_MS }) : setTimeout(fn, 300));
 
   /** Saves from before careers existed: file the example subjects under their career and semesters, once. */
   function placeOldSeed() {
@@ -310,8 +339,7 @@
     if (filled !== App.state) App.commit(filled, { render: false });
     if (added) toast(`Creé ${Ui.plural(added, 'tarjeta', 'tarjetas')} con las preguntas de tus exámenes.`);
     syncCanvas();
-    loadContent();
-    App.loadContent = loadContent;
+    App.loadContent = refreshContent;
     // PDFs of deleted subjects would only take space.
     Pdfs.removeOrphans(App.state.subjects.map(s => s.id)).catch(err => toast(`No pude ordenar tus PDF guardados: ${err.message}`, 'error'));
     // Same for pictures of image cards that were deleted.
@@ -332,6 +360,7 @@
     document.addEventListener('visibilitychange', refreshIfNewDay);
     App.render();
     App.isReady = true;
+    whenIdle(refreshContent);
     // Only the account panel is redrawn, so a sync never steals focus from a field being edited.
     Cloud.onChange = () => {
       const panel = document.getElementById('cloud-panel');
