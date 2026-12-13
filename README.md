@@ -10,7 +10,7 @@ Web: https://estudio-autodidacta.web.app
 - **Exámenes**: los rindes con tiempo, se corrigen solos y lo que fallas vuelve a Repasar. «Ver resuelto» muestra cada pregunta con su desglose paso a paso: qué te piden, la fórmula, por qué se usa y cómo se llega a la respuesta.
 - **Juegos**: parejas, contrarreloj, contrarreloj infinito, verdadero o falso y ahorcado, con tus propias tarjetas.
 - **Cronómetro**: pomodoro y sesiones guiadas que suman minutos a tu semana.
-- **Semana**: calendario de estudio y registro de sueño y ánimo.
+- **Semana**: calendario de estudio, registro de sueño y ánimo, y los apuntes que escribiste en las sesiones.
 - Sincroniza entre dispositivos con una cuenta de Google (Firebase).
 
 Trae de ejemplo 15 materias de medicina y un ramo de física (Electricidad y magnetismo).

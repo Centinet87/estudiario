@@ -36,14 +36,17 @@
     return !pack.kind || careerKind(careerOf(state, subjectId), state) === pack.kind;
   }
 
-  /** The state seen from one career: only its subjects and their cards, exams, notes. A null career sees everything. */
+  /**
+   * The state seen from one career: only its subjects and their cards, exams, notes. A null career sees everything.
+   * A note written with no subject chosen belongs to no career, so it stays visible in every one.
+   */
   function scope(state, careerId) {
     if (!careerId) return state;
     const semIds = new Set(state.semesters.filter(s => s.careerId === careerId).map(s => s.id));
     const subjects = state.subjects.filter(s => semIds.has(s.semesterId));
     const ids = new Set(subjects.map(s => s.id));
     const mine = x => ids.has(x.subjectId);
-    return { ...state, subjects, cards: state.cards.filter(mine), exams: state.exams.filter(mine), notes: state.notes.filter(mine) };
+    return { ...state, subjects, cards: state.cards.filter(mine), exams: state.exams.filter(mine), notes: state.notes.filter(n => !n.subjectId || mine(n)) };
   }
 
   function defaultSettings() {

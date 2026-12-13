@@ -34,6 +34,19 @@ test('scope keeps only the subjects, cards and exams of one career', () => {
   assert.equal(Store.scope(s, null), s);
 });
 
+test('scope keeps the notes of its career plus the ones written without a subject', () => {
+  const { s, med, a, b } = twoCareers();
+  const notes = [
+    { id: 'n1', date: '2026-12-12', subjectId: a.id, kind: 'Tarjetas', text: 'de medicina' },
+    { id: 'n2', date: '2026-12-12', subjectId: b.id, kind: 'Tarjetas', text: 'de la otra carrera' },
+    { id: 'n3', date: '2026-12-12', subjectId: null, kind: 'Tema nuevo', text: 'sin materia' },
+  ];
+
+  const scoped = Store.scope({ ...s, notes }, med.id);
+
+  assert.deepEqual(scoped.notes.map(n => n.id), ['n1', 'n3']);
+});
+
 test('careerOf finds the career of a subject', () => {
   const { s, eng, b } = twoCareers();
   assert.equal(Store.careerOf(s, b.id).id, eng.id);

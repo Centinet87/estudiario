@@ -165,6 +165,34 @@
     step();
   }
 
+  const NOTES_PAGE = 10;
+
+  /** The guided sessions ask you to write from memory; this is where you read it back, newest first. */
+  function notesPanel(state) {
+    if (!state.notes.length) return null;
+    const box = h('div', { class: 'stack' });
+    const fill = (limit = NOTES_PAGE) => {
+      const notes = [...App.scope().notes].reverse();
+      const remove = async note => {
+        if (!(await Ui.confirmBox('¿Borrar el apunte del ' + Ui.shortDate(note.date) + '?', 'Borrar', true))) return;
+        App.commit(Store.removeFrom(App.state, 'notes', note.id), { render: false });
+        fill(limit);
+      };
+      const more = notes.length - limit;
+      box.replaceChildren(
+        h('p', { class: 'muted small' }, plural(notes.length, 'apunte', 'apuntes')),
+        h('ul', { class: 'notes' }, notes.slice(0, limit).map(note => h('li', null,
+          h('div', { class: 'row between wrap' },
+            h('span', { class: 'muted small' }, `${Ui.shortDate(note.date)} · ${note.kind}`),
+            Ui.subjectChip(App.subject(note.subjectId)),
+            h('button', { class: 'icon-btn', 'aria-label': `Borrar el apunte del ${Ui.shortDate(note.date)}`, onclick: () => remove(note) }, '×')),
+          h('p', null, note.text)))),
+        more > 0 ? h('button', { class: 'btn ghost wide', type: 'button', onclick: () => fill(limit + NOTES_PAGE * 2) }, `Mostrar ${Math.min(more, NOTES_PAGE * 2)} más (quedan ${more})`) : null);
+    };
+    fill();
+    return h('details', { class: 'panel' }, h('summary', null, 'Tus apuntes de las sesiones'), box);
+  }
+
   App.views.semana = (main, [sub]) => {
     if (sub === 'quiz') { quiz(main); return; }
     const state = App.scope();
@@ -178,7 +206,8 @@
       cardStats(state, today),
       heatmap(state, today),
       App.lifeWeek(App.state, today),
-      planner(state, today));
+      planner(state, today),
+      notesPanel(state));
     if (!state.subjects.length) toast('Crea una materia para planificar por tema.');
   };
 })();
