@@ -375,10 +375,11 @@
   }
 
   /**
-   * The words of a text without its formulas, so "q₁·q₂/r²" and "$\frac{q_1 q_2}{r^2}$" match:
+   * The words and numbers of a text without its formulas, so "q₁·q₂/r²" and "$\frac{q_1 q_2}{r^2}$" match:
    * bundled content can be rewritten (e.g. into LaTeX) and still find the card it already made.
+   * NFKD makes "N°22" and "N.° 22" the same key; the digits must stay, or "CD4" and "CD8" become one card.
    */
-  const textKey = s => String(s).replace(/\\[a-zA-Z]+/g, '').normalize('NFD').toLowerCase().replace(/[^a-z]/g, '');
+  const textKey = s => String(s).replace(/\\[a-zA-Z]+/g, '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 
   /** Adds new cards and rewrites the text of known ones (same words), keeping their review progress. @returns {[object, number]} */
   function upsertCards(state, subjectId, cards) {
