@@ -49,27 +49,31 @@
   const RETENTION_DAYS = 30;
   const FORECAST_DAYS = 7;
   const LOW_RETENTION = 0.8;
-  const percent = x => `${Math.round(x * 100)} %`;
+  const percent = ratio => `${Math.round(ratio * 100)} %`;
+
+  function retentionHint(rate) {
+    if (rate === null) return 'Se calcula con tus repasos desde hoy.';
+    if (rate < LOW_RETENTION) return 'Bajo el 80 %: estás olvidando más de la cuenta. Agrega menos tarjetas nuevas o divide las que fallas.';
+    return 'Entre 80 y 90 % es lo sano: recuerdas casi todo sin repasar de más.';
+  }
 
   /** Retention, the coming week's reviews and card maturity, as in Anki's statistics. */
   function cardStats(state, today) {
-    const r = Stats.retention(state.activity, today, RETENTION_DAYS);
+    const retention = Stats.retention(state.activity, today, RETENTION_DAYS);
     const due = Stats.forecast(state.cards, today, FORECAST_DAYS);
-    const m = Stats.maturity(state.cards);
+    const maturity = Stats.maturity(state.cards);
     const paused = state.cards.filter(c => c.paused).length;
     const dailyLoad = Math.round(due.reduce((a, b) => a + b, 0) / FORECAST_DAYS);
     const max = Math.max(1, ...due);
     const days = Array.from({ length: FORECAST_DAYS }, (_, i) => Srs.addDays(today, i));
-    const hint = r.rate === null ? 'Se calcula con tus repasos desde hoy.'
-      : r.rate < LOW_RETENTION ? 'Bajo el 80 %: estás olvidando más de la cuenta. Agrega menos tarjetas nuevas o divide las que fallas.'
-        : 'Entre 80 y 90 % es lo sano: recuerdas casi todo sin repasar de más.';
+    const hint = retentionHint(retention.rate);
     return h('section', { class: 'panel stack' },
       h('h2', null, 'Tus tarjetas'),
       h('div', { class: 'row wrap stats-row' },
-        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, r.rate === null ? '—' : percent(r.rate)), h('span', { class: 'muted small' }, `aciertos en repasos (${RETENTION_DAYS} días)`)),
-        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.mature), h('span', { class: 'muted small' }, 'maduras (vuelven en 21+ días)')),
-        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.learning), h('span', { class: 'muted small' }, 'en aprendizaje')),
-        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, m.fresh), h('span', { class: 'muted small' }, 'sin ver')),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, retention.rate === null ? '—' : percent(retention.rate)), h('span', { class: 'muted small' }, `aciertos en repasos (${RETENTION_DAYS} días)`)),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, maturity.mature), h('span', { class: 'muted small' }, 'maduras (vuelven en 21+ días)')),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, maturity.learning), h('span', { class: 'muted small' }, 'en aprendizaje')),
+        h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, maturity.fresh), h('span', { class: 'muted small' }, 'sin ver')),
         paused ? h('div', { class: 'stat' }, h('strong', { class: 'stat-n' }, paused), h('span', { class: 'muted small' }, 'pausadas')) : null),
       h('p', { class: 'muted small' }, hint),
       h('h3', null, 'Repasos de los próximos 7 días'),
@@ -84,17 +88,17 @@
 
   /** Per subject: cards, how many are mature, total fails and leeches, worst first. */
   function subjectTable(state) {
-    const rows = state.subjects.map(s => {
-      const cards = state.cards.filter(c => c.subjectId === s.id);
-      return { s, total: cards.length, mature: Stats.maturity(cards).mature, fails: cards.reduce((n, c) => n + (c.lapses || 0), 0), leeches: cards.filter(Srs.isLeech).length };
-    }).filter(r => r.total > 0 && r.fails + r.mature > 0).sort((a, b) => b.fails - a.fails);
+    const rows = state.subjects.map(subject => {
+      const cards = state.cards.filter(c => c.subjectId === subject.id);
+      return { subject, total: cards.length, mature: Stats.maturity(cards).mature, fails: cards.reduce((n, c) => n + (c.lapses || 0), 0), leeches: cards.filter(Srs.isLeech).length };
+    }).filter(row => row.total > 0 && row.fails + row.mature > 0).sort((a, b) => b.fails - a.fails);
     if (!rows.length) return null;
     return h('details', null, h('summary', null, 'Por materia'),
       h('table', { class: 'stats-table' },
         h('thead', null, h('tr', null, ['Materia', 'Tarjetas', 'Maduras', 'Fallos', 'Pausadas por fallar'].map(t => h('th', { scope: 'col' }, t)))),
-        h('tbody', null, rows.map(r => h('tr', null,
-          h('th', { scope: 'row' }, h('a', { href: `#materia/${r.s.id}`, class: 'link' }, r.s.name)),
-          h('td', null, r.total), h('td', null, percent(r.mature / r.total)), h('td', null, r.fails), h('td', null, r.leeches || ''))))));
+        h('tbody', null, rows.map(row => h('tr', null,
+          h('th', { scope: 'row' }, h('a', { href: `#materia/${row.subject.id}`, class: 'link' }, row.subject.name)),
+          h('td', null, row.total), h('td', null, percent(row.mature / row.total)), h('td', null, row.fails), h('td', null, row.leeches || ''))))));
   }
 
   // What you typed for a day and did not add yet; ticking another day's task re-renders the planner.
@@ -117,9 +121,9 @@
         };
         return h('div', { class: `day ${day === today ? 'today' : ''}` },
           h('h3', null, Ui.dayName(day), h('span', { class: 'muted small' }, ` ${Ui.shortDate(day)}`)),
-          h('ul', { class: 'checks' }, tasks.map(t => h('li', null,
-            h('label', { class: t.done ? 'done' : '' }, h('input', { type: 'checkbox', checked: t.done, onchange: () => setDay(day, tasks.map(x => (x.id === t.id ? { ...x, done: !x.done } : x))) }), ' ', t.text),
-            h('button', { class: 'icon-btn', 'aria-label': `Quitar ${t.text}`, onclick: () => setDay(day, tasks.filter(x => x.id !== t.id)) }, '×')))),
+          h('ul', { class: 'checks' }, tasks.map(task => h('li', null,
+            h('label', { class: task.done ? 'done' : '' }, h('input', { type: 'checkbox', checked: task.done, onchange: () => setDay(day, tasks.map(other => (other.id === task.id ? { ...other, done: !other.done } : other))) }), ' ', task.text),
+            h('button', { class: 'icon-btn', 'aria-label': `Quitar ${task.text}`, onclick: () => setDay(day, tasks.filter(other => other.id !== task.id)) }, '×')))),
           h('form', { class: 'stack tight', onsubmit: add },
             h('input', { class: 'input', placeholder: 'Tema o tarea', maxlength: 500, value: draft.text, 'aria-label': `Tarea para el ${Ui.dayName(day)}`, oninput: e => keep({ text: e.target.value }) }),
             Ui.subjectSelect(state.subjects, draft.subjectId, v => keep({ subjectId: v }), 'Sin materia'),

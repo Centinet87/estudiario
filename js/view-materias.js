@@ -58,19 +58,19 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
   }
 
   function subjectCard(state, s, today) {
-    const st = subjectStats(state, s, today);
-    const progress = st.cards ? st.learned / st.cards : 0;
+    const stats = subjectStats(state, s, today);
+    const progress = stats.cards ? stats.learned / stats.cards : 0;
     return h('li', null, h('a', { href: `#materia/${s.id}`, class: 'subject-card', style: { '--c': s.color } },
-      h('div', { class: 'card-hero' }, subjectArt(s), st.due ? h('span', { class: 'badge', title: 'Tarjetas para hoy' }, st.due) : null),
+      h('div', { class: 'card-hero' }, subjectArt(s), stats.due ? h('span', { class: 'badge', title: 'Tarjetas para hoy' }, stats.due) : null),
       h('div', { class: 'card-body' },
         h('h3', null, s.name),
         s.canvasId ? h('span', { class: 'tag tag-canvas' }, 'Canvas') : null,
         h('div', { class: 'meta' },
-          h('span', null, h('b', null, st.cards), st.cards === 1 ? 'tarjeta' : 'tarjetas'),
-          h('span', null, h('b', null, `${st.passed}/${st.exams}`), 'exámenes')),
+          h('span', null, h('b', null, stats.cards), stats.cards === 1 ? 'tarjeta' : 'tarjetas'),
+          h('span', null, h('b', null, `${stats.passed}/${stats.exams}`), 'exámenes')),
         h('div', { class: 'progress' },
           h('div', { class: 'progress-track', role: 'img', 'aria-label': `${Math.round(progress * 100)} % aprendido` }, h('span', { style: { '--p': String(progress) } })),
-          h('span', null, st.cards ? `${Math.round(progress * 100)} % aprendido` : 'Sin tarjetas todavía')))));
+          h('span', null, stats.cards ? `${Math.round(progress * 100)} % aprendido` : 'Sin tarjetas todavía')))));
   }
 
   function grid(state, subjects, today) {
@@ -310,8 +310,8 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
       withFreshName(input.value, siblings, name => App.commit(Store.replaceIn(App.state, 'subjects', { ...subject, name })));
     };
     const removeSubject = async () => {
-      const st = subjectStats(App.state, subject, App.today());
-      if (await confirmBox(`¿Borrar «${subject.name}» con ${plural(st.cards, 'tarjeta', 'tarjetas')} y ${plural(st.exams, 'examen', 'exámenes')}? No se puede deshacer si no tienes copia.`, 'Borrar materia', true)) {
+      const stats = subjectStats(App.state, subject, App.today());
+      if (await confirmBox(`¿Borrar «${subject.name}» con ${plural(stats.cards, 'tarjeta', 'tarjetas')} y ${plural(stats.exams, 'examen', 'exámenes')}? No se puede deshacer si no tienes copia.`, 'Borrar materia', true)) {
         App.commit(Store.removeSubject(App.state, subject.id), { render: false });
         App.go('materias');
       }

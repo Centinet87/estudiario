@@ -104,10 +104,10 @@
   };
 
   function weekRow(state, d, today) {
-    const e = state.life[d] || {};
+    const entry = state.life[d] || {};
     const cell = v => h('td', { class: 'mono' }, v || '–');
     return h('tr', { class: d === today ? 'today' : '' }, h('th', { scope: 'row' }, Ui.dayName(d).slice(0, 3)),
-      cell(Number.isFinite(e.sleep) ? hours(e.sleep) : null), cell(e.mood ? `${e.mood}/5` : null), cell(e.stress ? `${e.stress}/5` : null),
+      cell(Number.isFinite(entry.sleep) ? hours(entry.sleep) : null), cell(entry.mood ? `${entry.mood}/5` : null), cell(entry.stress ? `${entry.stress}/5` : null),
       cell(`${(state.activity[d] && state.activity[d].minutes) || 0} min`));
   }
 

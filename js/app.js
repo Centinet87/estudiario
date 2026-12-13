@@ -154,9 +154,9 @@
 
   function restoreTimer() {
     try {
-      const t = JSON.parse(localStorage.getItem(TIMER_KEY) || 'null');
-      const valid = t && Array.isArray(t.phases) && t.phases.length && Number.isFinite(t.phaseStart) && Number.isInteger(t.index) && t.phases[t.index];
-      App.timer = valid && !t.done ? t : null;
+      const saved = JSON.parse(localStorage.getItem(TIMER_KEY) || 'null');
+      const isValid = saved && Array.isArray(saved.phases) && saved.phases.length && Number.isFinite(saved.phaseStart) && Number.isInteger(saved.index) && saved.phases[saved.index];
+      App.timer = isValid && !saved.done ? saved : null;
     } catch (err) {
       App.timer = null;
     }
