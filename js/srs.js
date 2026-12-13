@@ -37,7 +37,7 @@
   function review(card, grade, day) {
     const next = { ...card, goodDays: [...(card.goodDays || [])], lastReview: day };
     if (grade === GRADE.AGAIN) {
-      return { ...next, reps: 0, interval: 0, due: day, lapses: card.lapses + 1, ease: Math.max(MIN_EASE, card.ease - 0.2), goodDays: [] };
+      return { ...next, reps: 0, interval: 0, due: day, lapses: card.lapses + 1, lastLapse: day, ease: Math.max(MIN_EASE, card.ease - 0.2), goodDays: [] };
     }
     if (grade === GRADE.HARD) {
       const interval = Math.max(1, Math.round(card.interval * 1.2));
@@ -62,6 +62,38 @@
     const reviews = active.filter(c => !isNew(c) && c.due && c.due <= day).sort((a, b) => a.due.localeCompare(b.due));
     const fresh = active.filter(isNew).slice(0, Math.max(0, newLimit - newDoneToday));
     return [...reviews, ...fresh];
+  }
+
+  // Anki's default: after 8 lapses a card is a "leech" that eats time; better to rewrite or split it.
+  const LEECH_LAPSES = 8;
+  const isLeech = card => card.lapses >= LEECH_LAPSES;
+
+  const HARD_EASE = 2.3;
+
+  /**
+   * Cards you struggle with (failed at least once, or graded "hard" until the ease dropped), worst first.
+   * A card graded well today leaves until tomorrow; one failed today stays, so it comes back in the session.
+   */
+  function hardQueue(cards, day) {
+    const isHard = c => !c.paused && !isNew(c) && (c.lapses > 0 || c.ease < HARD_EASE);
+    const doneToday = c => c.lastReview === day && c.due > day;
+    return cards.filter(c => isHard(c) && !doneToday(c)).sort((a, b) => b.lapses - a.lapses || a.ease - b.ease);
+  }
+
+  /** Anki's custom study «review forgotten cards»: failed in the last `days` days, newest lapse first. */
+  function forgottenQueue(cards, day, days) {
+    const since = addDays(day, -days);
+    const doneToday = c => c.lastReview === day && c.due > day;
+    return cards.filter(c => !c.paused && c.lastLapse && c.lastLapse > since && !doneToday(c))
+      .sort((a, b) => b.lastLapse.localeCompare(a.lastLapse));
+  }
+
+  /** Anki's custom study «review ahead»: reviews due in the next `days` days, soonest first. */
+  function aheadQueue(cards, day, days) {
+    const until = addDays(day, days);
+    // Reviewed today means done: a card graded ahead can land inside the window again and would loop.
+    return cards.filter(c => !c.paused && !isNew(c) && c.lastReview !== day && c.due && c.due > day && c.due <= until)
+      .sort((a, b) => a.due.localeCompare(b.due));
   }
 
   const CLOZE = /\{\{(.+?)\}\}/g;
@@ -100,7 +132,7 @@
     return [...kept, ...dueIds.filter(id => !kept.includes(id))];
   }
 
-  const api = { REQUEUE_TAIL, requeue, rotate, syncDeck, GRADE, MIN_EASE, LEARNED_DAYS, today, addDays, daysBetween, newCardState, isNew, review, isLearned, dueQueue, retakeDates, face, hasCloze };
+  const api = { REQUEUE_TAIL, requeue, rotate, syncDeck, GRADE, MIN_EASE, LEARNED_DAYS, today, addDays, daysBetween, newCardState, isNew, review, isLearned, dueQueue, hardQueue, forgottenQueue, aheadQueue, isLeech, LEECH_LAPSES, retakeDates, face, hasCloze };
   root.Srs = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

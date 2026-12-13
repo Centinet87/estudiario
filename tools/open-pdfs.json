@@ -1,0 +1,380 @@
+[
+  {
+    "career": "Medicina",
+    "subject": "Bases Morfológicas y Funcionales",
+    "name": "OpenStax - Anatomy and Physiology 2e",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/anatomy-and-physiology-2e_-_WEB.pdf",
+    "keys": [
+      "anatomia",
+      "fisiologia",
+      "bases morfologicas",
+      "bases funcionales"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Biología Celular y Genética",
+    "name": "OpenStax - Biology 2e",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Biology-2e_-_WEB.pdf",
+    "keys": [
+      "biologia",
+      "genetica"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Química General y Orgánica",
+    "name": "OpenStax - Química 2ed",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Quimica-2ed-WEB.pdf",
+    "keys": [
+      "quimica"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Química General y Orgánica",
+    "name": "OpenStax - Organic Chemistry",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/organic-chemistry_-_WEB.pdf",
+    "keys": [
+      "quimica"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Razonamiento Matemático",
+    "name": "OpenStax - Precálculo 2ed",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Precalculo_2ed-WEB_R2h7jtX.pdf",
+    "keys": [
+      "razonamiento matematico"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Razonamiento Matemático",
+    "name": "OpenStax - Cálculo volumen 1",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Calculo_volumen_1_-_WEB_vGHB4xK.pdf",
+    "keys": [
+      "razonamiento matematico"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Bioestadística",
+    "name": "OpenStax - Introducción a la estadística",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Introduccion_al_la_estadistica_-_WEB.pdf",
+    "keys": [
+      "bioestadistica",
+      "epidemiologia"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Física Aplicada a la Medicina",
+    "name": "OpenStax - Física universitaria volumen 1",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/FisicaUniversitariaVolumen1-WEB_JDl3rTk.pdf",
+    "keys": [
+      "fisica aplicada"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Microbiología y Parasitología",
+    "name": "OpenStax - Microbiology",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/microbiology_-_WEB.pdf",
+    "keys": [
+      "microbiologia",
+      "inmunologia"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Psicología Médica",
+    "name": "OpenStax - Psychology 2e",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Psychology2e_WEB.pdf",
+    "keys": [
+      "psicologia",
+      "psiquiatria",
+      "neurociencia"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Farmacología",
+    "name": "OpenStax - Pharmacology for Nurses",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/Pharmacology-WEB.pdf",
+    "keys": [
+      "farmacologia"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Semiología",
+    "name": "USACH - Guía de anamnesis del adulto",
+    "url": "https://fcm.usach.cl/sites/fcm/files/paginas/material_educativo_guia_de_anamnesis.pdf",
+    "keys": [
+      "semiologia"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Psiquiatría",
+    "name": "OPS-OMS - Guía de intervención mhGAP 2.0",
+    "url": "https://www.minsalud.gov.co/sites/rid/Lists/BibliotecaDigital/RIDE/INEC/INTOR/guia-mhgap.pdf",
+    "keys": [
+      "psiquiatria"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Ética Médica",
+    "name": "Academia Judicial - Derechos de los pacientes",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2024/02/MD68-Derechos-de-los-pacientes-2.pdf",
+    "keys": [
+      "etica medica",
+      "medicina legal"
+    ]
+  },
+  {
+    "career": "Medicina",
+    "subject": "Medicina Legal y Forense",
+    "name": "Academia Judicial - Salud y discapacidad mental en el ámbito jurídico",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2026/07/Salud-y-discapacidad-mental-en-el-ambito-juridico.pdf",
+    "keys": [
+      "medicina legal",
+      "psiquiatria"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Historia del Derecho",
+    "name": "U. de Chile - Historia del derecho chileno 1808-1924 (Palma)",
+    "url": "https://repositorio.uchile.cl/bitstream/handle/2250/122676/Historia_del_derecho_chileno.pdf?sequence=1&isAllowed=y",
+    "keys": [
+      "historia del derecho"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho Romano",
+    "name": "U. de Granada - Manual bilingüe de introducción al derecho romano",
+    "url": "https://digibug.ugr.es/bitstream/handle/10481/43413/man%20biling%C3%BCe%20INTROD%20DCHO%20ROMANO.pdf?sequence=1",
+    "keys": [
+      "derecho romano"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Nociones de Economía",
+    "name": "OpenStax - Principles of Economics 3e",
+    "url": "https://assets.openstax.org/oscms-prodcms/media/documents/principles-economics-3e_-_WEB.pdf",
+    "keys": [
+      "economia"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derechos Fundamentales",
+    "name": "Academia Judicial - Introducción a los derechos humanos",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2023/02/MD38-Introduccion-a-los-derechos-humanos.pdf",
+    "keys": [
+      "derechos fundamentales",
+      "derechos humanos"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derechos Fundamentales",
+    "name": "Academia Judicial - Control de convencionalidad",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2026/02/025470_Ebook-segundo-envio-1.pdf",
+    "keys": [
+      "derechos fundamentales",
+      "derecho internacional publico"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Teoría de los Derechos y Acciones Constitucionales",
+    "name": "Academia Judicial - Recurso de protección",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2026/11/Procedimientos-ante-Cortes.pdf",
+    "keys": [
+      "acciones constitucionales"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Teoría de los Derechos y Acciones Constitucionales",
+    "name": "Academia Judicial - Acción de amparo",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2026/11/027378_Ebook.pdf",
+    "keys": [
+      "acciones constitucionales"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho Procesal Parte General",
+    "name": "Academia Judicial - Debido proceso",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2024/02/MD65-Debido-Proceso.pdf",
+    "keys": [
+      "procesal parte general",
+      "normas comunes"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Procedimientos Declarativos",
+    "name": "Academia Judicial - Valoración probatoria",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2023/02/MD51-Valoracion-probatoria_-Exigencias-legales-jurisprudenciales-y-doctrinales.pdf",
+    "keys": [
+      "procedimientos declarativos",
+      "litigacion oral"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Ejecución y Recursos",
+    "name": "Academia Judicial - Recurso de nulidad laboral y penal",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2026/02/025471_Ebook-segundo-envio-1.pdf",
+    "keys": [
+      "ejecucion y recursos",
+      "procesal penal"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Parte General del Derecho Penal",
+    "name": "Academia Judicial - Derecho penal, parte general",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/06/MD74_Derecho-Penal.-Aspectos-esenciales-de-la-parte-general_web-1.pdf",
+    "keys": [
+      "principios fundamentales del derecho penal",
+      "parte general del derecho penal"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Parte General del Derecho Penal",
+    "name": "Academia Judicial - Determinación y ejecución de penas",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2024/02/MD61_Las-penas.pdf",
+    "keys": [
+      "principios fundamentales del derecho penal",
+      "parte general del derecho penal"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Parte Especial del Derecho Penal",
+    "name": "Academia Judicial - Derecho penal, parte especial",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/06/DIS-MD-75_Derecho-Penal_Aspectos-esenciales-de-la-parte-especial_Escobar-Veas-1.pdf",
+    "keys": [
+      "parte especial del derecho penal"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Parte Especial del Derecho Penal",
+    "name": "Academia Judicial - Delitos económicos",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/08/Delitos_economicos-1.pdf",
+    "keys": [
+      "parte especial del derecho penal"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho Procesal Penal",
+    "name": "Academia Judicial - Responsabilidad penal adolescente",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2024/02/MD60-Resposabilidad-Penal-Adolescente.pdf",
+    "keys": [
+      "procesal penal"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho Administrativo",
+    "name": "Academia Judicial - Derecho administrativo para la labor judicial",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/06/MD71-Aspectos-esenciales-de-Derecho-Administrativo-para-la-labor-judicial_web-1.pdf",
+    "keys": [
+      "derecho administrativo"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho Administrativo",
+    "name": "Academia Judicial - Reclamos de ilegalidad y contencioso administrativo",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2026/08/Reclamos-de-ilegalidad-y-procedimientos-contencioso-administrativos.pdf",
+    "keys": [
+      "derecho administrativo"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho Laboral",
+    "name": "Academia Judicial - Derecho laboral sustantivo",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/09/024172_Ebook-3.pdf",
+    "keys": [
+      "derecho laboral"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho Colectivo del Trabajo",
+    "name": "Academia Judicial - Derecho colectivo del trabajo",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2024/02/MD66-Derecho-colectivo-del-trabajo.pdf",
+    "keys": [
+      "derecho colectivo del trabajo"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho de Familia",
+    "name": "Academia Judicial - Derecho de familia",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/06/2024.08.02_DIS_MD70_Derecho-de-familia_web-2.pdf",
+    "keys": [
+      "derecho de familia"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho de Familia",
+    "name": "Academia Judicial - Derecho matrimonial",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2024/02/MD69-Derecho-matrimonial-1.pdf",
+    "keys": [
+      "derecho de familia"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Redacción Forense",
+    "name": "Academia Judicial - Lenguaje claro",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2023/02/MD59_2024_lenguaje-claro_web.pdf",
+    "keys": [
+      "redaccion forense",
+      "habilidades comunicativas"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Negociación y Mediación",
+    "name": "Academia Judicial - La conciliación en Chile",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/06/MD_77_La_conciliacion_en_Chile.pdf",
+    "keys": [
+      "negociacion y mediacion"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho, Innovación y Tecnología",
+    "name": "Academia Judicial - Protección de datos personales",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2026/05/El-Nuevo-Sistema-de-Proteccion-de-los-Datos-Personales-1.pdf",
+    "keys": [
+      "innovacion y tecnologia"
+    ]
+  },
+  {
+    "career": "Derecho",
+    "subject": "Derecho, Innovación y Tecnología",
+    "name": "Academia Judicial - Criminalidad informática",
+    "url": "https://academiajudicial.cl/wp-content/uploads/2025/06/MD-76-Criminalidad-informatica-y-ciberdelincuencia_web-1.pdf",
+    "keys": [
+      "innovacion y tecnologia"
+    ]
+  }
+]

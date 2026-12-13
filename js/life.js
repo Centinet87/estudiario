@@ -28,8 +28,8 @@
   function clean(raw) {
     const out = {};
     for (const [day, entry] of Object.entries(raw && typeof raw === 'object' ? raw : {})) {
-      const ok = DATE_RE.test(day) && cleanEntry(entry);
-      if (ok) out[day] = ok;
+      const cleaned = DATE_RE.test(day) && cleanEntry(entry);
+      if (cleaned) out[day] = cleaned;
     }
     return out;
   }

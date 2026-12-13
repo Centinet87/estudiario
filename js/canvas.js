@@ -23,14 +23,14 @@
     let base;
     try { base = new URL(raw.baseUrl); } catch (err) { return null; }
     if (base.protocol !== 'https:') return null;
-    const sameSite = url => { try { const u = new URL(url); return u.protocol === 'https:' && u.host === base.host; } catch (err) { return false; } };
+    const isSameSite = url => { try { const u = new URL(url); return u.protocol === 'https:' && u.host === base.host; } catch (err) { return false; } };
     const courses = (Array.isArray(raw.courses) ? raw.courses : []).slice(0, MAX_COURSES)
       .filter(c => c && isId(c.id) && isText(c.name, 200)).map(c => ({ id: c.id, name: c.name.trim(), term: isText(c.term, 100) ? c.term.trim() : NO_TERM }));
     const tasks = (Array.isArray(raw.tasks) ? raw.tasks : []).slice(0, MAX_TASKS)
-      .filter(t => t && isId(t.courseId) && isText(t.title, 300) && (t.due == null || isTime(t.due)) && sameSite(t.url))
+      .filter(t => t && isId(t.courseId) && isText(t.title, 300) && (t.due == null || isTime(t.due)) && isSameSite(t.url))
       .map(t => ({ courseId: t.courseId, title: t.title.trim(), due: t.due || null, url: t.url, done: t.done === true }));
     const materials = (Array.isArray(raw.materials) ? raw.materials : []).slice(0, MAX_MATERIALS)
-      .filter(m => m && isId(m.id) && isId(m.courseId) && isText(m.title, 300) && isText(m.module, 300) && MATERIAL_TYPES.has(m.type) && sameSite(m.url))
+      .filter(m => m && isId(m.id) && isId(m.courseId) && isText(m.title, 300) && isText(m.module, 300) && MATERIAL_TYPES.has(m.type) && isSameSite(m.url))
       .map(m => ({ id: m.id, courseId: m.courseId, module: m.module.trim(), title: m.title.trim(), type: m.type, url: m.url, isNew: m.isNew === true }));
     return { syncedAt: raw.syncedAt, baseUrl: base.origin, courses, tasks, materials };
   }

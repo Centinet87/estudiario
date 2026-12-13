@@ -36,14 +36,17 @@
     return !pack.kind || careerKind(careerOf(state, subjectId), state) === pack.kind;
   }
 
-  /** The state seen from one career: only its subjects and their cards, exams, notes. A null career sees everything. */
+  /**
+   * The state seen from one career: only its subjects and their cards, exams, notes. A null career sees everything.
+   * A note written with no subject chosen belongs to no career, so it stays visible in every one.
+   */
   function scope(state, careerId) {
     if (!careerId) return state;
     const semIds = new Set(state.semesters.filter(s => s.careerId === careerId).map(s => s.id));
     const subjects = state.subjects.filter(s => semIds.has(s.semesterId));
     const ids = new Set(subjects.map(s => s.id));
     const mine = x => ids.has(x.subjectId);
-    return { ...state, subjects, cards: state.cards.filter(mine), exams: state.exams.filter(mine), notes: state.notes.filter(mine) };
+    return { ...state, subjects, cards: state.cards.filter(mine), exams: state.exams.filter(mine), notes: state.notes.filter(n => !n.subjectId || mine(n)) };
   }
 
   function defaultSettings() {
@@ -56,6 +59,8 @@
       weeklyGoal: 300,
       sound: true,
       life: true,
+      reminder: { on: false, time: '20:00' },
+      leechAction: 'pause',
     };
   }
 
@@ -107,8 +112,18 @@
       reps: num(c.reps, 0, 0, 1e5), interval: num(c.interval, 0, 0, 1e5), ease: num(c.ease, base.ease, Srs.MIN_EASE, 5),
       due: date(c.due), lapses: num(c.lapses, 0, 0, 1e5),
       goodDays: Array.isArray(c.goodDays) ? c.goodDays.filter(d => date(d)).slice(-20) : [], lastReview: date(c.lastReview),
+      ...(date(c.lastLapse) ? { lastLapse: date(c.lastLapse) } : {}),
       ...(c.paused === true ? { paused: true } : {}),
+      ...(cleanOcclusion(c.occlusion) ? { occlusion: cleanOcclusion(c.occlusion) } : {}),
     };
+  }
+
+  const isFraction = v => typeof v === 'number' && v >= 0 && v <= 1;
+
+  /** An image card's hidden box, as fractions of the image so it fits any screen size; null if malformed. */
+  function cleanOcclusion(o) {
+    if (!o || !isText(o.imageId, 64) || ![o.x, o.y, o.w, o.h].every(isFraction) || o.x + o.w > 1 || o.y + o.h > 1 || !o.w || !o.h) return null;
+    return { imageId: o.imageId, x: o.x, y: o.y, w: o.w, h: o.h, ...(o.hideAll === true ? { hideAll: true } : {}) };
   }
 
   function cleanQuestion(q, ids) {
@@ -137,12 +152,18 @@
     };
   }
 
+  const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+  // Anki's leech actions: suspend the card, or only tag it and keep it in the queue.
+  const LEECH_ACTIONS = ['pause', 'mark'];
+
   function cleanSettings(s = {}) {
-    const d = defaultSettings();
-    const group = (key, max) => Object.fromEntries(Object.entries(d[key]).map(([k, v]) => [k, num((s[key] || {})[k], v, 1, max)]));
+    const defaults = defaultSettings();
+    const group = (key, max) => Object.fromEntries(Object.entries(defaults[key]).map(([k, v]) => [k, num((s[key] || {})[k], v, 1, max)]));
     return {
-      newPerDay: num(s.newPerDay, d.newPerDay, 0, 200), session: group('session', 180), sunday: group('sunday', 180),
-      pomodoro: group('pomodoro', 180), endless: group('endless', 180), weeklyGoal: num(s.weeklyGoal, d.weeklyGoal, 0, 10000), sound: s.sound !== false, life: s.life !== false,
+      newPerDay: num(s.newPerDay, defaults.newPerDay, 0, 200), session: group('session', 180), sunday: group('sunday', 180),
+      pomodoro: group('pomodoro', 180), endless: group('endless', 180), weeklyGoal: num(s.weeklyGoal, defaults.weeklyGoal, 0, 10000), sound: s.sound !== false, life: s.life !== false,
+      reminder: { on: (s.reminder || {}).on === true, time: TIME.test((s.reminder || {}).time) ? s.reminder.time : defaults.reminder.time },
+      leechAction: LEECH_ACTIONS.includes(s.leechAction) ? s.leechAction : defaults.leechAction,
     };
   }
 
@@ -152,7 +173,7 @@
       if (!date(day) || !v || typeof v !== 'object') continue;
       const bySubject = {};
       for (const [id, m] of Object.entries(v.bySubject || {})) if (isText(id, 64)) bySubject[id] = num(m, 0, 0, 1440);
-      out[day] = { reviews: num(v.reviews, 0, 0, 1e5), newCards: num(v.newCards, 0, 0, 1e5), minutes: num(v.minutes, 0, 0, 1440), bySubject };
+      out[day] = { reviews: num(v.reviews, 0, 0, 1e5), fails: num(v.fails, 0, 0, 1e5), newCards: num(v.newCards, 0, 0, 1e5), minutes: num(v.minutes, 0, 0, 1440), bySubject };
     }
     return out;
   }
@@ -318,7 +339,7 @@
   }
 
   function addCards(state, subjectId, pairs) {
-    const cards = pairs.map(p => ({ id: uid(), subjectId, front: p.front, back: p.back, ...Srs.newCardState() }));
+    const cards = pairs.map(p => ({ id: uid(), subjectId, front: p.front, back: p.back, ...Srs.newCardState(), ...(cleanOcclusion(p.occlusion) ? { occlusion: cleanOcclusion(p.occlusion) } : {}) }));
     return { ...state, cards: [...state.cards, ...cards] };
   }
 
@@ -357,10 +378,11 @@
   }
 
   /**
-   * The words of a text without its formulas, so "q₁·q₂/r²" and "$\frac{q_1 q_2}{r^2}$" match:
+   * The words and numbers of a text without its formulas, so "q₁·q₂/r²" and "$\frac{q_1 q_2}{r^2}$" match:
    * bundled content can be rewritten (e.g. into LaTeX) and still find the card it already made.
+   * NFKD makes "N°22" and "N.° 22" the same key; the digits must stay, or "CD4" and "CD8" become one card.
    */
-  const textKey = s => String(s).replace(/\\[a-zA-Z]+/g, '').normalize('NFD').toLowerCase().replace(/[^a-z]/g, '');
+  const textKey = s => String(s).replace(/\\[a-zA-Z]+/g, '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 
   /** Adds new cards and rewrites the text of known ones (same words), keeping their review progress. @returns {[object, number]} */
   function upsertCards(state, subjectId, cards) {
@@ -427,7 +449,6 @@
     return replaceIn(state, 'exams', { ...exam, attempts: [...exam.attempts, { ...attempt, date: day }], retakes });
   }
 
-  /** @param {{minutes?:number, reviews?:number, newCards?:number, subjectId?:string}} delta */
   /** Saves (or, if empty, removes) one day's quality-of-life check-in. */
   function setLife(state, day, entry) {
     const { [day]: _old, ...rest } = state.life || {};
@@ -437,12 +458,13 @@
 
   const clearLife = state => ({ ...state, life: {} });
 
+  /** @param {{minutes?:number, reviews?:number, fails?:number, newCards?:number, subjectId?:string}} delta */
   function logActivity(state, day, delta) {
-    const old = state.activity[day] || { reviews: 0, newCards: 0, minutes: 0, bySubject: {} };
+    const old = state.activity[day] || { reviews: 0, fails: 0, newCards: 0, minutes: 0, bySubject: {} };
     const minutes = delta.minutes || 0;
     const bySubject = { ...old.bySubject };
     if (delta.subjectId && minutes) bySubject[delta.subjectId] = (bySubject[delta.subjectId] || 0) + minutes;
-    const entry = { reviews: old.reviews + (delta.reviews || 0), newCards: old.newCards + (delta.newCards || 0), minutes: old.minutes + minutes, bySubject };
+    const entry = { reviews: old.reviews + (delta.reviews || 0), fails: (old.fails || 0) + (delta.fails || 0), newCards: old.newCards + (delta.newCards || 0), minutes: old.minutes + minutes, bySubject };
     return { ...state, activity: { ...state.activity, [day]: entry } };
   }
 
@@ -454,10 +476,21 @@
     return replaceIn(state, 'cards', paused ? rest : { ...rest, paused: true });
   }
 
+  /**
+   * Rewrites a card's text, keeping its review history. Returns null when the text is unusable
+   * (no question, or no answer on a card without cloze) or too long to survive validation, so the form stays open.
+   */
+  function editCard(state, card, front, back) {
+    const text = { front: String(front).trim(), back: String(back).trim() };
+    if (!text.front || (!text.back && !Srs.hasCloze(text.front))) return null;
+    if (!isText(text.front) || !isText(text.back)) return null;
+    return replaceIn(state, 'cards', { ...card, ...text });
+  }
+
   /** Reverts one review: the card as it was and one review less that day; anything else logged since stays. */
-  function undoReview(state, card, day, wasNew) {
+  function undoReview(state, card, day, wasNew, wasFail = false) {
     const next = state.cards.some(c => c.id === card.id) ? replaceIn(state, 'cards', card) : state;
-    return logActivity(next, day, { reviews: -1, newCards: wasNew ? -1 : 0 });
+    return logActivity(next, day, { reviews: -1, newCards: wasNew ? -1 : 0, fails: wasFail ? -1 : 0 });
   }
 
   const isActive = a => !!a && ((a.minutes || 0) > 0 || (a.reviews || 0) > 0);
@@ -491,7 +524,7 @@
   }
 
   const api = {
-    STORAGE_KEY, PALETTE, emptyState, defaultSettings, uid, validate, load, save, replaceIn, removeFrom, planCareer, undoReview, togglePause,
+    STORAGE_KEY, PALETTE, emptyState, defaultSettings, uid, validate, load, save, replaceIn, removeFrom, planCareer, undoReview, togglePause, editCard,
     addSubject, removeSubject, addCareer, addSemester, removeCareer, removeSemester, moveSubject, placeSubjects, addSeed, addPlan, careerKind, careerOf, packFits, scope, CAREER_KINDS, addCards, addExam, addGeneratedExam, addPack, questionCard, fillExamCards, markMissed, recordAttempt, setLife, clearLife, logActivity, streak, lastDays, weekMinutes, activityGrid,
   };
   root.Store = api;
