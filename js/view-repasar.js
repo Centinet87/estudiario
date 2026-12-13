@@ -183,13 +183,24 @@
     const flash = cardFace(card, subject, attempt, enter, reveal, picture);
     onSwipe(flash, step => move(box, subjectId, session, step, flash));
 
+    // Fixing a wrong or confusing card on the spot, as Anki's edit while reviewing: the card comes back with its history.
+    const edit = () => {
+      App.onKey = null;
+      revealed = true; // while the form is open a tap on the card must not reveal the answer
+      answerBox.hidden = true;
+      actions.replaceChildren();
+      flash.replaceChildren(App.cardEditor(card, () => show(box, subjectId, session)));
+    };
+
     box.replaceChildren(
       h('div', { class: 'row between wrap' }, h('p', { class: 'muted small' }, `${plural(session.deck.length, 'tarjeta pendiente', 'tarjetas pendientes')} · ${plural(session.reviewed, 'repasada', 'repasadas')} en esta sesión`),
         undoButton(box, subjectId, session)),
       flash,
       answerBox,
       actions,
-      h('button', { class: 'link small pause-link', type: 'button', onclick: () => pause(box, subjectId, card, session) }, 'Pausar esta tarjeta'),
+      h('div', { class: 'row center wrap' },
+        h('button', { class: 'link small pause-link', type: 'button', onclick: edit }, 'Editar esta tarjeta'),
+        h('button', { class: 'link small pause-link', type: 'button', onclick: () => pause(box, subjectId, card, session) }, 'Pausar esta tarjeta')),
       h('p', { class: 'muted small center' }, 'Califica con honestidad: «Otra vez» si no te acordabas. La tarjeta cuenta como aprendida tras 3 aciertos en días distintos.'));
     // On a phone the keyboard would cover the card; there you tap the box to write.
     if (!isTouch()) attempt.focus();

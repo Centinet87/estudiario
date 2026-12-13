@@ -472,6 +472,17 @@
     return replaceIn(state, 'cards', paused ? rest : { ...rest, paused: true });
   }
 
+  /**
+   * Rewrites a card's text, keeping its review history. Returns null when the text is unusable
+   * (no question, or no answer on a card without cloze) or too long to survive validation, so the form stays open.
+   */
+  function editCard(state, card, front, back) {
+    const text = { front: String(front).trim(), back: String(back).trim() };
+    if (!text.front || (!text.back && !Srs.hasCloze(text.front))) return null;
+    if (!isText(text.front) || !isText(text.back)) return null;
+    return replaceIn(state, 'cards', { ...card, ...text });
+  }
+
   /** Reverts one review: the card as it was and one review less that day; anything else logged since stays. */
   function undoReview(state, card, day, wasNew, wasFail = false) {
     const next = state.cards.some(c => c.id === card.id) ? replaceIn(state, 'cards', card) : state;
@@ -509,7 +520,7 @@
   }
 
   const api = {
-    STORAGE_KEY, PALETTE, emptyState, defaultSettings, uid, validate, load, save, replaceIn, removeFrom, planCareer, undoReview, togglePause,
+    STORAGE_KEY, PALETTE, emptyState, defaultSettings, uid, validate, load, save, replaceIn, removeFrom, planCareer, undoReview, togglePause, editCard,
     addSubject, removeSubject, addCareer, addSemester, removeCareer, removeSemester, moveSubject, placeSubjects, addSeed, addPlan, careerKind, careerOf, packFits, scope, CAREER_KINDS, addCards, addExam, addGeneratedExam, addPack, questionCard, fillExamCards, markMissed, recordAttempt, setLife, clearLife, logActivity, streak, lastDays, weekMinutes, activityGrid,
   };
   root.Store = api;

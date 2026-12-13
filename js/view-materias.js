@@ -212,20 +212,22 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
       h('div', { class: 'row end' }, h('button', { class: 'btn primary', type: 'submit' }, 'Agregar')));
   }
 
-  function editCard(card, row, redraw) {
+  /** The card text form, shared with the review screen: `done` runs after saving and on cancel. */
+  App.cardEditor = (card, done) => {
     let front = card.front;
     let back = card.back;
     const saveCard = e => {
       e.preventDefault();
-      if (!front.trim() || (!back.trim() && !Srs.hasCloze(front))) return;
-      App.commit(Store.replaceIn(App.state, 'cards', { ...card, front: front.trim(), back: back.trim() }), { render: false });
-      redraw();
+      const next = Store.editCard(App.state, card, front, back);
+      if (!next) { toast('La tarjeta necesita pregunta y respuesta (o llaves {{…}} en la pregunta).', 'error'); return; }
+      App.commit(next, { render: false });
+      done();
     };
-    row.replaceChildren(h('form', { class: 'stack', onsubmit: saveCard },
+    return h('form', { class: 'stack', onsubmit: saveCard },
       h('textarea', { class: 'input', rows: 2, value: front, 'aria-label': 'Pregunta', oninput: e => { front = e.target.value; } }),
       h('textarea', { class: 'input', rows: 2, value: back, 'aria-label': 'Respuesta', oninput: e => { back = e.target.value; } }),
-      h('div', { class: 'row end' }, h('button', { class: 'btn ghost', type: 'button', onclick: redraw }, 'Cancelar'), h('button', { class: 'btn primary', type: 'submit' }, 'Guardar'))));
-  }
+      h('div', { class: 'row end' }, h('button', { class: 'btn ghost', type: 'button', onclick: done }, 'Cancelar'), h('button', { class: 'btn primary', type: 'submit' }, 'Guardar')));
+  };
 
   const CARD_PAGE = 20;
 
@@ -248,7 +250,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
         h('div', { class: 'card-text' }, h('strong', null, card.front), h('span', null, card.back)),
         h('span', { class: `tag tag-${status[0]}` }, status[1]),
         h('div', { class: 'row' },
-          h('button', { class: 'btn small ghost', onclick: () => editCard(card, row, redraw) }, 'Editar'),
+          h('button', { class: 'btn small ghost', onclick: () => row.replaceChildren(App.cardEditor(card, redraw)) }, 'Editar'),
           h('button', { class: 'btn small ghost', 'aria-pressed': String(!!card.paused), onclick: () => save(Store.togglePause(App.state, card.id)) }, card.paused ? 'Reanudar' : 'Pausar'),
           h('button', { class: 'btn small ghost danger-text', onclick: () => remove(card) }, 'Borrar')));
       return row;

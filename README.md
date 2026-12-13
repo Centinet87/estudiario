@@ -6,7 +6,7 @@ Web: https://estudio-autodidacta.web.app
 
 ## Qué hace
 
-- **Repasar**: tarjetas con repetición espaciada (SM-2 simplificado). Escribes tu respuesta antes de ver la correcta y la calificas.
+- **Repasar**: tarjetas con repetición espaciada (SM-2 simplificado). Escribes tu respuesta antes de ver la correcta y la calificas. Si una tarjeta está mal escrita, la corriges ahí mismo sin perder su historial.
 - **Exámenes**: los rindes con tiempo, se corrigen solos y lo que fallas vuelve a Repasar. «Ver resuelto» muestra cada pregunta con su desglose paso a paso: qué te piden, la fórmula, por qué se usa y cómo se llega a la respuesta.
 - **Juegos**: parejas, contrarreloj, contrarreloj infinito, verdadero o falso y ahorcado, con tus propias tarjetas.
 - **Cronómetro**: pomodoro y sesiones guiadas que suman minutos a tu semana.
