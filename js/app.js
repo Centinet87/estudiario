@@ -16,7 +16,7 @@
   const TOP_ROUTES = new Set(['examenes', 'semana', 'ajustes']);
   const TABS = new Set(NAV.map(([route]) => route));
   // Inner pages light up the tab they belong to, so you always see where you are.
-  const TAB_OF = { materia: 'materias', carrera: 'materias', examen: 'examenes' };
+  const TAB_OF = { materia: 'materias', carrera: 'materias', descargar: 'materias', examen: 'examenes' };
 
   const App = {
     state: null,

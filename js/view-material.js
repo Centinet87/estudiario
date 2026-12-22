@@ -72,6 +72,41 @@
       listBox);
   };
 
+  /**
+   * PDFs that a downloaded career lists for this subject. A page link opens in the browser; a file of the content repo
+   * is downloaded only when asked, into "Mis PDF", and opens from there.
+   */
+  App.careerPdfs = subject => {
+    const pdfs = subject.pdfs || [];
+    const career = Store.careerOf(App.state, subject.id);
+    if (!pdfs.length || !career || !career.plan) return null;
+    const fetchPdf = async (pdf, button) => {
+      button.disabled = true;
+      button.textContent = 'Bajando…';
+      try {
+        const name = Pdfs.cleanName(`${pdf.titulo}.pdf`);
+        if ((await Pdfs.list(subject.id)).some(r => r.name === name)) { Ui.toast(`«${pdf.titulo}» ya está en Mis PDF.`); App.render(); return; }
+        await Pdfs.add(subject.id, await Remotas.downloadPdf(career.plan, pdf));
+        Ui.toast(`Bajé «${pdf.titulo}»: está en Mis PDF.`);
+        App.render();
+      } catch (err) {
+        Ui.toast(`No pude bajar «${pdf.titulo}»: ${err.message}`, 'error');
+        button.disabled = false;
+        button.textContent = 'Bajar';
+      }
+    };
+    const item = pdf => h('li', { class: 'material-link' },
+      h('span', { class: 'material-type type-pdf' }, 'PDF'),
+      pdf.url
+        ? h('a', { href: pdf.url, class: 'grow', target: '_blank', rel: 'noopener noreferrer' }, pdf.titulo)
+        : h('span', { class: 'grow' }, pdf.titulo),
+      h('span', { class: 'muted small' }, `${pdf.fuente} · ${pdf.licencia}`),
+      pdf.archivo ? h('button', { class: 'btn ghost small', type: 'button', onclick: e => fetchPdf(pdf, e.currentTarget) }, 'Bajar') : null);
+    return h('section', { class: 'panel stack material' },
+      h('div', { class: 'row between wrap' }, h('h2', null, 'PDF de la carrera'), h('span', { class: 'muted small' }, 'Acceso abierto, con su fuente y licencia')),
+      h('ul', { class: 'material-list' }, pdfs.map(item)));
+  };
+
   /** Material that appeared since the last sync, for the "Por hacer" list. */
   App.newMaterialItems = () => {
     if (!App.canvas) return [];

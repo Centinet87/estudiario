@@ -62,19 +62,19 @@
       id: 'civil-electronica-ucsc',
       name: 'Ingeniería Civil Electrónica',
       kind: 'tecnologia',
-      // New UCSC degree, admission 2027 (admision.ucsc.cl). Its page repeats semester I as semester II, so II is left empty.
-      // Courses that repeat get a number, since a career holds one subject per name.
+      // New UCSC degree, admission 2027: the malla image on admision.ucsc.cl (the page's text list repeats semester I as II).
+      // Courses that repeat get a number, since a career holds one subject per name; Integración del Saber is in II, IV and VI.
       semesters: [
-        ['Cálculo I', 'Álgebra', 'Comunicación en Español', 'Programación Básica de Dispositivos Electrónicos', 'Introducción a la Ingeniería Electrónica'],
-        [],
-        ['Cálculo en Varias Variables', 'Química', 'Programación en Lenguajes de Alto Nivel', 'Electromagnetismo', 'Estadística Descriptiva e Inferencial'],
-        ['Ecuaciones Diferenciales', 'Comunicación en Inglés', 'Circuitos DC', 'Optimización', 'Integración del Saber I', 'Laboratorio de Instrumentación de Electrónica'],
-        ['Electrónica y Semiconductores', 'Circuitos AC', 'Modelación y Análisis de Sistemas', 'Fundamentos Teológicos', 'Redes de Datos Industriales'],
-        ['Electrónica Digital', 'Control Automático', 'Economía y Desarrollo Sostenible', 'Laboratorio de Electrónica', 'Gestión y Estrategia Empresarial', 'Integración del Saber II'],
+        ['Introducción a la Ingeniería Electrónica', 'Cálculo I', 'Álgebra', 'Programación Básica de Dispositivos Electrónicos', 'Comunicación en Español'],
+        ['Fundamentos de Mecánica', 'Cálculo II', 'Álgebra Lineal', 'Fundamentos Filosóficos', 'Integración del Saber I'],
+        ['Química', 'Cálculo en Varias Variables', 'Programación en Lenguajes de Alto Nivel', 'Electromagnetismo', 'Estadística Descriptiva e Inferencial'],
+        ['Laboratorio de Instrumentación de Electrónica', 'Ecuaciones Diferenciales', 'Circuitos DC', 'Optimización', 'Comunicación en Inglés', 'Integración del Saber II'],
+        ['Electrónica y Semiconductores', 'Modelación y Análisis de Sistemas', 'Circuitos AC', 'Redes de Datos Industriales', 'Fundamentos Teológicos'],
+        ['Electrónica Digital', 'Control Automático', 'Economía y Desarrollo Sostenible', 'Laboratorio de Electrónica', 'Gestión y Estrategia Empresarial', 'Integración del Saber III'],
         ['Electrónica de Potencia en Energía Renovable', 'Máquinas y Accionamientos Eléctricos', 'Procesamiento de Señales e Imágenes', 'Formulación y Evaluación de Proyectos e Ingeniería Económica', 'Ingeniería de Datos'],
         ['Herramientas de Aprendizaje Automático', 'Taller de Innovación', 'Fundamentos de Telecomunicaciones', 'Laboratorio de Control Industrial', 'Proyectos y Normativa Electrónica', 'Práctica Profesional'],
-        ['Optativo de Profundización I', 'Tópicos Avanzados de Telecomunicaciones', 'Ingeniería Ambiental', 'Laboratorio de Telecomunicaciones', 'Computación en la Nube', 'Visión Artificial'],
-        ['Optativo de Profundización II', 'Optativo de Profundización III', 'Ética Profesional', 'Laboratorio de Robótica', 'Anteproyecto de Habilitación Profesional', 'Emprendimiento Tecnológico'],
+        ['Visión Artificial', 'Tópicos Avanzados de Telecomunicaciones', 'Ingeniería Ambiental', 'Laboratorio de Telecomunicaciones', 'Computación en la Nube', 'Optativo de Profundización I'],
+        ['Anteproyecto de Habilitación Profesional', 'Emprendimiento Tecnológico', 'Laboratorio de Robótica', 'Optativo de Profundización II', 'Optativo de Profundización III', 'Ética Profesional'],
         ['Habilitación Profesional'],
       ],
     },

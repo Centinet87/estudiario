@@ -40,6 +40,10 @@ node tools/build-www.js --android    # luego: npx cap sync android y gradlew ass
 npx tauri build                      # instalador de Windows
 ```
 
+## Descargar carreras
+
+En Materias, «Descargar carreras» lista las carreras publicadas en el repositorio [Centinet87/estudiario-carreras](https://github.com/Centinet87/estudiario-carreras): cada una trae su malla, tarjetas, exámenes y enlaces a PDF de acceso abierto. Se bajan una por una o todas juntas, y cuando una carrera sube de versión la app ofrece «Actualizar» sin perder el avance de las tarjetas. Los PDF se bajan desde cada materia, cuando los abres. El formato de `catalogo.json` y `carrera.json` está en el README de ese repositorio; agregar una carrera es subir su carpeta ahí, sin recompilar la app.
+
 ## Contenido
 
 Los exámenes se escriben en Markdown con una sección `## Pauta`. Bajo cada respuesta, las líneas `   - Etiqueta: texto` son los pasos del desglose. Las fórmulas van entre `$…$` (KaTeX).

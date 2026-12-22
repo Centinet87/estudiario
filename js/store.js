@@ -78,12 +78,30 @@
     return v;
   }
 
+  const PDF_PATH_RE = /^pdfs\/[A-Za-z0-9._-]+\.pdf$/;
+  const HTTPS_RE = /^https:\/\/[^\s"'<>]+$/;
+  const MAX_PDFS = 20;
+
+  /**
+   * PDFs a downloaded career lists for a subject: a file in the content repo ("archivo") or a page that opens in the
+   * browser ("url", https only). Anything else is dropped, so a bad entry can never become a javascript: link.
+   */
+  function cleanPdfs(list) {
+    if (!Array.isArray(list)) return [];
+    return list.slice(0, MAX_PDFS).filter(p => p && isText(p.titulo, 200) && p.titulo.trim() && isText(p.fuente, 200) && p.fuente.trim() && isText(p.licencia, 100) && p.licencia.trim()
+      && ((typeof p.archivo === 'string') !== (typeof p.url === 'string'))
+      && (typeof p.archivo === 'string' ? PDF_PATH_RE.test(p.archivo) && !p.archivo.includes('..') : p.url.length <= 500 && HTTPS_RE.test(p.url)))
+      .map(p => ({ titulo: p.titulo.trim(), ...(p.archivo ? { archivo: p.archivo } : { url: p.url }), fuente: p.fuente, licencia: p.licencia }));
+  }
+
   function cleanSubject(s, semesterIds) {
     if (!s || !isText(s.id, 64) || !isText(s.name, 200) || !s.name.trim()) fail('hay una materia sin nombre');
     const subject = { id: s.id, name: s.name.trim(), color: COLOR_RE.test(s.color) ? s.color : PALETTE[0] };
     if (Number.isSafeInteger(s.canvasId) && s.canvasId > 0) subject.canvasId = s.canvasId;
     if (semesterIds.has(s.semesterId)) subject.semesterId = s.semesterId;
     if (typeof s.icon === 'string' && /^[a-z]{2,20}$/.test(s.icon)) subject.icon = s.icon;
+    const pdfs = cleanPdfs(s.pdfs);
+    if (pdfs.length) subject.pdfs = pdfs;
     return subject;
   }
 
@@ -91,7 +109,9 @@
     if (!c || !isText(c.id, 64) || !isText(c.name, 200) || !c.name.trim()) return null;
     const career = c.source === 'canvas' ? { id: c.id, name: c.name.trim(), source: 'canvas' } : { id: c.id, name: c.name.trim() };
     const withPlan = c.source !== 'canvas' && isText(c.plan, 64) ? { ...career, plan: c.plan } : career;
-    return CAREER_KINDS.includes(c.kind) ? { ...withPlan, kind: c.kind } : withPlan;
+    // The version of a career downloaded from the content repo, so the app can offer to update it.
+    const withVersion = withPlan.plan && Number.isInteger(c.contentVersion) && c.contentVersion > 0 && c.contentVersion <= 1e6 ? { ...withPlan, contentVersion: c.contentVersion } : withPlan;
+    return CAREER_KINDS.includes(c.kind) ? { ...withVersion, kind: c.kind } : withVersion;
   }
 
   function cleanSemester(s, careerIds) {
@@ -492,7 +512,7 @@
 
   const api = {
     STORAGE_KEY, PALETTE, emptyState, defaultSettings, uid, validate, load, save, replaceIn, removeFrom, planCareer, undoReview, togglePause,
-    addSubject, removeSubject, addCareer, addSemester, removeCareer, removeSemester, moveSubject, placeSubjects, addSeed, addPlan, careerKind, careerOf, packFits, scope, CAREER_KINDS, addCards, addExam, addGeneratedExam, addPack, questionCard, fillExamCards, markMissed, recordAttempt, setLife, clearLife, logActivity, streak, lastDays, weekMinutes, activityGrid,
+    addSubject, removeSubject, cleanPdfs, addCareer, addSemester, removeCareer, removeSemester, moveSubject, placeSubjects, addSeed, addPlan, careerKind, careerOf, packFits, scope, CAREER_KINDS, addCards, addExam, addGeneratedExam, addPack, questionCard, fillExamCards, markMissed, recordAttempt, setLife, clearLife, logActivity, streak, lastDays, weekMinutes, activityGrid,
   };
   root.Store = api;
   if (typeof module !== 'undefined') module.exports = api;

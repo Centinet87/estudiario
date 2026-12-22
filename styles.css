@@ -727,3 +727,7 @@ body[data-theme="artes"] {
 .solve-path-step:last-child .solve-path-n { background: var(--good); color: #fff; }
 .solve-path-body { min-width: 0; overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
 .solve-path-label { font-weight: 700; font-size: .82rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 2px; }
+
+/* Descargar carreras */
+.catalog-list { list-style: none; margin: 0; padding: 0; }
+.catalog-item h2 { font-size: 1.1rem; }

@@ -144,9 +144,11 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
   }
 
   /** One button per official study plan not added yet; tapping it builds the whole career. */
-  function planBar(state) {
-    const missing = (window.PLANES || []).filter(p => !Store.planCareer(state, p));
-    if (!missing.length) return null;
+  function planBar(state, careerActive) {
+    // With one career chosen, only the download link: adding a whole plan belongs to the "Todas" view.
+    const missing = careerActive ? [] : (window.PLANES || []).filter(p => !Store.planCareer(state, p));
+    const download = h('a', { href: '#descargar', class: 'btn small ghost' }, 'Descargar carreras →');
+    if (!missing.length) return h('div', { class: 'row wrap plan-bar' }, download);
     const add = plan => {
       App.commit(Store.addPlan(App.state, plan), { render: false });
       App.loadContent(); // the plan's subjects that have study material get it right away
@@ -154,7 +156,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
       toast(`Agregué «${plan.name}»: ${plural(plan.semesters.length, 'semestre', 'semestres')} y ${plural(plan.semesters.flat().length, 'materia', 'materias')}.`);
     };
     return h('div', { class: 'row wrap plan-bar' }, h('span', { class: 'muted small' }, 'Mallas listas:'),
-      missing.map(plan => h('button', { class: 'btn small ghost', type: 'button', onclick: () => add(plan) }, `+ ${plan.name}`)));
+      missing.map(plan => h('button', { class: 'btn small ghost', type: 'button', onclick: () => add(plan) }, `+ ${plan.name}`)), download);
   }
 
   const SEARCH_LIMIT = 20;
@@ -191,7 +193,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
         // Folded: a new career is rare, and open it pushed the subjects below the fold on a phone.
         h('details', { class: 'edit-box', open: !state.careers.length }, h('summary', null, '+ Nueva carrera'),
           addForm('Nombre de la carrera', 'Crear carrera', name => App.commit(Store.addCareer(App.state, name)[0]), state.careers.map(c => c.name)))),
-      active ? null : planBar(state),
+      planBar(state, !!active),
       state.cards.length ? cardSearch() : null,
       careers.map(c => careerBlock(state, c, today)),
       !active && (loose.length || !state.careers.length) ? looseBlock(state, loose, today) : null);
@@ -327,6 +329,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
           h('a', { href: `#juegos/${subject.id}`, class: 'btn ghost' }, 'Jugar'),
           h('a', { href: `#crono/guiada/${subject.id}`, class: 'btn ghost' }, 'Sesión guiada'))),
       App.canvasMaterial(subject),
+      App.careerPdfs(subject),
       App.localPdfs(subject),
       h('div', { class: 'grid-2' },
         h('section', { class: 'stack' }, h('div', { class: 'row between wrap' }, h('h2', null, 'Exámenes'),
