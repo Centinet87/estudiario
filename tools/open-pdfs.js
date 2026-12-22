@@ -18,7 +18,8 @@ async function download(entry, dir) {
   const target = path.resolve(root, safeName(entry.career), safeName(entry.subject), `${safeName(entry.name)}.pdf`);
   if (!target.startsWith(root + path.sep)) throw new Error('ruta fuera de la carpeta');
   if (fs.existsSync(target)) return 'ya estaba';
-  const res = await fetch(entry.url, { redirect: 'follow', signal: AbortSignal.timeout(TIMEOUT_MS) });
+  // A browser User-Agent: some servers (e.g. fbi.gov) answer 403 to the empty default one.
+  const res = await fetch(entry.url, { redirect: 'follow', headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)' }, signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!res.ok) throw new Error(`respondió ${res.status}`);
   if (Number(res.headers.get('content-length')) > MAX_BYTES) return 'muy grande, omitido';
   fs.mkdirSync(path.dirname(target), { recursive: true });

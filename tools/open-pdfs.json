@@ -376,5 +376,70 @@
     "keys": [
       "innovacion y tecnologia"
     ]
+  },
+  {
+    "career": "Ciencia forense y criminología",
+    "subject": "Criminalística",
+    "name": "NIJ - The Fingerprint Sourcebook",
+    "url": "https://www.ojp.gov/pdffiles1/nij/225320.pdf",
+    "keys": [
+      "criminalistica"
+    ]
+  },
+  {
+    "career": "Ciencia forense y criminología",
+    "subject": "Ciencia forense",
+    "name": "FBI - Handbook of Forensic Services",
+    "url": "https://www.fbi.gov/file-repository/handbook-of-forensic-services-pdf.pdf",
+    "keys": [
+      "ciencia forense"
+    ]
+  },
+  {
+    "career": "Ciencia forense y criminología",
+    "subject": "Ciencia forense",
+    "name": "NIJ - Death Investigation, A Guide for the Scene Investigator (2024)",
+    "url": "https://www.ojp.gov/pdffiles1/nij/308955.pdf",
+    "keys": [
+      "ciencia forense"
+    ]
+  },
+  {
+    "career": "Ciencia forense y criminología",
+    "subject": "El trabajo del detective",
+    "name": "NIJ - Crime Scene Investigation, A Guide for Law Enforcement",
+    "url": "https://www.ojp.gov/pdffiles1/nij/178280.pdf",
+    "keys": [
+      "detective"
+    ]
+  },
+  {
+    "career": "Ciencia forense y criminología",
+    "subject": "El trabajo del detective",
+    "name": "NIJ - Eyewitness Evidence, A Guide for Law Enforcement",
+    "url": "https://www.ojp.gov/pdffiles1/nij/178240.pdf",
+    "keys": [
+      "detective"
+    ]
+  },
+  {
+    "career": "Ciencia forense y criminología",
+    "subject": "Lenguaje corporal y perfilación",
+    "name": "FBI Law Enforcement Bulletin - Nonverbal Communication (jul 1992)",
+    "url": "https://leb.fbi.gov/file-repository/archives/july-1992.pdf",
+    "keys": [
+      "lenguaje corporal",
+      "perfilacion"
+    ]
+  },
+  {
+    "career": "Ciencia forense y criminología",
+    "subject": "Lenguaje corporal y perfilación",
+    "name": "FBI Law Enforcement Bulletin - Criminal Profiling (dic 1986)",
+    "url": "https://leb.fbi.gov/file-repository/archives/december-1986.pdf",
+    "keys": [
+      "perfilacion",
+      "lenguaje corporal"
+    ]
   }
 ]
