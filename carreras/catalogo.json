@@ -28,6 +28,20 @@
       "examenes": 50,
       "pdfs": 5,
       "datos": "carreras/civil-informatica-unab/carrera.json"
+    },
+    {
+      "id": "osint-hacking-etico",
+      "nombre": "OSINT y Hacking Ético",
+      "institucion": "Programa autodidacta de Estudiario",
+      "area": "tecnologia",
+      "version": 1,
+      "actualizada": "2026-12-24",
+      "semestres": 4,
+      "modulos": 16,
+      "tarjetas": 173,
+      "examenes": 16,
+      "pdfs": 5,
+      "datos": "carreras/osint-hacking-etico/carrera.json"
     }
   ]
 }
