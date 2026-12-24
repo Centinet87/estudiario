@@ -1,0 +1,3449 @@
+{
+ "formato": 1,
+ "id": "osint-hacking-etico",
+ "nombre": "OSINT y Hacking Ético",
+ "institucion": "Programa autodidacta de Estudiario",
+ "area": "tecnologia",
+ "malla": {
+  "revisada": "2026-12-24",
+  "nota": "Programa propio de Estudiario en 4 semestres, no es una carrera universitaria oficial. Todo el hacking se practica en laboratorios propios o con autorización expresa."
+ },
+ "version": 1,
+ "actualizada": "2026-12-24",
+ "modulos": [
+  {
+   "nombre": "Fundamentos de OSINT",
+   "semestre": 1,
+   "tarjetas": [
+    {
+     "front": "¿Qué es OSINT?",
+     "back": "Inteligencia de fuentes abiertas: información obtenida de fuentes a las que el público puede acceder legalmente, evaluada y analizada para responder una pregunta concreta."
+    },
+    {
+     "front": "¿Qué diferencia hay entre información e inteligencia?",
+     "back": "La información es el dato crudo. La inteligencia es ese dato evaluado, contrastado y puesto en contexto para apoyar una decisión."
+    },
+    {
+     "front": "¿Cuáles son las fases del ciclo de inteligencia?",
+     "back": "Planificación y dirección, recolección, procesamiento, análisis y producción, y difusión. La retroalimentación de quien recibe el informe vuelve a iniciar el ciclo."
+    },
+    {
+     "front": "¿Qué es un requerimiento de inteligencia?",
+     "back": "La pregunta concreta que guía la investigación. Define qué buscar, para qué y con qué límites, y evita recolectar datos sin propósito."
+    },
+    {
+     "front": "Nombra otras disciplinas de inteligencia además de OSINT",
+     "back": "HUMINT (fuentes humanas), SIGINT (señales), GEOINT o IMINT (imágenes y datos geoespaciales) y SOCMINT (redes sociales, que muchos consideran parte del OSINT)."
+    },
+    {
+     "front": "¿Qué cuenta como fuente abierta?",
+     "back": "Toda fuente a la que el público puede acceder legalmente: medios de prensa, registros públicos, perfiles y publicaciones públicas, sitios web, imágenes satelitales comerciales y publicaciones académicas."
+    },
+    {
+     "front": "¿Qué diferencia hay entre fuente primaria y secundaria?",
+     "back": "La primaria es el origen directo (el video original, el documento oficial). La secundaria informa sobre ella o la interpreta, como una nota de prensa que comenta el video."
+    },
+    {
+     "front": "¿Cómo funciona la escala Admiralty (o de la OTAN) para evaluar fuentes?",
+     "back": "Califica por separado la confiabilidad de la fuente, de A (totalmente confiable) a F (no se puede juzgar), y la credibilidad de la información, de 1 (confirmada) a 6 (no se puede juzgar)."
+    },
+    {
+     "front": "¿Qué es el sesgo de confirmación en una investigación?",
+     "back": "La tendencia a buscar y valorar más lo que confirma tu hipótesis. Se combate planteando hipótesis alternativas y buscando activamente evidencia que las descarte."
+    },
+    {
+     "front": "¿Qué es el análisis de hipótesis en competencia (ACH)?",
+     "back": "Un método de Richards Heuer: se listan varias hipótesis, se cruza cada evidencia con todas y se prefiere la hipótesis con menos evidencia en contra, no la que tiene más a favor."
+    },
+    {
+     "front": "Da usos legítimos del OSINT",
+     "back": "Verificación periodística, debida diligencia de empresas, ciberseguridad defensiva, investigación de derechos humanos y apoyo a la búsqueda de personas desaparecidas junto a organizaciones autorizadas."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Fundamentos de OSINT",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿En qué fase del ciclo de inteligencia los datos se convierten en conclusiones con un nivel de confianza?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Recolección"
+        },
+        {
+         "key": "b",
+         "text": "Análisis y producción"
+        },
+        {
+         "key": "c",
+         "text": "Difusión"
+        },
+        {
+         "key": "d",
+         "text": "Planificación y dirección"
+        }
+       ],
+       "answer": "b",
+       "explanation": "El análisis y la producción evalúan, relacionan e interpretan los datos procesados para generar conclusiones.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "En la escala Admiralty, la calificación «B2» significa:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Fuente generalmente confiable e información probablemente cierta"
+        },
+        {
+         "key": "b",
+         "text": "Fuente totalmente confiable e información confirmada"
+        },
+        {
+         "key": "c",
+         "text": "Fuente no confiable e información dudosa"
+        },
+        {
+         "key": "d",
+         "text": "Fuente y credibilidad imposibles de juzgar"
+        }
+       ],
+       "answer": "a",
+       "explanation": "La letra B corresponde a una fuente generalmente confiable y el número 2 a información probablemente cierta.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Un video grabado por un testigo, frente a una nota de prensa que lo comenta, es una fuente:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Secundaria"
+        },
+        {
+         "key": "b",
+         "text": "Terciaria"
+        },
+        {
+         "key": "c",
+         "text": "Primaria"
+        },
+        {
+         "key": "d",
+         "text": "Anónima, por lo tanto inútil"
+        }
+       ],
+       "answer": "c",
+       "explanation": "El video es el origen directo de la información; la nota que lo comenta es secundaria.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "¿Cuál de estas NO es una fuente abierta?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Un registro público de sociedades"
+        },
+        {
+         "key": "b",
+         "text": "Un perfil público en una red social"
+        },
+        {
+         "key": "c",
+         "text": "Correos de una cuenta ajena a la que alguien entró sin permiso"
+        },
+        {
+         "key": "d",
+         "text": "Imágenes satelitales comerciales"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Una fuente abierta es accesible legalmente para el público. Entrar a una cuenta ajena sin autorización es acceso ilícito.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Qué técnica ayuda más a evitar el sesgo de confirmación?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Buscar solo fuentes que apoyen la hipótesis principal"
+        },
+        {
+         "key": "b",
+         "text": "Reunir el mayor volumen de datos posible"
+        },
+        {
+         "key": "c",
+         "text": "Confiar en la primera fuente encontrada"
+        },
+        {
+         "key": "d",
+         "text": "Comparar hipótesis en competencia y buscar evidencia que las descarte"
+        }
+       ],
+       "answer": "d",
+       "explanation": "El análisis de hipótesis en competencia obliga a contrastar cada evidencia con varias explicaciones posibles.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "pdfs": [
+    {
+     "titulo": "Protocolo de Berkeley sobre investigaciones digitales de fuentes abiertas",
+     "url": "https://digitallibrary.un.org/record/3973652?ln=es",
+     "fuente": "OACNUDH y Human Rights Center, UC Berkeley (ONU, 2022)",
+     "licencia": "Publicación de la ONU, acceso libre"
+    }
+   ]
+  },
+  {
+   "nombre": "Ética, ley y seguridad operacional",
+   "semestre": 1,
+   "tarjetas": [
+    {
+     "front": "¿Qué sanciona el artículo 2 de la Ley 21.459 (acceso ilícito)?",
+     "back": "Acceder a un sistema informático sin autorización o excediendo la que se tiene, superando barreras técnicas o medidas de seguridad. La pena base es presidio menor en su grado mínimo o multa de 11 a 20 UTM."
+    },
+    {
+     "front": "¿Qué dice el artículo 16 de la Ley 21.459 sobre la investigación de vulnerabilidades?",
+     "back": "Para efectos del acceso ilícito, se entiende que tiene autorización quien accede a un sistema en el marco de investigaciones de vulnerabilidad o para mejorar la seguridad, siempre que medie la autorización expresa del titular del sistema."
+    },
+    {
+     "front": "¿Qué delitos tipifica la Ley 21.459?",
+     "back": "Ataque a la integridad de un sistema informático, acceso ilícito, interceptación ilícita, ataque a la integridad de los datos, falsificación informática, receptación de datos informáticos, fraude informático y abuso de los dispositivos."
+    },
+    {
+     "front": "¿Qué ley derogó la Ley 21.459 y cuándo se publicó?",
+     "back": "Derogó la Ley 19.223 de 1993 y se publicó en el Diario Oficial el 20 de junio de 2022."
+    },
+    {
+     "front": "¿Qué castiga el abuso de los dispositivos (artículo 8 de la Ley 21.459)?",
+     "back": "Entregar, obtener, importar o difundir programas, contraseñas o códigos de acceso creados o adaptados principalmente para cometer los delitos de esa ley, cuando se hace para cometerlos."
+    },
+    {
+     "front": "¿Qué es el Convenio de Budapest?",
+     "back": "El primer tratado internacional sobre ciberdelincuencia, del Consejo de Europa (2001). Chile se adhirió en 2017 y la Ley 21.459 adecuó la legislación chilena a él."
+    },
+    {
+     "front": "¿Qué leyes chilenas protegen los datos personales?",
+     "back": "La Ley 19.628 sobre protección de la vida privada, reformada por la Ley 21.719 de 2024, que crea la Agencia de Protección de Datos Personales. Que un dato sea público no autoriza a usarlo para cualquier fin."
+    },
+    {
+     "front": "¿Qué es la Ley 21.663?",
+     "back": "La Ley Marco de Ciberseguridad (2024). Crea la Agencia Nacional de Ciberseguridad (ANCI) y obliga a ciertas instituciones a gestionar y reportar incidentes."
+    },
+    {
+     "front": "¿Qué es OPSEC en una investigación?",
+     "back": "Seguridad operacional: proteger tu identidad y la investigación. Por ejemplo, usar una máquina virtual o un navegador aislado, no iniciar sesión con tus cuentas personales y no interactuar con el objetivo."
+    },
+    {
+     "front": "¿Qué diferencia hay entre investigación pasiva y activa?",
+     "back": "La pasiva observa sin interactuar con el objetivo ni dejarle rastros. La activa interactúa (mensajes, solicitudes, escaneos), puede alertar al objetivo y tiene más implicancias legales."
+    },
+    {
+     "front": "¿Qué es el principio de minimización?",
+     "back": "Recolectar solo los datos que el requerimiento necesita y descartar el resto. Protege a terceros y reduce el riesgo legal."
+    },
+    {
+     "front": "¿Qué es el doxing y por qué no es OSINT legítimo?",
+     "back": "Publicar datos personales de alguien para exponerlo, intimidarlo o acosarlo. Que los datos estén disponibles no lo vuelve legítimo, y puede ser delito."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Ética, ley y seguridad operacional",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "Un amigo te pide revisar la seguridad del sitio de la empresa donde trabaja, pero el dueño no sabe nada. ¿Qué falta según el artículo 16 de la Ley 21.459?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Nada, basta con la intención de ayudar"
+        },
+        {
+         "key": "b",
+         "text": "La autorización expresa del titular del sistema"
+        },
+        {
+         "key": "c",
+         "text": "Avisar a la PDI después de la prueba"
+        },
+        {
+         "key": "d",
+         "text": "Usar una VPN"
+        }
+       ],
+       "answer": "b",
+       "explanation": "El artículo 16 exige autorización expresa del titular del sistema para que la investigación de vulnerabilidades no sea acceso ilícito.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Qué ley derogó la Ley 21.459?",
+       "options": [
+        {
+         "key": "a",
+         "text": "La Ley 19.223"
+        },
+        {
+         "key": "b",
+         "text": "La Ley 19.628"
+        },
+        {
+         "key": "c",
+         "text": "La Ley 21.663"
+        },
+        {
+         "key": "d",
+         "text": "La Ley 20.285"
+        }
+       ],
+       "answer": "a",
+       "explanation": "La Ley 21.459 reemplazó a la antigua ley de delitos informáticos, la 19.223 de 1993.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Encuentras la dirección de una persona en un registro público durante una investigación. Lo correcto es:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Publicarla, porque ya es pública"
+        },
+        {
+         "key": "b",
+         "text": "Compartirla en un grupo para que otros ayuden"
+        },
+        {
+         "key": "c",
+         "text": "Usarla solo si el requerimiento la necesita y no difundirla"
+        },
+        {
+         "key": "d",
+         "text": "Visitar el domicilio para confirmarla"
+        }
+       ],
+       "answer": "c",
+       "explanation": "El principio de minimización limita el uso de datos personales a lo necesario, aunque sean públicos.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "¿Cuál es un ejemplo de investigación pasiva?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Enviar una solicitud de amistad al objetivo"
+        },
+        {
+         "key": "b",
+         "text": "Escanear los puertos del servidor del objetivo"
+        },
+        {
+         "key": "c",
+         "text": "Llamar a la oficina del objetivo haciéndose pasar por otra persona"
+        },
+        {
+         "key": "d",
+         "text": "Revisar versiones antiguas de su sitio en la Wayback Machine"
+        }
+       ],
+       "answer": "d",
+       "explanation": "Consultar un archivo de terceros no interactúa con el objetivo ni le deja rastro.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Cuál es la pena base del acceso ilícito en la Ley 21.459?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Presidio menor en su grado mínimo o multa de 11 a 20 UTM"
+        },
+        {
+         "key": "b",
+         "text": "Presidio mayor en su grado máximo"
+        },
+        {
+         "key": "c",
+         "text": "Solo una amonestación"
+        },
+        {
+         "key": "d",
+         "text": "Multa de 1 UTM"
+        }
+       ],
+       "answer": "a",
+       "explanation": "El artículo 2 fija presidio menor en su grado mínimo o multa de once a veinte UTM, con penas mayores si hay ánimo de apoderarse de la información o si se divulga.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "pdfs": [
+    {
+     "titulo": "Ley 21.459 sobre delitos informáticos (texto publicado)",
+     "url": "https://www.diariooficial.interior.gob.cl/publicaciones/2022/06/20/43283/01/2145558.pdf",
+     "fuente": "Diario Oficial de la República de Chile, 20 de junio de 2022",
+     "licencia": "Texto legal oficial, de libre acceso"
+    }
+   ]
+  },
+  {
+   "nombre": "Búsqueda avanzada",
+   "semestre": 1,
+   "tarjetas": [
+    {
+     "front": "¿Qué hace el operador site:?",
+     "back": "Limita los resultados a un dominio o subdominio. Ejemplo: site:gob.cl licitación."
+    },
+    {
+     "front": "¿Qué hace el operador filetype:?",
+     "back": "Busca un tipo de archivo concreto. Ejemplo: filetype:pdf \"memoria anual\"."
+    },
+    {
+     "front": "¿Para qué sirven las comillas en una búsqueda?",
+     "back": "Buscan la frase exacta, con las palabras en ese orden."
+    },
+    {
+     "front": "¿Qué hace el signo menos antes de una palabra?",
+     "back": "Excluye los resultados que la contienen. Ejemplo: jaguar -auto."
+    },
+    {
+     "front": "¿Qué hacen intitle: e inurl:?",
+     "back": "intitle: busca la palabra en el título de la página; inurl:, en su dirección web."
+    },
+    {
+     "front": "¿Cómo se usa OR en Google?",
+     "back": "Devuelve resultados con cualquiera de los términos. Se escribe en mayúsculas: \"Talca\" OR \"Curicó\"."
+    },
+    {
+     "front": "¿Cómo se filtra por fecha con operadores en Google?",
+     "back": "Con before:AAAA-MM-DD y after:AAAA-MM-DD, por ejemplo after:2025-01-01."
+    },
+    {
+     "front": "¿Qué es un Google dork?",
+     "back": "Una consulta con operadores avanzados para encontrar información muy específica, incluso archivos expuestos por error. Usarlo para encontrar y reportar es distinto de usarlo para entrar donde no tienes permiso."
+    },
+    {
+     "front": "¿Qué es la Google Hacking Database (GHDB)?",
+     "back": "Una colección pública de dorks ordenados por tipo de información expuesta, mantenida por Exploit-DB (OffSec). Los defensores la usan para revisar qué expone su propia organización."
+    },
+    {
+     "front": "¿Qué es la Wayback Machine?",
+     "back": "El archivo de Internet Archive con capturas históricas de páginas web. Permite ver versiones antiguas, cambiadas o borradas de un sitio."
+    },
+    {
+     "front": "¿Por qué conviene usar varios buscadores?",
+     "back": "Cada uno indexa y ordena distinto. Bing, Yandex, DuckDuckGo o buscadores locales pueden mostrar resultados e imágenes que Google no muestra."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Búsqueda avanzada",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Qué consulta busca PDF de sitios del Estado chileno que contengan la frase «plan regulador»?",
+       "options": [
+        {
+         "key": "a",
+         "text": "plan regulador pdf gobierno"
+        },
+        {
+         "key": "b",
+         "text": "site:gob.cl filetype:pdf \"plan regulador\""
+        },
+        {
+         "key": "c",
+         "text": "inurl:pdf plan OR regulador"
+        },
+        {
+         "key": "d",
+         "text": "\"site gob.cl\" plan regulador"
+        }
+       ],
+       "answer": "b",
+       "explanation": "site: limita al dominio, filetype: al formato y las comillas a la frase exacta.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "Una página que necesitas fue borrada ayer. ¿Cuál es el primer recurso a revisar?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Archivos web como la Wayback Machine"
+        },
+        {
+         "key": "b",
+         "text": "Escribirle al dueño del sitio pidiendo una copia"
+        },
+        {
+         "key": "c",
+         "text": "Escanear el servidor"
+        },
+        {
+         "key": "d",
+         "text": "Nada, lo borrado se pierde siempre"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Los archivos web guardan capturas históricas que suelen conservar versiones recientes.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "¿Qué operador excluye un término?",
+       "options": [
+        {
+         "key": "a",
+         "text": "OR"
+        },
+        {
+         "key": "b",
+         "text": "Comillas"
+        },
+        {
+         "key": "c",
+         "text": "El signo menos (-)"
+        },
+        {
+         "key": "d",
+         "text": "intitle:"
+        }
+       ],
+       "answer": "c",
+       "explanation": "El signo menos pegado a la palabra excluye los resultados que la contienen.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "Con un dork encuentras una planilla con datos de clientes de una empresa, expuesta por error. Lo correcto es:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Descargarla para tener evidencia completa"
+        },
+        {
+         "key": "b",
+         "text": "Publicarla para presionar a la empresa"
+        },
+        {
+         "key": "c",
+         "text": "Venderla al mejor postor"
+        },
+        {
+         "key": "d",
+         "text": "No descargarla ni difundirla y avisar a la empresa por un canal responsable"
+        }
+       ],
+       "answer": "d",
+       "explanation": "Descargar o difundir datos expuestos puede ser ilegal y daña a terceros; la divulgación responsable protege a todos.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "La búsqueda intitle:\"index of\" suele encontrar:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Páginas de inicio de sesión"
+        },
+        {
+         "key": "b",
+         "text": "Listados de directorios de un servidor web"
+        },
+        {
+         "key": "c",
+         "text": "Perfiles de redes sociales"
+        },
+        {
+         "key": "d",
+         "text": "Solo páginas en inglés"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Los servidores que muestran el contenido de una carpeta generan páginas tituladas «Index of /…».",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Evidencia digital e informes",
+   "semestre": 1,
+   "tarjetas": [
+    {
+     "front": "¿Por qué capturar la evidencia apenas la encuentras?",
+     "back": "El contenido en línea cambia o desaparece. Una captura fechada preserva lo que viste en ese momento."
+    },
+    {
+     "front": "¿Qué hay que registrar con cada captura?",
+     "back": "La dirección web completa, la fecha y hora con su zona horaria, la herramienta usada, quién la hizo y por qué es relevante."
+    },
+    {
+     "front": "¿Qué es un hash criptográfico?",
+     "back": "Una huella digital de un archivo, por ejemplo SHA-256. Si el archivo cambia aunque sea un bit, el hash cambia, así que sirve para probar que no se alteró."
+    },
+    {
+     "front": "¿Por qué no se recomienda MD5 para probar integridad?",
+     "back": "Tiene colisiones conocidas: se pueden fabricar dos archivos distintos con el mismo hash. Se prefiere SHA-256."
+    },
+    {
+     "front": "¿Cómo se calcula el SHA-256 de un archivo?",
+     "back": "En Linux con sha256sum archivo; en Windows con Get-FileHash archivo en PowerShell (usa SHA-256 por defecto)."
+    },
+    {
+     "front": "¿Qué es la cadena de custodia digital?",
+     "back": "El registro de quién obtuvo, manejó y guardó cada evidencia y cuándo, para demostrar que no fue alterada."
+    },
+    {
+     "front": "¿Por qué archivar una página además de sacarle pantallazo?",
+     "back": "Archivarla en la Wayback Machine (Save Page Now) o archive.today, o guardarla en formato WARC, conserva el código y los enlaces, y un tercero puede verificarla."
+    },
+    {
+     "front": "¿Qué es la bitácora de investigación?",
+     "back": "Un registro cronológico de búsquedas, consultas y hallazgos. Permite repetir y auditar el trabajo."
+    },
+    {
+     "front": "¿Qué partes tiene un informe OSINT?",
+     "back": "Resumen ejecutivo, requerimiento, metodología, hallazgos con su fuente y nivel de confianza, limitaciones y anexos con la evidencia."
+    },
+    {
+     "front": "¿Qué es el lenguaje estimativo?",
+     "back": "Expresar la confianza con términos estándar, como «casi seguro», «probable» o «posible», en vez de afirmar certezas que no tienes."
+    },
+    {
+     "front": "¿Cómo se separan hechos y análisis en un informe?",
+     "back": "Los hechos van con su fuente. Las inferencias se marcan como tales, con su nivel de confianza y el razonamiento que las sostiene."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Evidencia digital e informes",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Para qué sirve el hash SHA-256 de una evidencia?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Para cifrarla"
+        },
+        {
+         "key": "b",
+         "text": "Para comprimirla"
+        },
+        {
+         "key": "c",
+         "text": "Para demostrar que el archivo no cambió"
+        },
+        {
+         "key": "d",
+         "text": "Para ocultar su autor"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Cualquier cambio en el archivo produce un hash distinto.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Qué dato NO es imprescindible al registrar una captura?",
+       "options": [
+        {
+         "key": "a",
+         "text": "La dirección web completa"
+        },
+        {
+         "key": "b",
+         "text": "La fecha y hora con zona horaria"
+        },
+        {
+         "key": "c",
+         "text": "La herramienta usada"
+        },
+        {
+         "key": "d",
+         "text": "El tema de colores del navegador"
+        }
+       ],
+       "answer": "d",
+       "explanation": "El tema del navegador no aporta a la trazabilidad de la evidencia.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Se prefiere SHA-256 sobre MD5 porque:",
+       "options": [
+        {
+         "key": "a",
+         "text": "MD5 tiene colisiones conocidas"
+        },
+        {
+         "key": "b",
+         "text": "MD5 es más lento"
+        },
+        {
+         "key": "c",
+         "text": "SHA-256 ocupa menos espacio"
+        },
+        {
+         "key": "d",
+         "text": "MD5 solo funciona en Windows"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Las colisiones permiten fabricar archivos distintos con el mismo hash MD5.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "Si un informe dice «es probable que la cuenta pertenezca a la empresa X», está expresando:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Un hecho comprobado"
+        },
+        {
+         "key": "b",
+         "text": "Una estimación de confianza, no una certeza"
+        },
+        {
+         "key": "c",
+         "text": "Una opinión sin fundamento"
+        },
+        {
+         "key": "d",
+         "text": "Una cita textual de la fuente"
+        }
+       ],
+       "answer": "b",
+       "explanation": "El lenguaje estimativo comunica el grado de confianza de una inferencia.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "Una publicación clave para tu investigación podría borrarse pronto. ¿Qué haces?",
+       "options": [
+        {
+         "key": "a",
+         "text": "La memorizas"
+        },
+        {
+         "key": "b",
+         "text": "Le pides al autor que no la borre"
+        },
+        {
+         "key": "c",
+         "text": "La archivas, registras la captura y calculas su hash"
+        },
+        {
+         "key": "d",
+         "text": "Esperas a terminar la investigación"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Archivar, registrar y hashear preserva la evidencia y su integridad.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Verificación de imágenes y video",
+   "semestre": 2,
+   "tarjetas": [
+    {
+     "front": "¿Qué es la búsqueda inversa de imágenes?",
+     "back": "Subir una imagen para encontrar dónde más aparece. Sirve para hallar la fuente original y apariciones anteriores. Se usan Google Lens, Bing Visual Search, Yandex y TinEye."
+    },
+    {
+     "front": "¿Qué ventaja tiene TinEye?",
+     "back": "Permite ordenar los resultados por la aparición más antigua, útil para encontrar la primera publicación de una imagen."
+    },
+    {
+     "front": "¿Qué son los metadatos EXIF?",
+     "back": "Datos que la cámara o el teléfono guardan dentro de la foto: fecha y hora, modelo, ajustes de captura y, a veces, coordenadas GPS."
+    },
+    {
+     "front": "¿Qué es exiftool?",
+     "back": "Una herramienta libre de línea de comandos para leer y editar metadatos de muchos formatos. exiftool foto.jpg muestra todos los que tenga."
+    },
+    {
+     "front": "¿Por qué las fotos bajadas de redes sociales casi nunca tienen EXIF?",
+     "back": "Plataformas como Instagram, Facebook o X eliminan la mayoría de los metadatos al subir la imagen. Que no haya EXIF no prueba nada."
+    },
+    {
+     "front": "¿Se puede confiar en el EXIF sin más?",
+     "back": "No. Se edita fácilmente. Es una pista que hay que contrastar con otras evidencias."
+    },
+    {
+     "front": "¿Cómo se verifica un video?",
+     "back": "Extrayendo fotogramas clave para buscarlos en reversa, revisando el canal y la fecha de subida, y buscando versiones anteriores o de otros ángulos."
+    },
+    {
+     "front": "¿Qué es InVID-WeVerify?",
+     "back": "Una extensión gratuita de navegador para verificación: extrae fotogramas clave, lee metadatos, lanza búsquedas inversas en varios buscadores y tiene una lupa para ampliar detalles."
+    },
+    {
+     "front": "¿Qué es contenido sacado de contexto?",
+     "back": "Una imagen real, pero de otro lugar o fecha, presentada como actual. Es el engaño más frecuente en emergencias, más que la edición digital."
+    },
+    {
+     "front": "¿Qué señales pueden indicar una imagen generada con IA?",
+     "back": "Manos, texto o letreros incoherentes, reflejos y sombras que no calzan, y fondos que se deforman. Los detectores automáticos no son concluyentes, así que se busca la fuente original."
+    },
+    {
+     "front": "¿Qué es el Error Level Analysis (ELA)?",
+     "back": "Una técnica que resalta diferencias de compresión JPEG. Puede sugerir zonas editadas, pero da muchos falsos positivos y no es prueba por sí sola."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Verificación de imágenes y video",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Qué función de TinEye ayuda a encontrar la primera aparición de una imagen?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Ordenar los resultados por el más antiguo"
+        },
+        {
+         "key": "b",
+         "text": "Filtrar por color"
+        },
+        {
+         "key": "c",
+         "text": "Traducir el texto de la imagen"
+        },
+        {
+         "key": "d",
+         "text": "Medir la resolución"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Ordenar por fecha más antigua muestra dónde se indexó primero la imagen.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "Una foto descargada de Instagram no tiene EXIF. ¿Qué concluyes?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Que es falsa"
+        },
+        {
+         "key": "b",
+         "text": "Que es normal, porque la plataforma suele borrar los metadatos"
+        },
+        {
+         "key": "c",
+         "text": "Que fue tomada con una cámara profesional"
+        },
+        {
+         "key": "d",
+         "text": "Que fue generada con IA"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Las redes sociales eliminan la mayoría de los metadatos al subir imágenes.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "¿Qué comando muestra los metadatos de imagen.jpg?",
+       "options": [
+        {
+         "key": "a",
+         "text": "sha256sum imagen.jpg"
+        },
+        {
+         "key": "b",
+         "text": "nmap imagen.jpg"
+        },
+        {
+         "key": "c",
+         "text": "exiftool imagen.jpg"
+        },
+        {
+         "key": "d",
+         "text": "whois imagen.jpg"
+        }
+       ],
+       "answer": "c",
+       "explanation": "exiftool lee y muestra los metadatos del archivo.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "Durante un terremoto circula una foto de un edificio derrumbado. ¿Cuál es el engaño más común en estos casos?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Que la foto sea un dibujo"
+        },
+        {
+         "key": "b",
+         "text": "Que sea un video y no una foto"
+        },
+        {
+         "key": "c",
+         "text": "Que tenga demasiada resolución"
+        },
+        {
+         "key": "d",
+         "text": "Que sea una foto real de otro lugar o de otra fecha"
+        }
+       ],
+       "answer": "d",
+       "explanation": "El contenido sacado de contexto es el engaño más frecuente en emergencias.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "El ELA de una foto muestra una zona más brillante. ¿Qué concluyes?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Es un indicio que debe contrastarse, porque el ELA da falsos positivos"
+        },
+        {
+         "key": "b",
+         "text": "La foto está editada, sin duda"
+        },
+        {
+         "key": "c",
+         "text": "La foto es original, sin duda"
+        },
+        {
+         "key": "d",
+         "text": "La foto fue tomada de noche"
+        }
+       ],
+       "answer": "a",
+       "explanation": "El ELA solo sugiere; la compresión y el contenido pueden producir zonas brillantes en fotos originales.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Geolocalización y cronolocalización",
+   "semestre": 2,
+   "tarjetas": [
+    {
+     "front": "¿Qué es geolocalizar una imagen?",
+     "back": "Determinar el lugar exacto donde se tomó, comparando lo que se ve con mapas, vistas de calle e imágenes satelitales."
+    },
+    {
+     "front": "¿Qué es la cronolocalización?",
+     "back": "Determinar cuándo se tomó una imagen: fecha y hora a partir de sombras, clima, eventos visibles o cambios en el lugar."
+    },
+    {
+     "front": "¿Qué pistas se buscan para geolocalizar?",
+     "back": "Letreros e idioma, patentes, lado por donde se conduce, postes y tendido eléctrico, arquitectura, vegetación, relieve y nombres de comercios."
+    },
+    {
+     "front": "¿Cuál es el método general de geolocalización?",
+     "back": "Describir la imagen, listar las pistas, acotar la región, buscar lugares candidatos en el mapa y confirmar con varias coincidencias independientes."
+    },
+    {
+     "front": "¿Qué es SunCalc?",
+     "back": "Una herramienta web que muestra la posición del sol y la dirección de las sombras para un lugar, fecha y hora. Sirve para estimar la hora de una foto."
+    },
+    {
+     "front": "¿Cómo cambian las sombras durante el día?",
+     "back": "Son cortas cerca del mediodía solar y largas al amanecer y al atardecer. Apuntan en dirección opuesta al sol."
+    },
+    {
+     "front": "¿Hacia dónde apuntan las sombras al mediodía en Chile?",
+     "back": "Hacia el sur, porque en el hemisferio sur, fuera de los trópicos, el sol del mediodía está hacia el norte."
+    },
+    {
+     "front": "¿Para qué sirve el historial de imágenes de Google Earth Pro?",
+     "back": "Para ver imágenes satelitales de distintos años y comprobar si un edificio, camino u obra existía en cierta fecha."
+    },
+    {
+     "front": "¿Qué es Overpass Turbo?",
+     "back": "Una interfaz para consultar los datos de OpenStreetMap. Permite buscar combinaciones de rasgos, por ejemplo una iglesia a menos de 200 metros de un puente."
+    },
+    {
+     "front": "¿Qué servicios dan vista a nivel de calle?",
+     "back": "Google Street View, Mapillary y KartaView. Sirven para confirmar la perspectiva exacta de una foto."
+    },
+    {
+     "front": "¿Qué es alinear líneas de visión?",
+     "back": "Usar dos objetos que en la foto aparecen alineados, uno delante del otro, para trazar una línea en el mapa sobre la que estaba la cámara."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Geolocalización y cronolocalización",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "En Concepción, al mediodía solar, las sombras apuntan hacia el:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Norte"
+        },
+        {
+         "key": "b",
+         "text": "Sur"
+        },
+        {
+         "key": "c",
+         "text": "Este"
+        },
+        {
+         "key": "d",
+         "text": "Oeste"
+        }
+       ],
+       "answer": "b",
+       "explanation": "En el hemisferio sur, fuera de los trópicos, el sol del mediodía está al norte, así que las sombras van al sur.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Qué herramienta consulta OpenStreetMap por combinaciones de rasgos?",
+       "options": [
+        {
+         "key": "a",
+         "text": "exiftool"
+        },
+        {
+         "key": "b",
+         "text": "TinEye"
+        },
+        {
+         "key": "c",
+         "text": "Overpass Turbo"
+        },
+        {
+         "key": "d",
+         "text": "Wireshark"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Overpass Turbo ejecuta consultas sobre los datos de OpenStreetMap.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "¿Cuándo das por confirmada una geolocalización?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Cuando varias coincidencias independientes calzan con el lugar"
+        },
+        {
+         "key": "b",
+         "text": "Cuando coincide un solo letrero"
+        },
+        {
+         "key": "c",
+         "text": "Cuando alguien en redes lo afirma"
+        },
+        {
+         "key": "d",
+         "text": "Cuando el mapa muestra un lugar parecido"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Una sola coincidencia puede ser casualidad; varias independientes dan confianza.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "En una foto, las sombras son muy largas y apuntan al oeste. Lo más probable es que sea:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Mediodía"
+        },
+        {
+         "key": "b",
+         "text": "Medianoche"
+        },
+        {
+         "key": "c",
+         "text": "Tarde, antes del atardecer"
+        },
+        {
+         "key": "d",
+         "text": "Temprano en la mañana"
+        }
+       ],
+       "answer": "d",
+       "explanation": "Si la sombra va al oeste, el sol está al este y bajo, como ocurre en la mañana.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Cómo compruebas si un edificio existía en 2018?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Con Wireshark"
+        },
+        {
+         "key": "b",
+         "text": "Con el historial de imágenes de Google Earth Pro"
+        },
+        {
+         "key": "c",
+         "text": "Con exiftool"
+        },
+        {
+         "key": "d",
+         "text": "Con un dork"
+        }
+       ],
+       "answer": "b",
+       "explanation": "El historial de imágenes muestra capturas satelitales de años anteriores.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Redes sociales y análisis de redes",
+   "semestre": 2,
+   "tarjetas": [
+    {
+     "front": "¿Qué es SOCMINT?",
+     "back": "Inteligencia de redes sociales: recopilar y analizar contenido público de plataformas sociales."
+    },
+    {
+     "front": "¿Qué es un grafo en análisis de redes?",
+     "back": "Un conjunto de nodos (personas, cuentas, dominios) unidos por aristas que representan relaciones, como seguir, mencionar o compartir."
+    },
+    {
+     "front": "¿Qué mide la centralidad de grado?",
+     "back": "Cuántas conexiones tiene un nodo. Un grado alto indica un nodo muy conectado."
+    },
+    {
+     "front": "¿Qué mide la centralidad de intermediación?",
+     "back": "Cuántas veces un nodo está en los caminos más cortos entre otros nodos. Identifica a los puentes entre grupos."
+    },
+    {
+     "front": "¿Qué es una comunidad en un grafo?",
+     "back": "Un grupo de nodos más conectados entre sí que con el resto. Se detectan con algoritmos como Louvain, que optimiza la modularidad."
+    },
+    {
+     "front": "¿Qué es Gephi?",
+     "back": "Un programa libre para visualizar y analizar grafos: distribuciones, centralidades y detección de comunidades."
+    },
+    {
+     "front": "¿Qué es el comportamiento inauténtico coordinado?",
+     "back": "Redes de cuentas que actúan de forma organizada para aparentar apoyo o rechazo. Señales: cuentas creadas en las mismas fechas, textos idénticos publicados a la vez y fotos de perfil robadas o generadas."
+    },
+    {
+     "front": "¿Qué señales sugieren que una cuenta es un bot?",
+     "back": "Actividad las 24 horas sin pausa, volumen muy alto, nombre con números al azar y casi nada de contenido original. Ninguna señal sola es prueba."
+    },
+    {
+     "front": "¿Cómo se analiza la difusión de un hashtag?",
+     "back": "Se identifica quién lo usó primero, quiénes lo amplificaron, en qué horarios y desde qué comunidades."
+    },
+    {
+     "front": "¿Qué son las cuentas de investigación y qué cuidado requieren?",
+     "back": "Cuentas separadas de tu identidad para observar sin exponerte. Interactuar con personas reales haciéndose pasar por otro tiene riesgos éticos y legales, y en muchas organizaciones requiere autorización."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Redes sociales y análisis de redes",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "En un grafo, el nodo que conecta dos comunidades que casi no se tocan tiene alta:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Modularidad"
+        },
+        {
+         "key": "b",
+         "text": "Densidad"
+        },
+        {
+         "key": "c",
+         "text": "Centralidad de intermediación"
+        },
+        {
+         "key": "d",
+         "text": "Resolución"
+        }
+       ],
+       "answer": "c",
+       "explanation": "La intermediación mide cuánto un nodo está en los caminos más cortos entre otros.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Qué programa libre se usa para visualizar grafos?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Gephi"
+        },
+        {
+         "key": "b",
+         "text": "Burp Suite"
+        },
+        {
+         "key": "c",
+         "text": "exiftool"
+        },
+        {
+         "key": "d",
+         "text": "Metasploit"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Gephi es un programa de código abierto para análisis y visualización de redes.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Cuarenta cuentas creadas la misma semana publican el mismo texto en el mismo minuto. Es una señal de:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Coincidencia normal"
+        },
+        {
+         "key": "b",
+         "text": "Comportamiento inauténtico coordinado"
+        },
+        {
+         "key": "c",
+         "text": "Un error de la plataforma"
+        },
+        {
+         "key": "d",
+         "text": "Periodismo ciudadano"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Creación simultánea y publicación sincronizada de textos idénticos son señales típicas de coordinación.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "Un nodo tiene cinco conexiones directas. ¿Cuál es su grado?",
+       "options": [
+        {
+         "key": "a",
+         "text": "1"
+        },
+        {
+         "key": "b",
+         "text": "2"
+        },
+        {
+         "key": "c",
+         "text": "10"
+        },
+        {
+         "key": "d",
+         "text": "5"
+        }
+       ],
+       "answer": "d",
+       "explanation": "El grado es el número de aristas conectadas al nodo.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "Una cuenta publica 200 veces al día. ¿Qué conclusión es correcta?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Es un bot, sin duda"
+        },
+        {
+         "key": "b",
+         "text": "Es una persona, sin duda"
+        },
+        {
+         "key": "c",
+         "text": "Es un indicio que hay que contrastar con otras señales"
+        },
+        {
+         "key": "d",
+         "text": "Hay que denunciarla de inmediato"
+        }
+       ],
+       "answer": "c",
+       "explanation": "El volumen alto es solo una señal; se confirma con otros indicios.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Identidades digitales y huella en línea",
+   "semestre": 2,
+   "tarjetas": [
+    {
+     "front": "¿Qué es la huella digital de una persona?",
+     "back": "El rastro de datos que deja en línea: cuentas, publicaciones, menciones y registros. Auditar la propia es el primer ejercicio práctico de OSINT."
+    },
+    {
+     "front": "¿Qué es Sherlock?",
+     "back": "Una herramienta libre en Python que busca un nombre de usuario en cientos de sitios y lista dónde existe una cuenta con ese nombre."
+    },
+    {
+     "front": "¿Qué es WhatsMyName?",
+     "back": "Un proyecto comunitario, con sitio web, que revisa un nombre de usuario en muchas plataformas usando una lista de sitios que mantiene la comunidad."
+    },
+    {
+     "front": "¿Que el mismo usuario exista en dos sitios prueba que es la misma persona?",
+     "back": "No. Hay que confirmarlo con más señales: la misma foto original, biografía, enlaces cruzados entre cuentas o un estilo de escritura parecido."
+    },
+    {
+     "front": "¿Qué es Have I Been Pwned?",
+     "back": "Un servicio que indica si un correo aparece en filtraciones de datos conocidas. Sirve para auditar tus propias cuentas."
+    },
+    {
+     "front": "¿Por qué no se usan bases de datos filtradas?",
+     "back": "Contienen datos robados. Obtenerlas, comprarlas o difundirlas puede ser delito, como la receptación de datos informáticos de la Ley 21.459, y daña a las personas expuestas."
+    },
+    {
+     "front": "¿Qué es pivotear en OSINT?",
+     "back": "Usar un dato encontrado, como un usuario, un correo o una foto, como semilla para una nueva búsqueda."
+    },
+    {
+     "front": "¿Por qué sirve buscar en reversa la foto de perfil?",
+     "back": "Las personas suelen reutilizar la misma foto en varias cuentas, lo que permite enlazarlas. También revela fotos robadas de otra persona."
+    },
+    {
+     "front": "¿Para qué sirve conocer el formato de correo de una empresa?",
+     "back": "Muchas usan patrones como nombre.apellido@empresa.cl. En una auditoría autorizada permite medir cuánto se expone la empresa a campañas de phishing."
+    },
+    {
+     "front": "¿Cómo se reduce la propia huella digital?",
+     "back": "Revisando la privacidad de cada cuenta, cerrando cuentas viejas, separando correos por uso, quitando datos de buscadores de personas y activando el segundo factor."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Identidades digitales y huella en línea",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "Sherlock encuentra el usuario «luna_rojas» en doce sitios. ¿Qué concluyes?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Son doce cuentas de la misma persona"
+        },
+        {
+         "key": "b",
+         "text": "Son cuentas posibles que debes confirmar con otras señales"
+        },
+        {
+         "key": "c",
+         "text": "Son cuentas falsas"
+        },
+        {
+         "key": "d",
+         "text": "Debes reportarlas todas"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Un nombre de usuario puede repetirse entre personas distintas.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Qué servicio indica si tu correo está en filtraciones conocidas?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Have I Been Pwned"
+        },
+        {
+         "key": "b",
+         "text": "Shodan"
+        },
+        {
+         "key": "c",
+         "text": "Gephi"
+        },
+        {
+         "key": "d",
+         "text": "SunCalc"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Have I Been Pwned recopila filtraciones públicas conocidas y permite consultar un correo.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Pivotear significa:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Cambiar de navegador"
+        },
+        {
+         "key": "b",
+         "text": "Borrar tus rastros"
+        },
+        {
+         "key": "c",
+         "text": "Usar un dato hallado como semilla de una nueva búsqueda"
+        },
+        {
+         "key": "d",
+         "text": "Escanear una red"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Cada hallazgo puede abrir nuevas líneas de búsqueda.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "Alguien te ofrece una base de datos filtrada de una universidad para tu investigación. ¿Qué haces?",
+       "options": [
+        {
+         "key": "a",
+         "text": "La descargas solo para mirar"
+        },
+        {
+         "key": "b",
+         "text": "La compras si es barata"
+        },
+        {
+         "key": "c",
+         "text": "La compartes con tu equipo"
+        },
+        {
+         "key": "d",
+         "text": "La rechazas"
+        }
+       ],
+       "answer": "d",
+       "explanation": "Obtener o difundir datos robados puede ser receptación de datos informáticos y daña a terceros.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Qué señal enlaza mejor dos cuentas como de la misma persona?",
+       "options": [
+        {
+         "key": "a",
+         "text": "La misma foto original y enlaces cruzados entre ambas"
+        },
+        {
+         "key": "b",
+         "text": "Que usen el mismo idioma"
+        },
+        {
+         "key": "c",
+         "text": "Que sigan a las mismas celebridades"
+        },
+        {
+         "key": "d",
+         "text": "Que publiquen a la misma hora"
+        }
+       ],
+       "answer": "a",
+       "explanation": "La foto original compartida y los enlaces explícitos entre cuentas son señales fuertes y específicas.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Infraestructura de Internet: dominios, DNS y servicios expuestos",
+   "semestre": 3,
+   "tarjetas": [
+    {
+     "front": "¿Qué hace el DNS?",
+     "back": "Traduce nombres de dominio, como ejemplo.cl, en direcciones IP que los equipos usan para conectarse."
+    },
+    {
+     "front": "¿Qué guardan los registros DNS A, AAAA, MX, NS, TXT y CNAME?",
+     "back": "A: dirección IPv4. AAAA: dirección IPv6. MX: servidores de correo. NS: servidores de nombres del dominio. TXT: texto libre, como SPF. CNAME: un alias hacia otro nombre."
+    },
+    {
+     "front": "¿Qué es WHOIS y qué es RDAP?",
+     "back": "Consultas sobre el registro de un dominio: registrador, fechas de creación y expiración y, a veces, el titular. RDAP es el protocolo moderno, con respuestas estructuradas."
+    },
+    {
+     "front": "¿Por qué muchos WHOIS ya no muestran al titular?",
+     "back": "Desde el RGPD europeo (2018), la mayoría de los registradores oculta los datos personales del titular."
+    },
+    {
+     "front": "¿Quién administra los dominios .cl?",
+     "back": "NIC Chile, que depende de la Universidad de Chile."
+    },
+    {
+     "front": "¿Qué es la transparencia de certificados?",
+     "back": "Todos los certificados TLS públicos quedan en registros públicos. crt.sh permite buscarlos y así revela subdominios de una organización."
+    },
+    {
+     "front": "¿Cómo se enumeran subdominios de forma pasiva?",
+     "back": "Consultando registros de certificados (crt.sh), servicios como DNSDumpster y buscadores, sin enviar tráfico al objetivo."
+    },
+    {
+     "front": "¿Qué es Shodan?",
+     "back": "Un buscador de dispositivos conectados a Internet. Indexa lo que responden los servicios expuestos en cada puerto: servidores, cámaras, routers y sistemas industriales."
+    },
+    {
+     "front": "¿Qué es Censys?",
+     "back": "Un servicio parecido a Shodan, que escanea Internet y los certificados para describir los equipos y servicios expuestos."
+    },
+    {
+     "front": "¿Qué es un ASN?",
+     "back": "El número de sistema autónomo: identifica la red de un proveedor u organización en Internet. Sirve para encontrar todos sus rangos de IP."
+    },
+    {
+     "front": "¿Qué es la superficie de ataque externa?",
+     "back": "El conjunto de activos de una organización expuestos a Internet. Mapearla es el reconocimiento de un pentest y también una práctica defensiva."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Infraestructura de Internet: dominios, DNS y servicios expuestos",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Qué registro DNS indica el servidor de correo de un dominio?",
+       "options": [
+        {
+         "key": "a",
+         "text": "A"
+        },
+        {
+         "key": "b",
+         "text": "MX"
+        },
+        {
+         "key": "c",
+         "text": "CNAME"
+        },
+        {
+         "key": "d",
+         "text": "TXT"
+        }
+       ],
+       "answer": "b",
+       "explanation": "MX (mail exchanger) apunta a los servidores que reciben el correo del dominio.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Qué recurso revela subdominios a partir de certificados TLS?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Wayback Machine"
+        },
+        {
+         "key": "b",
+         "text": "Gephi"
+        },
+        {
+         "key": "c",
+         "text": "crt.sh"
+        },
+        {
+         "key": "d",
+         "text": "SunCalc"
+        }
+       ],
+       "answer": "c",
+       "explanation": "crt.sh busca en los registros públicos de transparencia de certificados.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "¿Qué indexa Shodan?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Las respuestas de los servicios expuestos en Internet"
+        },
+        {
+         "key": "b",
+         "text": "Perfiles de redes sociales"
+        },
+        {
+         "key": "c",
+         "text": "Noticias"
+        },
+        {
+         "key": "d",
+         "text": "Metadatos de fotos"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Shodan guarda lo que responden los servicios en cada puerto expuesto.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "Desde 2018, una consulta WHOIS suele:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Mostrar siempre el teléfono del titular"
+        },
+        {
+         "key": "b",
+         "text": "Estar prohibida"
+        },
+        {
+         "key": "c",
+         "text": "Mostrar solo dominios .com"
+        },
+        {
+         "key": "d",
+         "text": "Ocultar los datos personales del titular"
+        }
+       ],
+       "answer": "d",
+       "explanation": "Tras el RGPD, la mayoría de los registradores oculta los datos personales.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Quién administra los dominios .cl?",
+       "options": [
+        {
+         "key": "a",
+         "text": "La Subtel"
+        },
+        {
+         "key": "b",
+         "text": "NIC Chile"
+        },
+        {
+         "key": "c",
+         "text": "La ANCI"
+        },
+        {
+         "key": "d",
+         "text": "ICANN directamente"
+        }
+       ],
+       "answer": "b",
+       "explanation": "NIC Chile, de la Universidad de Chile, administra el registro .cl.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Herramientas de automatización OSINT",
+   "semestre": 3,
+   "tarjetas": [
+    {
+     "front": "¿Qué es OSINT Framework?",
+     "back": "Un sitio que organiza en forma de árbol cientos de recursos OSINT por categoría: usuarios, correos, dominios, imágenes y más."
+    },
+    {
+     "front": "¿Qué hace theHarvester?",
+     "back": "Reúne correos, nombres, subdominios, IP y URL de un dominio desde fuentes públicas como buscadores, certificados y APIs. Ejemplo: theHarvester -d ejemplo.cl -b crtsh."
+    },
+    {
+     "front": "¿Qué es SpiderFoot?",
+     "back": "Una herramienta de automatización OSINT de código abierto con interfaz web. Corre cientos de módulos sobre un dominio, IP, correo o nombre, y correlaciona los resultados."
+    },
+    {
+     "front": "¿Qué es Maltego?",
+     "back": "Una plataforma de análisis de vínculos que dibuja las relaciones en un grafo. Tiene una versión gratuita limitada."
+    },
+    {
+     "front": "¿Qué es una transform en Maltego?",
+     "back": "Una consulta que parte de una entidad, por ejemplo un dominio, consulta fuentes y agrega al grafo entidades relacionadas, como sus correos o IP."
+    },
+    {
+     "front": "¿Qué es Recon-ng?",
+     "back": "Un framework de reconocimiento en Python con módulos y espacios de trabajo, con una consola inspirada en la de Metasploit."
+    },
+    {
+     "front": "¿Qué es Amass?",
+     "back": "Una herramienta del proyecto OWASP para mapear la superficie de ataque y enumerar subdominios."
+    },
+    {
+     "front": "¿Dónde se guardan las claves API de estas herramientas?",
+     "back": "En sus archivos de configuración locales. Nunca en un repositorio público ni en capturas de pantalla."
+    },
+    {
+     "front": "¿Qué problema tiene confiar solo en la automatización?",
+     "back": "Las herramientas recolectan rápido pero generan ruido y falsos positivos. El analista valida cada hallazgo antes de usarlo."
+    },
+    {
+     "front": "¿Estas herramientas son siempre pasivas?",
+     "back": "No. La mayoría de los módulos consulta a terceros, pero algunos resuelven DNS o escanean directamente el objetivo. Hay que revisarlos antes de usarlos sin autorización."
+    },
+    {
+     "front": "¿Qué es Kali Linux?",
+     "back": "Una distribución basada en Debian, mantenida por OffSec, con cientos de herramientas de seguridad preinstaladas. Se suele usar en una máquina virtual para el laboratorio."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Herramientas de automatización OSINT",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "En Maltego, una transform es:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Una consulta que expande una entidad con otras relacionadas"
+        },
+        {
+         "key": "b",
+         "text": "Un tipo de gráfico de barras"
+        },
+        {
+         "key": "c",
+         "text": "Un virus"
+        },
+        {
+         "key": "d",
+         "text": "Un formato de archivo"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Las transforms toman una entidad y agregan al grafo las entidades que encuentran en sus fuentes.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Qué herramienta de código abierto, con interfaz web, corre cientos de módulos sobre un objetivo?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Wireshark"
+        },
+        {
+         "key": "b",
+         "text": "Gephi"
+        },
+        {
+         "key": "c",
+         "text": "SpiderFoot"
+        },
+        {
+         "key": "d",
+         "text": "exiftool"
+        }
+       ],
+       "answer": "c",
+       "explanation": "SpiderFoot automatiza la recolección con cientos de módulos y una interfaz web.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "¿Qué hace theHarvester -d ejemplo.cl -b crtsh?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Escanea los puertos de ejemplo.cl"
+        },
+        {
+         "key": "b",
+         "text": "Busca datos de ejemplo.cl en los registros de certificados"
+        },
+        {
+         "key": "c",
+         "text": "Borra el dominio ejemplo.cl"
+        },
+        {
+         "key": "d",
+         "text": "Descarga el sitio completo"
+        }
+       ],
+       "answer": "b",
+       "explanation": "-d indica el dominio y -b la fuente, en este caso crt.sh.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "¿Dónde guardas la clave API de Shodan que usa una herramienta?",
+       "options": [
+        {
+         "key": "a",
+         "text": "En el README del proyecto"
+        },
+        {
+         "key": "b",
+         "text": "En un tuit"
+        },
+        {
+         "key": "c",
+         "text": "En el código que subes a GitHub"
+        },
+        {
+         "key": "d",
+         "text": "En el archivo de configuración local, fuera del repositorio"
+        }
+       ],
+       "answer": "d",
+       "explanation": "Las claves en repositorios públicos se filtran y se abusan en minutos.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "Amass es un proyecto de:",
+       "options": [
+        {
+         "key": "a",
+         "text": "OWASP"
+        },
+        {
+         "key": "b",
+         "text": "Microsoft"
+        },
+        {
+         "key": "c",
+         "text": "NIC Chile"
+        },
+        {
+         "key": "d",
+         "text": "Google"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Amass pertenece a los proyectos de OWASP.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Redes para hacking ético",
+   "semestre": 3,
+   "tarjetas": [
+    {
+     "front": "¿Cuáles son las siete capas del modelo OSI?",
+     "back": "Física, enlace de datos, red, transporte, sesión, presentación y aplicación."
+    },
+    {
+     "front": "¿Qué diferencia hay entre TCP y UDP?",
+     "back": "TCP establece conexión y garantiza entrega y orden. UDP no establece conexión: es más rápido pero no garantiza entrega. DNS y el streaming suelen usar UDP."
+    },
+    {
+     "front": "¿Cuál es el saludo de tres vías de TCP?",
+     "back": "El cliente envía SYN, el servidor responde SYN-ACK y el cliente confirma con ACK."
+    },
+    {
+     "front": "¿Qué servicios usan los puertos 21, 22, 25, 53, 80, 443, 445 y 3389?",
+     "back": "21 FTP, 22 SSH, 25 SMTP, 53 DNS, 80 HTTP, 443 HTTPS, 445 SMB y 3389 RDP."
+    },
+    {
+     "front": "¿Cuáles son los rangos de IPv4 privados?",
+     "back": "10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. No se enrutan en Internet."
+    },
+    {
+     "front": "¿Cuántos hosts caben en una red /24?",
+     "back": "256 direcciones (máscara 255.255.255.0), de las que 254 se pueden asignar a equipos: se descuentan la de red y la de broadcast."
+    },
+    {
+     "front": "¿Qué es Wireshark?",
+     "back": "Un analizador de protocolos libre que captura paquetes y los muestra decodificados capa por capa."
+    },
+    {
+     "front": "Da ejemplos de filtros de visualización de Wireshark",
+     "back": "http, dns, ip.addr == 192.168.1.10 y tcp.port == 443."
+    },
+    {
+     "front": "¿Por qué en Wireshark se ve una contraseña enviada por HTTP y no por HTTPS?",
+     "back": "HTTP viaja en texto plano. HTTPS cifra el contenido con TLS."
+    },
+    {
+     "front": "¿Qué hace el protocolo ARP?",
+     "back": "En una red local, averigua la dirección MAC que corresponde a una IP. Como no autentica las respuestas, permite el ataque de suplantación ARP, que se practica solo en laboratorio."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Redes para hacking ético",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Qué puerto usa SSH por defecto?",
+       "options": [
+        {
+         "key": "a",
+         "text": "21"
+        },
+        {
+         "key": "b",
+         "text": "22"
+        },
+        {
+         "key": "c",
+         "text": "80"
+        },
+        {
+         "key": "d",
+         "text": "3389"
+        }
+       ],
+       "answer": "b",
+       "explanation": "SSH escucha por defecto en el puerto TCP 22.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Cuál es el orden del saludo de tres vías?",
+       "options": [
+        {
+         "key": "a",
+         "text": "SYN, SYN-ACK, ACK"
+        },
+        {
+         "key": "b",
+         "text": "ACK, SYN, FIN"
+        },
+        {
+         "key": "c",
+         "text": "SYN, ACK, RST"
+        },
+        {
+         "key": "d",
+         "text": "FIN, ACK, SYN"
+        }
+       ],
+       "answer": "a",
+       "explanation": "El cliente pide conexión, el servidor acepta y el cliente confirma.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "¿Cuál de estas direcciones es privada?",
+       "options": [
+        {
+         "key": "a",
+         "text": "8.8.8.8"
+        },
+        {
+         "key": "b",
+         "text": "200.1.2.3"
+        },
+        {
+         "key": "c",
+         "text": "172.20.5.4"
+        },
+        {
+         "key": "d",
+         "text": "1.1.1.1"
+        }
+       ],
+       "answer": "c",
+       "explanation": "172.20.5.4 está dentro de 172.16.0.0/12.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "¿Qué filtro de Wireshark muestra el tráfico desde o hacia 10.0.0.5?",
+       "options": [
+        {
+         "key": "a",
+         "text": "host 10.0.0.5 only"
+        },
+        {
+         "key": "b",
+         "text": "ip == all"
+        },
+        {
+         "key": "c",
+         "text": "tcp.port == 10.0.0.5"
+        },
+        {
+         "key": "d",
+         "text": "ip.addr == 10.0.0.5"
+        }
+       ],
+       "answer": "d",
+       "explanation": "ip.addr coincide con el origen o el destino del paquete.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Cuántos hosts asignables tiene una red /24?",
+       "options": [
+        {
+         "key": "a",
+         "text": "254"
+        },
+        {
+         "key": "b",
+         "text": "256"
+        },
+        {
+         "key": "c",
+         "text": "255"
+        },
+        {
+         "key": "d",
+         "text": "24"
+        }
+       ],
+       "answer": "a",
+       "explanation": "De 256 direcciones se descuentan la de red y la de broadcast.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Metodología de pruebas de penetración",
+   "semestre": 3,
+   "tarjetas": [
+    {
+     "front": "¿Qué es un pentest?",
+     "back": "Una simulación autorizada de ataque para encontrar y demostrar vulnerabilidades antes que un atacante real, con un informe para corregirlas."
+    },
+    {
+     "front": "¿En qué se diferencia un pentest de una evaluación de vulnerabilidades?",
+     "back": "La evaluación lista fallas, a menudo con un escáner. El pentest además intenta explotarlas para medir su impacto real."
+    },
+    {
+     "front": "¿Qué fases define el estándar PTES?",
+     "back": "Interacciones previas (alcance), recolección de inteligencia, modelado de amenazas, análisis de vulnerabilidades, explotación, post-explotación e informe."
+    },
+    {
+     "front": "¿Qué es el alcance de un pentest?",
+     "back": "La lista de sistemas, rangos de IP y técnicas permitidas. Lo que queda fuera no se toca."
+    },
+    {
+     "front": "¿Qué son las reglas de enfrentamiento?",
+     "back": "El documento que fija horarios, técnicas permitidas y prohibidas, contactos de emergencia y qué hacer si se encuentra algo crítico."
+    },
+    {
+     "front": "¿Qué diferencia hay entre caja negra, gris y blanca?",
+     "back": "Negra: sin información previa. Gris: información parcial, como una cuenta de usuario común. Blanca: acceso al código, la arquitectura y la documentación."
+    },
+    {
+     "front": "¿Qué hacen el red team, el blue team y el purple team?",
+     "back": "El red team simula atacantes, el blue team defiende y detecta, y el purple team los hace colaborar para mejorar la detección."
+    },
+    {
+     "front": "¿Qué es la NIST SP 800-115?",
+     "back": "La guía técnica del NIST para pruebas y evaluaciones de seguridad: planificación, revisión, identificación de objetivos, validación de vulnerabilidades e informe."
+    },
+    {
+     "front": "¿Qué contiene un informe de pentest?",
+     "back": "Un resumen ejecutivo para la gerencia, hallazgos técnicos con su severidad, evidencia, pasos para reproducirlos y recomendaciones de corrección."
+    },
+    {
+     "front": "¿Por qué la autorización tiene que ser por escrito?",
+     "back": "Porque sin ella la prueba es un ataque. En Chile, el artículo 16 de la Ley 21.459 exige la autorización expresa del titular del sistema."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Metodología de pruebas de penetración",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Cuál es la primera fase de un pentest según PTES?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Interacciones previas, donde se define el alcance"
+        },
+        {
+         "key": "b",
+         "text": "Explotación"
+        },
+        {
+         "key": "c",
+         "text": "Informe"
+        },
+        {
+         "key": "d",
+         "text": "Post-explotación"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Antes de tocar un sistema se acuerdan alcance, reglas y autorización.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "En una prueba de caja gris normalmente recibes:",
+       "options": [
+        {
+         "key": "a",
+         "text": "El código fuente completo"
+        },
+        {
+         "key": "b",
+         "text": "Nada"
+        },
+        {
+         "key": "c",
+         "text": "Una cuenta de usuario común"
+        },
+        {
+         "key": "d",
+         "text": "Acceso de administrador a todo"
+        }
+       ],
+       "answer": "c",
+       "explanation": "La caja gris entrega información parcial, como credenciales de un usuario normal.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Durante un pentest descubres un servidor de otra empresa conectado al objetivo. ¿Qué haces?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Lo atacas, porque está conectado"
+        },
+        {
+         "key": "b",
+         "text": "No lo tocas porque está fuera de alcance, y lo informas"
+        },
+        {
+         "key": "c",
+         "text": "Lo apagas"
+        },
+        {
+         "key": "d",
+         "text": "Le avisas a sus clientes"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Todo lo que está fuera del alcance acordado queda sin autorización.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "¿Qué agrega un pentest frente a una evaluación de vulnerabilidades?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Un escáner más caro"
+        },
+        {
+         "key": "b",
+         "text": "Un informe más corto"
+        },
+        {
+         "key": "c",
+         "text": "Menos falsos negativos garantizados"
+        },
+        {
+         "key": "d",
+         "text": "Intentar explotar las fallas para medir su impacto real"
+        }
+       ],
+       "answer": "d",
+       "explanation": "La explotación controlada demuestra lo que un atacante podría lograr.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "El equipo que defiende y detecta ataques es el:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Blue team"
+        },
+        {
+         "key": "b",
+         "text": "Red team"
+        },
+        {
+         "key": "c",
+         "text": "Green team"
+        },
+        {
+         "key": "d",
+         "text": "Black team"
+        }
+       ],
+       "answer": "a",
+       "explanation": "El blue team es el equipo de defensa y monitoreo.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "pdfs": [
+    {
+     "titulo": "NIST SP 800-115: guía técnica de pruebas y evaluación de seguridad",
+     "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf",
+     "fuente": "National Institute of Standards and Technology (NIST), 2008",
+     "licencia": "Dominio público (Gobierno de EE.UU.)"
+    }
+   ]
+  },
+  {
+   "nombre": "Escaneo y enumeración",
+   "semestre": 4,
+   "tarjetas": [
+    {
+     "front": "¿Qué es Nmap?",
+     "back": "Un escáner de red libre que descubre equipos, puertos abiertos, servicios, versiones y sistemas operativos."
+    },
+    {
+     "front": "¿Qué hace nmap -sn 192.168.56.0/24?",
+     "back": "Un descubrimiento de equipos (ping scan): revisa qué direcciones del rango responden, sin escanear puertos."
+    },
+    {
+     "front": "¿Qué es el escaneo -sS de Nmap?",
+     "back": "El escaneo SYN o semiabierto: envía SYN y no completa la conexión. Necesita privilegios de administrador."
+    },
+    {
+     "front": "¿Qué hacen las opciones -sV y -O de Nmap?",
+     "back": "-sV detecta la versión de los servicios y -O intenta identificar el sistema operativo."
+    },
+    {
+     "front": "¿Cuántos puertos escanea Nmap por defecto y cómo se escanean todos?",
+     "back": "Por defecto, los 1.000 más comunes. Con -p- escanea los 65.535."
+    },
+    {
+     "front": "¿Qué significan los estados open, closed y filtered?",
+     "back": "Open: un servicio acepta conexiones. Closed: el puerto responde, pero no hay servicio. Filtered: un firewall impide saberlo."
+    },
+    {
+     "front": "¿Qué es el NSE de Nmap?",
+     "back": "El Nmap Scripting Engine: scripts en Lua para enumerar y detectar fallas, agrupados en categorías como default, safe, vuln e intrusive."
+    },
+    {
+     "front": "¿Qué es un CVE?",
+     "back": "Un identificador público único de una vulnerabilidad conocida, con la forma CVE-AÑO-NÚMERO. Lo coordina el programa CVE que opera MITRE."
+    },
+    {
+     "front": "¿Cómo se lee un puntaje CVSS?",
+     "back": "Va de 0,0 a 10,0. Crítica: 9,0 a 10,0. Alta: 7,0 a 8,9. Media: 4,0 a 6,9. Baja: 0,1 a 3,9."
+    },
+    {
+     "front": "¿Qué son OpenVAS y Nessus?",
+     "back": "Escáneres de vulnerabilidades: comparan servicios y versiones con bases de fallas conocidas. OpenVAS (Greenbone) es libre y Nessus es comercial, con una versión gratuita limitada. Ambos dan falsos positivos."
+    },
+    {
+     "front": "¿Qué es la enumeración?",
+     "back": "Extraer información detallada de los servicios encontrados: usuarios, recursos compartidos, directorios web. Para directorios web se usan herramientas como gobuster o ffuf."
+    },
+    {
+     "front": "¿Dónde se practica Nmap legalmente?",
+     "back": "En tu propio laboratorio, en las máquinas de plataformas como TryHackMe o Hack The Box, o en scanme.nmap.org, que el proyecto Nmap habilita para pruebas básicas."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Escaneo y enumeración",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Qué opción de Nmap detecta la versión de los servicios?",
+       "options": [
+        {
+         "key": "a",
+         "text": "-sn"
+        },
+        {
+         "key": "b",
+         "text": "-sV"
+        },
+        {
+         "key": "c",
+         "text": "-p-"
+        },
+        {
+         "key": "d",
+         "text": "-O"
+        }
+       ],
+       "answer": "b",
+       "explanation": "-sV interroga los puertos abiertos para identificar el servicio y su versión.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "Un puerto aparece como filtered. Significa que:",
+       "options": [
+        {
+         "key": "a",
+         "text": "El servicio está caído"
+        },
+        {
+         "key": "b",
+         "text": "El puerto está abierto"
+        },
+        {
+         "key": "c",
+         "text": "Un firewall impide determinar su estado"
+        },
+        {
+         "key": "d",
+         "text": "El equipo está apagado"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Filtered indica que algo, normalmente un firewall, bloquea las respuestas.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Una vulnerabilidad con CVSS 9,8 es de severidad:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Crítica"
+        },
+        {
+         "key": "b",
+         "text": "Alta"
+        },
+        {
+         "key": "c",
+         "text": "Media"
+        },
+        {
+         "key": "d",
+         "text": "Baja"
+        }
+       ],
+       "answer": "a",
+       "explanation": "El rango crítico va de 9,0 a 10,0.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "Sin opciones de puertos, Nmap escanea:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Solo el puerto 80"
+        },
+        {
+         "key": "b",
+         "text": "Los 65.535 puertos"
+        },
+        {
+         "key": "c",
+         "text": "Ningún puerto"
+        },
+        {
+         "key": "d",
+         "text": "Los 1.000 puertos más comunes"
+        }
+       ],
+       "answer": "d",
+       "explanation": "Para todos los puertos hay que usar -p-.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Dónde puedes practicar escaneos con Nmap sin problemas legales?",
+       "options": [
+        {
+         "key": "a",
+         "text": "En la red de tu universidad, sin avisar"
+        },
+        {
+         "key": "b",
+         "text": "En tu laboratorio propio o en máquinas de plataformas de práctica"
+        },
+        {
+         "key": "c",
+         "text": "En el sitio de un banco"
+        },
+        {
+         "key": "d",
+         "text": "En cualquier IP pública al azar"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Solo se escanea lo propio o lo que tiene autorización explícita.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Seguridad de aplicaciones web",
+   "semestre": 4,
+   "tarjetas": [
+    {
+     "front": "¿Qué es el OWASP Top 10?",
+     "back": "La lista de los riesgos más críticos de las aplicaciones web, publicada por OWASP. La edición 2025 la encabeza el control de acceso roto."
+    },
+    {
+     "front": "¿Cuáles son las categorías del OWASP Top 10:2025?",
+     "back": "A01 control de acceso roto, A02 configuración insegura, A03 fallas en la cadena de suministro de software, A04 fallas criptográficas, A05 inyección, A06 diseño inseguro, A07 fallas de autenticación, A08 fallas de integridad de software o datos, A09 fallas de registro y alertas, A10 mal manejo de condiciones excepcionales."
+    },
+    {
+     "front": "¿Qué es el control de acceso roto?",
+     "back": "Cuando un usuario puede ver o hacer algo que no le corresponde. Ejemplo: cambiar /factura/1001 por /factura/1002 y ver la factura de otro cliente (IDOR)."
+    },
+    {
+     "front": "¿Qué es una inyección SQL?",
+     "back": "Cuando la entrada del usuario se mezcla con una consulta SQL y cambia su lógica. Se previene con consultas parametrizadas."
+    },
+    {
+     "front": "¿Qué es el XSS?",
+     "back": "Cross-site scripting: la aplicación devuelve lo que escribió un usuario sin codificarlo y el navegador de otra persona lo ejecuta como script. Se previene codificando la salida y con una política CSP."
+    },
+    {
+     "front": "¿Qué es Burp Suite?",
+     "back": "Un proxy que se pone entre el navegador y el servidor para ver y modificar las peticiones HTTP. La edición Community es gratuita e incluye Proxy y Repeater."
+    },
+    {
+     "front": "¿Qué es ZAP?",
+     "back": "Un proxy y escáner de aplicaciones web libre y de código abierto, conocido antes como OWASP ZAP. Es una alternativa gratuita a Burp."
+    },
+    {
+     "front": "¿Qué son las fallas criptográficas?",
+     "back": "Datos sensibles sin cifrar, algoritmos débiles o contraseñas guardadas sin un hash con sal."
+    },
+    {
+     "front": "¿Qué es la OWASP Web Security Testing Guide?",
+     "back": "Una guía libre con casos de prueba ordenados para revisar la seguridad de una aplicación web paso a paso."
+    },
+    {
+     "front": "¿Qué hacen los atributos HttpOnly, Secure y SameSite de una cookie?",
+     "back": "HttpOnly impide que JavaScript la lea, Secure hace que solo viaje por HTTPS y SameSite limita su envío desde otros sitios."
+    },
+    {
+     "front": "¿Dónde se practica seguridad web legalmente?",
+     "back": "En aplicaciones hechas para ser vulnerables, como OWASP Juice Shop o DVWA, instaladas en tu laboratorio, o en los laboratorios gratuitos de PortSwigger Web Security Academy."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Seguridad de aplicaciones web",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "Cambias el número en una URL y ves los datos de otro usuario. ¿Qué falla es?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Control de acceso roto (IDOR)"
+        },
+        {
+         "key": "b",
+         "text": "XSS"
+        },
+        {
+         "key": "c",
+         "text": "Falla criptográfica"
+        },
+        {
+         "key": "d",
+         "text": "Configuración de DNS"
+        }
+       ],
+       "answer": "a",
+       "explanation": "La aplicación no verifica que el recurso pertenezca al usuario que lo pide.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Cuál es la mejor defensa contra la inyección SQL?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Ocultar los mensajes de error"
+        },
+        {
+         "key": "b",
+         "text": "Usar HTTPS"
+        },
+        {
+         "key": "c",
+         "text": "Usar consultas parametrizadas"
+        },
+        {
+         "key": "d",
+         "text": "Cambiar el puerto de la base de datos"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Las consultas parametrizadas separan el código SQL de los datos del usuario.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "¿Cuál es la función principal de Burp Suite?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Escanear redes Wi-Fi"
+        },
+        {
+         "key": "b",
+         "text": "Interceptar y modificar peticiones HTTP como proxy"
+        },
+        {
+         "key": "c",
+         "text": "Romper contraseñas"
+        },
+        {
+         "key": "d",
+         "text": "Analizar metadatos de fotos"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Burp se ubica entre el navegador y el servidor para inspeccionar el tráfico web.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "El atributo HttpOnly de una cookie sirve para:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Que la cookie solo viaje por HTTP"
+        },
+        {
+         "key": "b",
+         "text": "Que dure para siempre"
+        },
+        {
+         "key": "c",
+         "text": "Que se comparta entre sitios"
+        },
+        {
+         "key": "d",
+         "text": "Impedir que JavaScript la lea"
+        }
+       ],
+       "answer": "d",
+       "explanation": "HttpOnly reduce el daño de un XSS, porque el script no puede leer la cookie.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Qué categoría encabeza el OWASP Top 10:2025?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Control de acceso roto"
+        },
+        {
+         "key": "b",
+         "text": "Inyección"
+        },
+        {
+         "key": "c",
+         "text": "Fallas criptográficas"
+        },
+        {
+         "key": "d",
+         "text": "Diseño inseguro"
+        }
+       ],
+       "answer": "a",
+       "explanation": "A01:2025 es el control de acceso roto.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "pdfs": [
+    {
+     "titulo": "OWASP Top 10:2025",
+     "url": "https://top10.owasp.org/2025/0x00_2025-Introduction/",
+     "fuente": "OWASP Foundation",
+     "licencia": "CC BY 3.0"
+    },
+    {
+     "titulo": "OWASP Web Security Testing Guide",
+     "url": "https://owasp.org/www-project-web-security-testing-guide/",
+     "fuente": "OWASP Foundation",
+     "licencia": "CC BY-SA 4.0"
+    }
+   ]
+  },
+  {
+   "nombre": "Explotación y post-explotación en laboratorio",
+   "semestre": 4,
+   "tarjetas": [
+    {
+     "front": "¿Qué diferencia hay entre exploit y payload?",
+     "back": "El exploit aprovecha la vulnerabilidad. El payload es el código que se ejecuta después, por ejemplo para abrir una sesión en el equipo."
+    },
+    {
+     "front": "¿Qué es Metasploit Framework?",
+     "back": "Una plataforma de código abierto de Rapid7 con módulos de exploits, payloads, escáneres y post-explotación. Se maneja desde la consola msfconsole."
+    },
+    {
+     "front": "¿Cuál es el flujo básico en msfconsole?",
+     "back": "search para encontrar un módulo, use para elegirlo, show options para ver sus parámetros, set RHOSTS para fijar el objetivo y run para ejecutarlo."
+    },
+    {
+     "front": "¿Qué es Meterpreter?",
+     "back": "Un payload avanzado de Metasploit que corre en memoria y ofrece comandos para explorar el equipo comprometido en el laboratorio."
+    },
+    {
+     "front": "¿Qué diferencia hay entre una shell reversa y una shell bind?",
+     "back": "En la reversa, el equipo comprometido se conecta al atacante, lo que suele atravesar firewalls que dejan salir tráfico. En la bind, el equipo abre un puerto y el atacante se conecta a él."
+    },
+    {
+     "front": "¿Qué es la escalada de privilegios?",
+     "back": "Pasar de un usuario limitado a administrador o root aprovechando permisos mal puestos, servicios mal configurados o un sistema sin parches. Se apoya en scripts de enumeración como LinPEAS o WinPEAS."
+    },
+    {
+     "front": "¿Qué es la sal en el almacenamiento de contraseñas?",
+     "back": "Un valor aleatorio distinto para cada usuario que se agrega antes de calcular el hash. Así dos contraseñas iguales dan hashes distintos y no sirven las tablas precalculadas."
+    },
+    {
+     "front": "¿Qué son John the Ripper y Hashcat?",
+     "back": "Programas que prueban contraseñas contra hashes, por diccionario o fuerza bruta. Hashcat aprovecha la tarjeta gráfica. En un pentest autorizado miden qué tan débiles son las contraseñas."
+    },
+    {
+     "front": "¿Qué es el movimiento lateral?",
+     "back": "Usar el acceso logrado en un equipo para llegar a otros de la misma red. Demuestra el impacto real de una intrusión."
+    },
+    {
+     "front": "¿Qué es Exploit-DB y searchsploit?",
+     "back": "Exploit-DB es una base pública de exploits mantenida por OffSec. searchsploit la consulta sin conexión desde Kali."
+    },
+    {
+     "front": "¿Qué se hace al terminar la explotación?",
+     "back": "Limpiar: borrar cuentas, archivos y herramientas que dejaste, y documentar todo lo que hiciste para el informe."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Explotación y post-explotación en laboratorio",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Cuál es la diferencia entre exploit y payload?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Son lo mismo"
+        },
+        {
+         "key": "b",
+         "text": "El exploit aprovecha la falla y el payload es lo que se ejecuta después"
+        },
+        {
+         "key": "c",
+         "text": "El payload aprovecha la falla y el exploit se ejecuta después"
+        },
+        {
+         "key": "d",
+         "text": "El exploit es un antivirus"
+        }
+       ],
+       "answer": "b",
+       "explanation": "El exploit abre la puerta; el payload define qué se ejecuta una vez dentro.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "En una shell reversa:",
+       "options": [
+        {
+         "key": "a",
+         "text": "El equipo comprometido se conecta al atacante"
+        },
+        {
+         "key": "b",
+         "text": "El atacante se conecta a un puerto abierto por la víctima"
+        },
+        {
+         "key": "c",
+         "text": "No hay conexión de red"
+        },
+        {
+         "key": "d",
+         "text": "Solo funciona en Windows"
+        }
+       ],
+       "answer": "a",
+       "explanation": "La conexión sale desde la víctima, lo que suele atravesar los firewalls de salida.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "La sal en las contraseñas sirve para:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Que la contraseña sea más corta"
+        },
+        {
+         "key": "b",
+         "text": "Cifrar la base de datos completa"
+        },
+        {
+         "key": "c",
+         "text": "Que contraseñas iguales den hashes distintos y no sirvan tablas precalculadas"
+        },
+        {
+         "key": "d",
+         "text": "Recordar la contraseña"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Cada usuario tiene una sal distinta, así que los hashes no se pueden comparar con tablas armadas de antemano.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "En msfconsole, ¿qué comando fija la IP del objetivo?",
+       "options": [
+        {
+         "key": "a",
+         "text": "use RHOSTS"
+        },
+        {
+         "key": "b",
+         "text": "show RHOSTS"
+        },
+        {
+         "key": "c",
+         "text": "search RHOSTS"
+        },
+        {
+         "key": "d",
+         "text": "set RHOSTS"
+        }
+       ],
+       "answer": "d",
+       "explanation": "set asigna valores a las opciones del módulo, y RHOSTS es el objetivo.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Qué haces al terminar la fase de explotación de un pentest?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Limpias lo que dejaste y documentas todo"
+        },
+        {
+         "key": "b",
+         "text": "Dejas las cuentas creadas por si acaso"
+        },
+        {
+         "key": "c",
+         "text": "Borras los registros del sistema"
+        },
+        {
+         "key": "d",
+         "text": "Publicas los hallazgos en redes"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Limpiar y documentar deja el sistema como estaba y permite que el cliente corrija.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nombre": "Laboratorios, CTF y carrera profesional",
+   "semestre": 4,
+   "tarjetas": [
+    {
+     "front": "¿Qué es un CTF?",
+     "back": "Una competencia Capture The Flag: retos de seguridad donde se buscan banderas, que son textos secretos. Hay formatos Jeopardy, por categorías, y de ataque y defensa."
+    },
+    {
+     "front": "¿Qué ofrece TryHackMe?",
+     "back": "Salas guiadas con máquinas que se usan desde el navegador o por VPN. Es ideal para empezar, con rutas como Pre Security."
+    },
+    {
+     "front": "¿Qué ofrece Hack The Box?",
+     "back": "Máquinas vulnerables y laboratorios más exigentes, y HTB Academy, con módulos teóricos y prácticos."
+    },
+    {
+     "front": "¿Qué es OverTheWire?",
+     "back": "Wargames gratuitos que se juegan por SSH. Bandit enseña Linux desde cero."
+    },
+    {
+     "front": "¿Cómo se arma un laboratorio propio seguro?",
+     "back": "Con máquinas virtuales (VirtualBox o VMware) en una red aislada o solo-anfitrión, con Kali como atacante y máquinas vulnerables descargadas, como las de VulnHub."
+    },
+    {
+     "front": "¿Qué certificaciones de hacking ético son comunes?",
+     "back": "eJPT de INE (inicial y práctica), CompTIA Security+ (fundamentos), CEH de EC-Council y OSCP de OffSec, con un examen práctico de casi 24 horas."
+    },
+    {
+     "front": "¿Qué es un programa de bug bounty?",
+     "back": "Un programa en que una empresa paga por reportar vulnerabilidades dentro de un alcance y reglas publicadas. Plataformas: HackerOne, Bugcrowd e Intigriti."
+    },
+    {
+     "front": "¿Qué es la divulgación coordinada de vulnerabilidades?",
+     "back": "Informar al dueño en privado, darle un plazo para corregir y publicar solo después, de común acuerdo. El archivo security.txt (RFC 9116) indica a quién reportar."
+    },
+    {
+     "front": "¿Qué es Trace Labs?",
+     "back": "Una organización sin fines de lucro que organiza CTF de OSINT para ayudar a encontrar personas desaparecidas, entregando los hallazgos a las autoridades."
+    },
+    {
+     "front": "¿Cómo se arma un portafolio en seguridad?",
+     "back": "Con writeups de máquinas retiradas, un repositorio con tus scripts y un blog. Las plataformas prohíben publicar soluciones de máquinas activas."
+    }
+   ],
+   "examenes": [
+    {
+     "number": 1,
+     "title": "Laboratorios, CTF y carrera profesional",
+     "minutes": 15,
+     "passMark": {
+      "need": 4,
+      "total": 5
+     },
+     "questions": [
+      {
+       "n": 1,
+       "text": "¿Qué plataforma enseña Linux con wargames por SSH, partiendo por Bandit?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Hack The Box"
+        },
+        {
+         "key": "b",
+         "text": "TryHackMe"
+        },
+        {
+         "key": "c",
+         "text": "OverTheWire"
+        },
+        {
+         "key": "d",
+         "text": "HackerOne"
+        }
+       ],
+       "answer": "c",
+       "explanation": "Bandit, de OverTheWire, es el wargame clásico para principiantes.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa c)."
+        }
+       ]
+      },
+      {
+       "n": 2,
+       "text": "¿Para qué sirve el archivo security.txt?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Para indicar el contacto de seguridad de un sitio (RFC 9116)"
+        },
+        {
+         "key": "b",
+         "text": "Para guardar contraseñas"
+        },
+        {
+         "key": "c",
+         "text": "Para bloquear bots"
+        },
+        {
+         "key": "d",
+         "text": "Para listar los usuarios del sitio"
+        }
+       ],
+       "answer": "a",
+       "explanation": "security.txt dice a quién y cómo reportar una vulnerabilidad.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      },
+      {
+       "n": 3,
+       "text": "Antes de reportar en un programa de bug bounty debes:",
+       "options": [
+        {
+         "key": "a",
+         "text": "Probar todos los sistemas de la empresa"
+        },
+        {
+         "key": "b",
+         "text": "Leer el alcance y las reglas del programa"
+        },
+        {
+         "key": "c",
+         "text": "Publicar la falla en redes"
+        },
+        {
+         "key": "d",
+         "text": "Pedir el pago por adelantado"
+        }
+       ],
+       "answer": "b",
+       "explanation": "Lo que está fuera del alcance o rompe las reglas no está autorizado.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa b)."
+        }
+       ]
+      },
+      {
+       "n": 4,
+       "text": "¿Qué certificación de OffSec tiene un examen práctico de casi 24 horas?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Security+"
+        },
+        {
+         "key": "b",
+         "text": "eJPT"
+        },
+        {
+         "key": "c",
+         "text": "CEH"
+        },
+        {
+         "key": "d",
+         "text": "OSCP"
+        }
+       ],
+       "answer": "d",
+       "explanation": "La OSCP exige comprometer máquinas en un examen práctico largo y luego entregar un informe.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa d)."
+        }
+       ]
+      },
+      {
+       "n": 5,
+       "text": "¿Qué red usas para tus máquinas virtuales vulnerables?",
+       "options": [
+        {
+         "key": "a",
+         "text": "Una red aislada o solo-anfitrión"
+        },
+        {
+         "key": "b",
+         "text": "La red Wi-Fi de tu universidad"
+        },
+        {
+         "key": "c",
+         "text": "Una IP pública abierta a Internet"
+        },
+        {
+         "key": "d",
+         "text": "La red de tu trabajo"
+        }
+       ],
+       "answer": "a",
+       "explanation": "Aislarlas evita exponer máquinas vulnerables a otros.",
+       "steps": [
+        {
+         "label": "Resultado",
+         "text": "alternativa a)."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

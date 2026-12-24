@@ -94,3 +94,4 @@ Lo escribe la Action; no se edita a mano.
 
 - **Ingeniería Civil Electrónica (UCSC)**: malla oficial de admisión 2027, 11 semestres y 56 ramos.
 - **Ingeniería Civil Informática (UNAB)**: plan diurno, 10 semestres y 48 ramos.
+- **OSINT y Hacking Ético**: programa propio de Estudiario, 4 semestres y 16 módulos. El hacking se practica solo en laboratorios propios o con autorización expresa del titular del sistema.
