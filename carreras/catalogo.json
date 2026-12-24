@@ -1,0 +1,33 @@
+{
+  "formato": 1,
+  "carreras": [
+    {
+      "id": "civil-electronica-ucsc",
+      "nombre": "Ingeniería Civil Electrónica",
+      "institucion": "Universidad Católica de la Santísima Concepción (UCSC)",
+      "area": "tecnologia",
+      "version": 1,
+      "actualizada": "2026-12-22",
+      "semestres": 11,
+      "modulos": 56,
+      "tarjetas": 535,
+      "examenes": 56,
+      "pdfs": 6,
+      "datos": "carreras/civil-electronica-ucsc/carrera.json"
+    },
+    {
+      "id": "civil-informatica-unab",
+      "nombre": "Ingeniería Civil Informática",
+      "institucion": "Universidad Andrés Bello (UNAB)",
+      "area": "tecnologia",
+      "version": 1,
+      "actualizada": "2026-12-22",
+      "semestres": 10,
+      "modulos": 48,
+      "tarjetas": 580,
+      "examenes": 50,
+      "pdfs": 5,
+      "datos": "carreras/civil-informatica-unab/carrera.json"
+    }
+  ]
+}

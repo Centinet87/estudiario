@@ -121,7 +121,8 @@ test('loadCatalog reads GitHub, saves a copy, and shows that copy when there is 
   const online = async url => { urls.push(url); return { ok: true, json: async () => catalog([entry]) }; };
   const first = await Remotas.loadCatalog({ fetchFn: online, storage, now: 1000 });
   assert.deepEqual([first.offline, first.careers.length], [false, 1]);
-  assert.equal(urls[0], `${Remotas.BASE_URL}catalogo.json`);
+  assert.equal(urls[0], `${Remotas.BASE_URL}carreras/catalogo.json`);
+  assert.match(Remotas.BASE_URL, /^https:\/\/raw\.githubusercontent\.com\/Centinet87\/estudiario\/main\/$/);
   const offline = async () => { throw new Error('sin red'); };
   const second = await Remotas.loadCatalog({ fetchFn: offline, storage, now: 2000 });
   assert.deepEqual([second.offline, second.at, second.careers[0].id], [true, 1000, 'civil-demo']);

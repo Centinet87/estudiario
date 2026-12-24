@@ -1,8 +1,8 @@
-// Careers published in the Centinet87/estudiario-carreras GitHub repository: catalog, validation (a trust boundary:
-// anyone with write access to that repo writes this data) and installing a career into the app's state.
+// Careers published in the carreras/ folder of this app's own GitHub repository (main branch): catalog, validation
+// (a trust boundary: the files are fetched at run time, so they are checked like any outside data) and installing a career.
 (function (root) {
   const Store = root.Store || require('./store.js');
-  const BASE_URL = 'https://raw.githubusercontent.com/Centinet87/estudiario-carreras/main/';
+  const BASE_URL = 'https://raw.githubusercontent.com/Centinet87/estudiario/main/';
   const CACHE_KEY = 'estudio-app.catalogo';
   const FORMAT = 1;
   const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -133,7 +133,7 @@
     return next;
   }
 
-  /** Raw address of a file in the content repository; only repo paths that the validation let through get here. */
+  /** Raw address of a file in a career's folder; only repo paths that the validation let through get here. */
   const fileUrl = (careerId, repoPath) => `${BASE_URL}carreras/${careerId}/${repoPath}`;
 
   async function getJson(fetchFn, url) {
@@ -148,7 +148,7 @@
    */
   async function loadCatalog({ fetchFn = root.fetch && root.fetch.bind(root), storage = root.localStorage, now = Date.now() } = {}) {
     try {
-      const careers = cleanCatalog(await getJson(fetchFn, `${BASE_URL}catalogo.json`));
+      const careers = cleanCatalog(await getJson(fetchFn, `${BASE_URL}carreras/catalogo.json`));
       try { storage.setItem(CACHE_KEY, JSON.stringify({ at: now, careers })); } catch (err) { /* shortcut: no cache if storage is full; the list still shows. */ }
       return { careers, at: now, offline: false };
     } catch (err) {

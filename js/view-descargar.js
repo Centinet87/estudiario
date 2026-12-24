@@ -1,4 +1,4 @@
-// "Descargar carreras": the careers published in the content repository, each with its version, to add or update.
+// "Descargar carreras": the careers published in the carreras/ folder on GitHub, each with its version, to add or update.
 (function () {
   const { h, plural, toast } = Ui;
 

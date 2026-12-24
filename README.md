@@ -42,7 +42,7 @@ npx tauri build                      # instalador de Windows
 
 ## Descargar carreras
 
-En Materias, «Descargar carreras» lista las carreras publicadas en el repositorio [Centinet87/estudiario-carreras](https://github.com/Centinet87/estudiario-carreras): cada una trae su malla, tarjetas, exámenes y enlaces a PDF de acceso abierto. Se bajan una por una o todas juntas, y cuando una carrera sube de versión la app ofrece «Actualizar» sin perder el avance de las tarjetas. Los PDF se bajan desde cada materia, cuando los abres. El formato de `catalogo.json` y `carrera.json` está en el README de ese repositorio; agregar una carrera es subir su carpeta ahí, sin recompilar la app.
+En Materias, «Descargar carreras» lista las carreras publicadas en la carpeta [`carreras/`](carreras/) de este repositorio, en la rama `main`: cada una trae su malla, tarjetas, exámenes y enlaces a PDF de acceso abierto. La app las lee desde GitHub mientras corre, así que no van dentro de la compilación. Se bajan una por una o todas juntas, y cuando una carrera sube de versión la app ofrece «Actualizar» sin perder el avance de las tarjetas. Los PDF se bajan desde cada materia, cuando los abres. Agregar una carrera es subir su carpeta a `carreras/` en `main`: la Action «Catálogo» rearma `carreras/catalogo.json`. El formato está en [`carreras/README.md`](carreras/README.md).
 
 ## Contenido
 
