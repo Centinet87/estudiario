@@ -237,6 +237,20 @@
     App.commit(Store.addSeed(App.state, window.SEMILLA), { render: false });
   }
 
+  /** A second bundled course (forensic science/criminology), added once like the study plan; deleting it sticks.
+      Its own localStorage flag, not seedLoaded, so it is added alongside the study plan and only on first start. */
+  function placeForenseOnce() {
+    const seed = window.SEMILLA_FORENSE;
+    if (!seed || localStorage.getItem('forense-loaded')) return;
+    let next = Store.addSeed(App.state, { name: seed.name, subjects: seed.subjects });
+    for (const item of seed.subjects) {
+      const subject = next.subjects.find(s => s.name === item.name);
+      if (subject && item.cards && item.cards.length) [next] = Store.addPack(next, subject.id, { cards: item.cards, exams: [] });
+    }
+    App.commit(next, { render: false });
+    localStorage.setItem('forense-loaded', '1');
+  }
+
   const SUBJECT_ROUTES = new Set(['materia', 'repasar', 'dificiles', 'olvidadas', 'adelantar', 'juegos']);
 
   /** The page takes the look of its career (or the active one), and the color of the subject it is about. */
@@ -335,6 +349,7 @@
     restoreTimer();
     placeOldSeed();
     placeSeedOnce();
+    placeForenseOnce();
     const [filled, added] = Store.fillExamCards(App.state);
     if (filled !== App.state) App.commit(filled, { render: false });
     if (added) toast(`Creé ${Ui.plural(added, 'tarjeta', 'tarjetas')} con las preguntas de tus exámenes.`);
