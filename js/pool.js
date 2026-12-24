@@ -25,7 +25,8 @@
       .filter(i => i.answer);
     // A card copied from an exam question reads «b) text. explanation»; it plays with the exam's clean option instead.
     const examItem = new Map(fromExams.map(i => [normalize(i.prompt), i]));
-    const fromCards = state.cards.filter(inSubject).map(c => {
+    // Image cards need their picture: text-only games and exams leave them out.
+    const fromCards = state.cards.filter(c => inSubject(c) && !c.occlusion).map(c => {
       const own = { id: `c:${c.id}`, prompt: Srs.face(c).front, answer: Srs.face(c).back, subjectId: c.subjectId, lapses: c.lapses || 0, lastReview: c.lastReview || null };
       const exam = examItem.get(normalize(own.prompt));
       return exam ? { ...own, answer: exam.answer, explanation: exam.explanation } : own;
@@ -102,7 +103,7 @@
     const inScope = x => subjectIds.includes(x.subjectId);
     const sourceExams = state.exams.filter(e => !e.generated);
     const fromExam = new Set(sourceExams.flatMap(e => e.questions.map(q => normalize(q.text))));
-    const cards = state.cards.filter(c => inScope(c) && !fromExam.has(normalize(c.front)) && !OPTION_ANSWER.test(c.back) && !hasOptions(c.front));
+    const cards = state.cards.filter(c => inScope(c) && !c.occlusion && !fromExam.has(normalize(c.front)) && !OPTION_ANSWER.test(c.back) && !hasOptions(c.front));
     const cardByFront = new Map(state.cards.filter(inScope).map(c => [normalize(c.front), c]));
     const items = [
       ...sourceExams.filter(inScope).flatMap(e => e.questions
@@ -162,7 +163,31 @@
     return { lead, details: [...more, ...rest.flatMap(l => l.split(SENTENCE))] };
   }
 
-  const api = { answerParts, endlessSeconds, solutionSteps, normalize, shuffle, buildPool, choices, theoryItems, maskAnswer, isSolved, hangmanItems, weeklyQuiz, generateQuestions };
+  /** Cards holding every word of the query (any order, no accents or case), question hits first. */
+  function searchCards(cards, query, limit = Infinity) {
+    const words = normalize(query).split(' ').filter(Boolean);
+    if (!words.length) return [];
+    const hits = [];
+    for (const card of cards) {
+      const front = normalize(card.front);
+      const text = `${front} ${normalize(card.back)}`;
+      if (words.every(w => text.includes(w))) hits.push({ card, inFront: words.filter(w => front.includes(w)).length });
+    }
+    // Stable sort: equal scores keep the cards' own order.
+    return hits.sort((a, b) => b.inFront - a.inFront).slice(0, limit).map(hit => hit.card);
+  }
+
+  /** Right answers per subject, in the order subjects first appear. answers: question number → chosen key. */
+  function scoreBySubject(questions, answers) {
+    const rows = new Map();
+    for (const q of questions) {
+      const row = rows.get(q.subjectId) || { subjectId: q.subjectId, right: 0, total: 0 };
+      rows.set(q.subjectId, { ...row, right: row.right + (answers.get(q.n) === q.answer ? 1 : 0), total: row.total + 1 });
+    }
+    return [...rows.values()];
+  }
+
+  const api = { scoreBySubject, searchCards, answerParts, endlessSeconds, solutionSteps, normalize, shuffle, buildPool, choices, theoryItems, maskAnswer, isSolved, hangmanItems, weeklyQuiz, generateQuestions };
   root.Pool = api;
   if (typeof module !== 'undefined') module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

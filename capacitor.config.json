@@ -1,6 +1,6 @@
 {
   "appId": "cl.estudioautodidacta.app",
-  "appName": "Estudio",
+  "appName": "Estudiario",
   "webDir": "www",
   "plugins": {
     "FirebaseAuthentication": {

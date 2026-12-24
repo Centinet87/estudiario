@@ -72,7 +72,7 @@ test('streak counts consecutive active days ending today or yesterday', () => {
 test('logActivity adds minutes per subject without touching the old state', () => {
   const before = Store.emptyState();
   const after = Store.logActivity(Store.logActivity(before, DAY, { minutes: 20, subjectId: 's1' }), DAY, { minutes: 5, subjectId: 's1', reviews: 2 });
-  assert.deepEqual(after.activity[DAY], { reviews: 2, newCards: 0, minutes: 25, bySubject: { s1: 25 } });
+  assert.deepEqual(after.activity[DAY], { reviews: 2, fails: 0, newCards: 0, minutes: 25, bySubject: { s1: 25 } });
   assert.deepEqual(before.activity, {});
 });
 
