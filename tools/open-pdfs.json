@@ -419,7 +419,8 @@
     "name": "NIJ - Eyewitness Evidence, A Guide for Law Enforcement",
     "url": "https://www.ojp.gov/pdffiles1/nij/178240.pdf",
     "keys": [
-      "detective"
+      "detective",
+      "entrevista"
     ]
   },
   {
@@ -439,7 +440,18 @@
     "url": "https://leb.fbi.gov/file-repository/archives/december-1986.pdf",
     "keys": [
       "perfilacion",
-      "lenguaje corporal"
+      "lenguaje corporal",
+      "comportamiento criminal"
+    ]
+  },
+  {
+    "career": "Comportamiento humano y técnicas de detective",
+    "subject": "Detección de engaño e interrogatorio",
+    "name": "FBI Law Enforcement Bulletin - Rapport en entrevistas (dic 2009)",
+    "url": "https://leb.fbi.gov/file-repository/archives/december2009.pdf",
+    "keys": [
+      "interrogatorio",
+      "entrevista"
     ]
   }
 ]
