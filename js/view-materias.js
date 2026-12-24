@@ -58,19 +58,19 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
   }
 
   function subjectCard(state, s, today) {
-    const st = subjectStats(state, s, today);
-    const progress = st.cards ? st.learned / st.cards : 0;
+    const stats = subjectStats(state, s, today);
+    const progress = stats.cards ? stats.learned / stats.cards : 0;
     return h('li', null, h('a', { href: `#materia/${s.id}`, class: 'subject-card', style: { '--c': s.color } },
-      h('div', { class: 'card-hero' }, subjectArt(s), st.due ? h('span', { class: 'badge', title: 'Tarjetas para hoy' }, st.due) : null),
+      h('div', { class: 'card-hero' }, subjectArt(s), stats.due ? h('span', { class: 'badge', title: 'Tarjetas para hoy' }, stats.due) : null),
       h('div', { class: 'card-body' },
         h('h3', null, s.name),
         s.canvasId ? h('span', { class: 'tag tag-canvas' }, 'Canvas') : null,
         h('div', { class: 'meta' },
-          h('span', null, h('b', null, st.cards), st.cards === 1 ? 'tarjeta' : 'tarjetas'),
-          h('span', null, h('b', null, `${st.passed}/${st.exams}`), 'exámenes')),
+          h('span', null, h('b', null, stats.cards), stats.cards === 1 ? 'tarjeta' : 'tarjetas'),
+          h('span', null, h('b', null, `${stats.passed}/${stats.exams}`), 'exámenes')),
         h('div', { class: 'progress' },
           h('div', { class: 'progress-track', role: 'img', 'aria-label': `${Math.round(progress * 100)} % aprendido` }, h('span', { style: { '--p': String(progress) } })),
-          h('span', null, st.cards ? `${Math.round(progress * 100)} % aprendido` : 'Sin tarjetas todavía')))));
+          h('span', null, stats.cards ? `${Math.round(progress * 100)} % aprendido` : 'Sin tarjetas todavía')))));
   }
 
   function grid(state, subjects, today) {
@@ -144,9 +144,11 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
   }
 
   /** One button per official study plan not added yet; tapping it builds the whole career. */
-  function planBar(state) {
-    const missing = (window.PLANES || []).filter(p => !Store.planCareer(state, p));
-    if (!missing.length) return null;
+  function planBar(state, careerActive) {
+    // With one career chosen, only the download link: adding a whole plan belongs to the "Todas" view.
+    const missing = careerActive ? [] : (window.PLANES || []).filter(p => !Store.planCareer(state, p));
+    const download = h('a', { href: '#descargar', class: 'btn small ghost' }, 'Descargar carreras →');
+    if (!missing.length) return h('div', { class: 'row wrap plan-bar' }, download);
     const add = plan => {
       App.commit(Store.addPlan(App.state, plan), { render: false });
       App.loadContent(); // the plan's subjects that have study material get it right away
@@ -154,7 +156,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
       toast(`Agregué «${plan.name}»: ${plural(plan.semesters.length, 'semestre', 'semestres')} y ${plural(plan.semesters.flat().length, 'materia', 'materias')}.`);
     };
     return h('div', { class: 'row wrap plan-bar' }, h('span', { class: 'muted small' }, 'Mallas listas:'),
-      missing.map(plan => h('button', { class: 'btn small ghost', type: 'button', onclick: () => add(plan) }, `+ ${plan.name}`)));
+      missing.map(plan => h('button', { class: 'btn small ghost', type: 'button', onclick: () => add(plan) }, `+ ${plan.name}`)), download);
   }
 
   const SEARCH_LIMIT = 20;
@@ -164,10 +166,8 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
   function cardSearch() {
     const results = h('div', { 'aria-live': 'polite' });
     const run = e => {
-      const term = Pool.normalize(e.target.value);
-      if (term.length < SEARCH_MIN_CHARS) { results.replaceChildren(); return; }
-      const scoped = App.scope();
-      const hits = scoped.cards.filter(c => Pool.normalize(`${c.front} ${c.back}`).includes(term));
+      if (Pool.normalize(e.target.value).length < SEARCH_MIN_CHARS) { results.replaceChildren(); return; }
+      const hits = Pool.searchCards(App.scope().cards, e.target.value);
       if (!hits.length) { results.replaceChildren(h('p', { class: 'muted small' }, 'Ninguna tarjeta coincide.')); return; }
       results.replaceChildren(h('ul', { class: 'card-list search-hits' }, hits.slice(0, SEARCH_LIMIT).map(c => h('li', null,
         h('a', { href: `#materia/${c.subjectId}`, class: 'card-row search-hit' }, Ui.subjectChip(App.subject(c.subjectId)),
@@ -191,7 +191,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
         // Folded: a new career is rare, and open it pushed the subjects below the fold on a phone.
         h('details', { class: 'edit-box', open: !state.careers.length }, h('summary', null, '+ Nueva carrera'),
           addForm('Nombre de la carrera', 'Crear carrera', name => App.commit(Store.addCareer(App.state, name)[0]), state.careers.map(c => c.name)))),
-      active ? null : planBar(state),
+      planBar(state, !!active),
       state.cards.length ? cardSearch() : null,
       careers.map(c => careerBlock(state, c, today)),
       !active && (loose.length || !state.careers.length) ? looseBlock(state, loose, today) : null);
@@ -214,20 +214,22 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
       h('div', { class: 'row end' }, h('button', { class: 'btn primary', type: 'submit' }, 'Agregar')));
   }
 
-  function editCard(card, row, redraw) {
+  /** The card text form, shared with the review screen: `done` runs after saving and on cancel. */
+  App.cardEditor = (card, done) => {
     let front = card.front;
     let back = card.back;
     const saveCard = e => {
       e.preventDefault();
-      if (!front.trim() || (!back.trim() && !Srs.hasCloze(front))) return;
-      App.commit(Store.replaceIn(App.state, 'cards', { ...card, front: front.trim(), back: back.trim() }), { render: false });
-      redraw();
+      const next = Store.editCard(App.state, card, front, back);
+      if (!next) { toast('La tarjeta necesita pregunta y respuesta (o llaves {{…}} en la pregunta).', 'error'); return; }
+      App.commit(next, { render: false });
+      done();
     };
-    row.replaceChildren(h('form', { class: 'stack', onsubmit: saveCard },
+    return h('form', { class: 'stack', onsubmit: saveCard },
       h('textarea', { class: 'input', rows: 2, value: front, 'aria-label': 'Pregunta', oninput: e => { front = e.target.value; } }),
       h('textarea', { class: 'input', rows: 2, value: back, 'aria-label': 'Respuesta', oninput: e => { back = e.target.value; } }),
-      h('div', { class: 'row end' }, h('button', { class: 'btn ghost', type: 'button', onclick: redraw }, 'Cancelar'), h('button', { class: 'btn primary', type: 'submit' }, 'Guardar'))));
-  }
+      h('div', { class: 'row end' }, h('button', { class: 'btn ghost', type: 'button', onclick: done }, 'Cancelar'), h('button', { class: 'btn primary', type: 'submit' }, 'Guardar')));
+  };
 
   const CARD_PAGE = 20;
 
@@ -245,12 +247,12 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
     const more = cards.length - limit;
     const showMore = () => wrap.replaceWith(cardList(subject, filter, limit + CARD_PAGE * 5));
     const wrap = h('div', { class: 'stack card-list-wrap' }, h('ul', { class: 'card-list' }, cards.slice(0, limit).map(card => {
-      const status = card.paused ? ['paused', 'Pausada'] : Srs.isLearned(card) ? ['learned', 'Aprendida'] : Srs.isNew(card) ? ['new', 'Nueva'] : card.due <= today ? ['due', 'Para hoy'] : ['later', `Vuelve el ${Ui.shortDate(card.due)}`];
+      const status = card.paused ? ['paused', Srs.isLeech(card) ? `Pausada · fallada ${card.lapses} veces` : 'Pausada'] : Srs.isLeech(card) ? ['paused', `Sanguijuela · fallada ${card.lapses} veces`] : Srs.isLearned(card) ? ['learned', 'Aprendida'] : Srs.isNew(card) ? ['new', 'Nueva'] : card.due <= today ? ['due', 'Para hoy'] : ['later', `Vuelve el ${Ui.shortDate(card.due)}`];
       const row = h('li', { class: 'card-row' },
         h('div', { class: 'card-text' }, h('strong', null, card.front), h('span', null, card.back)),
         h('span', { class: `tag tag-${status[0]}` }, status[1]),
         h('div', { class: 'row' },
-          h('button', { class: 'btn small ghost', onclick: () => editCard(card, row, redraw) }, 'Editar'),
+          h('button', { class: 'btn small ghost', onclick: () => row.replaceChildren(App.cardEditor(card, redraw)) }, 'Editar'),
           h('button', { class: 'btn small ghost', 'aria-pressed': String(!!card.paused), onclick: () => save(Store.togglePause(App.state, card.id)) }, card.paused ? 'Reanudar' : 'Pausar'),
           h('button', { class: 'btn small ghost danger-text', onclick: () => remove(card) }, 'Borrar')));
       return row;
@@ -312,8 +314,8 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
       withFreshName(input.value, siblings, name => App.commit(Store.replaceIn(App.state, 'subjects', { ...subject, name })));
     };
     const removeSubject = async () => {
-      const st = subjectStats(App.state, subject, App.today());
-      if (await confirmBox(`¿Borrar «${subject.name}» con ${plural(st.cards, 'tarjeta', 'tarjetas')} y ${plural(st.exams, 'examen', 'exámenes')}? No se puede deshacer si no tienes copia.`, 'Borrar materia', true)) {
+      const stats = subjectStats(App.state, subject, App.today());
+      if (await confirmBox(`¿Borrar «${subject.name}» con ${plural(stats.cards, 'tarjeta', 'tarjetas')} y ${plural(stats.exams, 'examen', 'exámenes')}? No se puede deshacer si no tienes copia.`, 'Borrar materia', true)) {
         App.commit(Store.removeSubject(App.state, subject.id), { render: false });
         App.go('materias');
       }
@@ -327,6 +329,8 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
           h('a', { href: `#juegos/${subject.id}`, class: 'btn ghost' }, 'Jugar'),
           h('a', { href: `#crono/guiada/${subject.id}`, class: 'btn ghost' }, 'Sesión guiada'))),
       App.canvasMaterial(subject),
+      App.libraryPdfs(subject),
+      App.careerPdfs(subject),
       App.localPdfs(subject),
       h('div', { class: 'grid-2' },
         h('section', { class: 'stack' }, h('div', { class: 'row between wrap' }, h('h2', null, 'Exámenes'),
@@ -334,7 +338,7 @@ Tiempo sugerido: 20 minutos. Aprobado: 3 de 4.
           exams.length ? h('ul', { class: 'exam-list' }, exams.map(e => h('li', null, h('a', { href: `#examen/${e.id}`, class: 'link' }, e.title), ' ',
             h('span', { class: 'muted small' }, e.attempts.length ? `mejor: ${Math.max(...e.attempts.map(a => a.score))}/${e.questions.length}` : 'sin rendir')))) : h('p', { class: 'muted' }, 'Sin exámenes.'),
           examImport(subject)),
-        cardForm(subject)),
+        h('div', { class: 'stack' }, cardForm(subject), Occlusion.editor(subject))),
       h('section', { class: 'stack' },
         h('div', { class: 'row between wrap' }, h('h2', null, 'Tarjetas'),
           h('input', { class: 'input', type: 'search', placeholder: 'Buscar…', 'aria-label': 'Buscar tarjetas', oninput: e => { filter = e.target.value; listBox.replaceChildren(cardList(subject, filter)); } })),

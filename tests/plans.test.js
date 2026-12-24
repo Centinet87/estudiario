@@ -69,12 +69,14 @@ test('the UNAB computer engineering plan has 10 semesters and 48 courses', () =>
   assert.ok(plan.semesters[3].includes('Electricidad y Magnetismo'));
 });
 
-test('the UCSC electronics plan has 11 semesters and no repeated course name', () => {
+test('the UCSC electronics plan has 11 semesters, 56 courses and no repeated course name', () => {
   const plan = Plans.find(p => p.id === 'civil-electronica-ucsc');
   assert.equal(plan.kind, 'tecnologia');
   assert.equal(plan.semesters.length, 11);
+  assert.ok(plan.semesters.every(s => s.length), 'no empty semester');
+  assert.deepEqual(plan.semesters[1], ['Fundamentos de Mecánica', 'Cálculo II', 'Álgebra Lineal', 'Fundamentos Filosóficos', 'Integración del Saber I']);
   const names = plan.semesters.flat();
-  assert.equal(names.length, 51);
+  assert.equal(names.length, 56);
   assert.equal(new Set(names).size, names.length);
 });
 

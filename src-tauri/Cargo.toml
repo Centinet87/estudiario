@@ -1,7 +1,7 @@
 [package]
-name = "estudio"
+name = "estudiario"
 version = "1.0.0"
-description = "Estudio, app de escritorio"
+description = "Estudiario, app de escritorio"
 authors = []
 license = ""
 repository = ""

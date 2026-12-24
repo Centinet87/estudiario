@@ -1,5 +1,5 @@
 {
-  "name": "app-estudio",
+  "name": "estudiario",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -7,16 +7,18 @@
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test \"tests/**/*.test.js\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@capacitor-community/text-to-speech": "^6.1.0",
     "@capacitor-firebase/authentication": "^7.5.0",
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
+    "@capacitor/local-notifications": "^7.0.7",
     "firebase": "^11.10.0",
     "katex": "^0.16.47"
   },

@@ -1,17 +1,17 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Estudio",
+  "productName": "Estudiario",
   "version": "1.0.0",
   "identifier": "cl.estudioautodidacta.desktop",
   "build": {
     "frontendDist": "../www",
     "devUrl": "http://127.0.0.1:8812",
-    "beforeBuildCommand": "node tools/build-www.js"
+    "beforeBuildCommand": "node tools/build-www.js --desktop"
   },
   "app": {
     "windows": [
       {
-        "title": "Estudio",
+        "title": "Estudiario",
         "width": 1200,
         "height": 800,
         "minWidth": 360,

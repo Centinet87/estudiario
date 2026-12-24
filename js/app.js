@@ -16,7 +16,7 @@
   const TOP_ROUTES = new Set(['examenes', 'semana', 'ajustes']);
   const TABS = new Set(NAV.map(([route]) => route));
   // Inner pages light up the tab they belong to, so you always see where you are.
-  const TAB_OF = { materia: 'materias', carrera: 'materias', examen: 'examenes' };
+  const TAB_OF = { materia: 'materias', carrera: 'materias', descargar: 'materias', examen: 'examenes', dificiles: 'repasar', olvidadas: 'repasar', adelantar: 'repasar' };
 
   const App = {
     state: null,
@@ -32,12 +32,15 @@
     kindFor: subjectId => Store.careerKind(Store.careerOf(App.state, subjectId) || App.activeCareer(), App.state),
     setCareer(id) { if (id !== App.state.activeCareerId) App.commit({ ...App.state, activeCareerId: id }, { render: false }); },
 
-    /** Replaces the state, saves it, and re-renders unless told not to. */
-    commit(next, { render = true } = {}) {
+    /**
+     * Replaces the state, saves it, and re-renders unless told not to.
+     * `derived` marks a change the app itself works out from bundled data (seed, Canvas, packs),
+     * not the user's work: it is saved but never pushed, so it cannot beat the account copy.
+     */
+    commit(next, { render = true, derived = false } = {}) {
       App.state = next;
       try { Store.save(next, localStorage); } catch (err) { toast(err.message, 'error'); }
-      // Changes made while starting (seed, Canvas, packs) are derived, not the user's: they must not beat the account copy.
-      if (App.isReady) Cloud.changed();
+      if (App.isReady && !derived) Cloud.changed();
       if (render) App.render();
     },
 
@@ -96,7 +99,7 @@
       if (!t) return 0;
       const minutes = Math.round(Timer.workMs(t, Date.now()) / 60000);
       App.setTimer(null);
-      document.title = 'Estudio';
+      document.title = 'Estudiario';
       if (minutes > 0) {
         App.commit(Store.logActivity(App.state, App.today(), { minutes, subjectId: t.subjectId }), { render: false });
         toast(`Registré ${Ui.plural(minutes, 'minuto', 'minutos')} de estudio.`);
@@ -154,9 +157,9 @@
 
   function restoreTimer() {
     try {
-      const t = JSON.parse(localStorage.getItem(TIMER_KEY) || 'null');
-      const valid = t && Array.isArray(t.phases) && t.phases.length && Number.isFinite(t.phaseStart) && Number.isInteger(t.index) && t.phases[t.index];
-      App.timer = valid && !t.done ? t : null;
+      const saved = JSON.parse(localStorage.getItem(TIMER_KEY) || 'null');
+      const isValid = saved && Array.isArray(saved.phases) && saved.phases.length && Number.isFinite(saved.phaseStart) && Number.isInteger(saved.index) && saved.phases[saved.index];
+      App.timer = isValid && !saved.done ? saved : null;
     } catch (err) {
       App.timer = null;
     }
@@ -190,9 +193,35 @@
       if (subject && next.exams.some(e => e.subjectId === subject.id && e.title === item.exam.title)) [next] = Store.addPack(next, subject.id, { cards: [], exams: [item.exam] });
     }
     if (next === App.state) return;
-    App.commit(next, { render: false });
+    App.commit(next, { render: false, derived: true });
+    App.refreshFromOutside();
     if (added) toast(`Agregué ${Ui.plural(added, 'tarjeta', 'tarjetas')} del material de tus cursos.`);
   }
+
+  const CONTENT_SRC = 'js/contenido.js';
+  let contentLoaded = null;
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const el = document.createElement('script');
+      el.src = src;
+      el.onload = resolve;
+      el.onerror = () => reject(new Error(`No pude cargar ${src}.`));
+      document.head.append(el);
+    });
+  }
+
+  /**
+   * The bundled course material weighs over a megabyte, so index.html does not load it: it comes in
+   * after the first screen is drawn, and only once. Then the subjects that have a pack get their cards.
+   */
+  function refreshContent() {
+    contentLoaded = contentLoaded || loadScript(CONTENT_SRC);
+    return contentLoaded.then(loadContent).catch(err => toast(err.message, 'error'));
+  }
+
+  const IDLE_TIMEOUT_MS = 4000;
+  const whenIdle = fn => (window.requestIdleCallback ? window.requestIdleCallback(fn, { timeout: IDLE_TIMEOUT_MS }) : setTimeout(fn, 300));
 
   /** Saves from before careers existed: file the example subjects under their career and semesters, once. */
   function placeOldSeed() {
@@ -208,7 +237,7 @@
     App.commit(Store.addSeed(App.state, window.SEMILLA), { render: false });
   }
 
-  const SUBJECT_ROUTES = new Set(['materia', 'repasar', 'juegos']);
+  const SUBJECT_ROUTES = new Set(['materia', 'repasar', 'dificiles', 'olvidadas', 'adelantar', 'juegos']);
 
   /** The page takes the look of its career (or the active one), and the color of the subject it is about. */
   function applyLook(main, name, params) {
@@ -227,7 +256,7 @@
         h('span', { class: 'nav-icon' }, Ui.icon(route)), h('span', { class: 'nav-label' }, label))));
     const top = document.getElementById('topbar');
     top.replaceChildren(
-      h('a', { class: 'topbar-brand', href: '#hoy' }, h('img', { class: 'brand-mark', src: 'icon.svg', alt: '', width: '30', height: '30' }), h('span', null, 'Estudio')),
+      h('a', { class: 'topbar-brand', href: '#hoy' }, h('img', { class: 'brand-mark', src: 'icon.svg', alt: '', width: '30', height: '30' }), h('span', null, 'Estudiario')),
       h('nav', { class: 'topbar-actions', 'aria-label': 'Más secciones' },
         NAV.filter(([route]) => TOP_ROUTES.has(route)).map(([route, label]) =>
           h('a', { class: 'topbar-btn', href: `#${route}`, 'data-route': route, 'aria-label': label }, Ui.icon(route), h('span', { class: 'topbar-label', 'aria-hidden': 'true' }, label)))));
@@ -310,10 +339,11 @@
     if (filled !== App.state) App.commit(filled, { render: false });
     if (added) toast(`Creé ${Ui.plural(added, 'tarjeta', 'tarjetas')} con las preguntas de tus exámenes.`);
     syncCanvas();
-    loadContent();
-    App.loadContent = loadContent;
+    App.loadContent = refreshContent;
     // PDFs of deleted subjects would only take space.
     Pdfs.removeOrphans(App.state.subjects.map(s => s.id)).catch(err => toast(`No pude ordenar tus PDF guardados: ${err.message}`, 'error'));
+    // Same for pictures of image cards that were deleted.
+    Images.removeUnused(App.state.cards.filter(c => c.occlusion).map(c => c.occlusion.imageId)).catch(err => toast(`No pude ordenar tus imágenes guardadas: ${err.message}`, 'error'));
     buildNav();
     hideBarsOnScroll();
     MathText.watch(document.body);
@@ -330,6 +360,7 @@
     document.addEventListener('visibilitychange', refreshIfNewDay);
     App.render();
     App.isReady = true;
+    whenIdle(refreshContent);
     // Only the account panel is redrawn, so a sync never steals focus from a field being edited.
     Cloud.onChange = () => {
       const panel = document.getElementById('cloud-panel');

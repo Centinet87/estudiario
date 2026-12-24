@@ -1,6 +1,6 @@
 """Draws the app logo (an open book under a spark) and writes every icon the app needs.
 
-Usage, from app-estudio:  python tools/make-icons.py
+Usage, from estudiario:  python tools/make-icons.py
 Writes icon.svg (web), the Android launcher icons and splash screens, and the source icon of the desktop app.
 """
 from pathlib import Path
